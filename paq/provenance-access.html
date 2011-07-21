@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Provenance Access and Query</title>
+    <meta http-equiv='Content-Type' content='text/html;charset=utf-8'/>
+<!--  Use common W3C-hosted version of ReSpec.js:
+-->
+    <script src="http://dev.w3.org/2009/dap/ReSpec.js/js/respec.js" class="remove"></script>
+<!--  Use local version of ReSpec.js for debugging:
+    <script src="js/respec.js" class="remove"></script>
+-->
+    <script class='remove'>
+      var addExtraReferences = function() {
+          for (var k in extraReferences)
+              berjon.biblio[k] = extraReferences[k];
+      };
+      var extraReferences = {
+         "LINK-REL" : "M. Nottingham, <a href='http://www.ietf.org/rfc/rfc5988.txt'><cite>Web Linking</cite></a>, October 2010, Internet RFC 5988. URL: <a href='http://www.ietf.org/rfc/rfc5988.txt'>http://www.ietf.org/rfc/rfc5988.txt</a>",
+      };
+      var respecConfig = {
+          // specification status (e.g. WD, LCWD, NOTE, etc.). If in doubt use ED.
+          specStatus:           "ED",
+          
+          // the specification's short name, as in http://www.w3.org/TR/short-name/
+          shortName:            "provenance-access",
+
+          // if your specification has a subtitle that goes below the main
+          // formal title, define it here
+          // subtitle   :  "an excellent document",
+
+          // if you wish the publication date to be other than today, set this
+          // publishDate:  "2009-08-06",
+
+          // if the specification's copyright date is a range of years, specify
+          // the start date here:
+          copyrightStart: "2011",
+
+          // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
+          // and its maturity status
+          // previousPublishDate:  "1977-03-15",
+          // previousMaturity:  "WD",
+
+          // if there a publicly available Editor's Draft, this is the link
+          //edDraftURI:           "http://dev.w3.org/2009/dap/ReSpec.js/documentation.html",
+
+          // if this is a LCWD, uncomment and set the end of its review period
+          // lcEnd: "2009-08-05",
+
+          // if you want to have extra CSS, append them to this list
+          // it is recommended that the respec.css stylesheet be kept
+          extraCSS:             ["http://dev.w3.org/2009/dap/ReSpec.js/css/respec.css"],
+
+          // editors, add as many as you like
+          // only "name" is required
+          editors:  [
+              { name: "Graham Klyne", url: "",
+                company: "University of Oxford", companyURL: "" },
+          ],
+
+          // authors, add as many as you like. 
+          // This is optional, uncomment if you have authors as well as editors.
+          // only "name" is required. Same format as editors.
+
+          //authors:  [
+          //    { name: "Your Name", url: "http://example.org/",
+          //      company: "Your Company", companyURL: "http://example.com/" },
+          //],
+          
+          // name of the WG
+          wg:           "Provenance Working Group",
+          
+          // URI of the public WG page
+          wgURI:        "http://www.w3.org/2011/prov/wiki/Main_Page",
+          
+          // name (with the @w3c.org) of the public mailing to which comments are due
+          wgPublicList: "public-prov-comments",
+          
+          // URI of the patent status for this WG, for Rec-track documents
+          // !!!! IMPORTANT !!!!
+          // This is important for Rec-track documents, do not copy a patent URI from a random
+          // document unless you know what you're doing. If in doubt ask your friendly neighbourhood
+          // Team Contact.
+          wgPatentURI:  "",
+          
+          // Add extraReferences to bibliography database
+          preProcess: [addExtraReferences],
+      };
+    </script>
+  </head>
+  <body>
+    <section id='abstract'>
+      This document describes the use of existing mechanisms for accessing and querying provenance data about resources on the web. 
+    </section>
+    
+    <section>
+      <h2>Introduction</h2>
+      <p>
+        @@TODO
+      </p>
+    </section>
+    
+    <section>
+      <h2>Accessing provenance data</h2>
+      <p>
+        A general expectation is that web applications may access provenance information in the same way as any web resource, by dereferencing its URI. Typically, this will be by performing an HTTP GET operation. Thus, any provenance information may be associated with a URI, and may be accessed by dereferencing that URI using normal web mechanisms.
+      </p>
+      <p>
+        The problem of accessing some required provenance information then reduces to the problem of finding its URI, which is dealt with separately in section <a href="#locating-provenance-data" class="sectionRef"></a>.
+      </p>
+      <p>
+        This specification thus RECOMMENDS that if a publisher wishes to make provenance information available, it is published as a normal web resource, and provision is made for the URI of the provenance to be discoverable.
+      </p>
+      <p>
+        This presumption of using web retrieval to access provenance does not preclude use of other mechanisms.  In particular, alternative mechanisms may be needed if there is no URI associated with some particular provenance data. One such mechanism is suggested in <a href="#querying-provenance-data" class="sectionRef"></a>.
+      </p>
+    </section>
+    
+    <section>
+      <h2>Locating provenance data</h2>
+      <p>
+        On the presumption that provenance data is a resource that can be accessed using normal web retrieval, one needs to know a URI to dereference.  The provenance URI may be known in advance, in which case there is nothing more to specify.  If the provenance URI is not known, then a mechanism to discover a provenance URI must be based on some information that is available to the would-be accessor.  We also wish to allow that provenance information could be provided by parties other than the provider of the original resource.  Indeed, provenance data for a resource may be provided by several different parties, each with different concerns.
+      </p>
+      <p>
+        We start by considering mechanisms for the resource provider to also indicate a provenance URI.  Because the resource provider controls the response when the resource is accessed, this allows for direct indication of a provenance URI.  Three mechanisms are described here:
+        <ul>
+          <li>The requester knows the resource URI <em>and</em> the resource is accessed using HTTP</li>
+          <li>The requester has a copy of a resource representation as HTML or XHTML</li>
+          <li>The requester has a copy of a resource representation as RDF (including the range of possible RDF syntaxes, such as HTML with embedded RDFa)</li>
+        </ul>
+        These particular cases are selected as corresponding to primary current web protocol and data formats.
+      </p>
+
+        <section>
+          <h2>Resource accessed by HTTP</h2>
+          <p>
+            For a document accessible using HTTP, [[POWDER-DR]] describes <a href="http://www.w3.org/TR/2009/REC-powder-dr-20090901/#httplink">a mechanism</a> for associating metadata with a resource by adding an HTTP <code>Link</code> header field to the HTTP response to a GET or HEAD operation (other HTTP operations are not excluded, but are not considered here).  Since the POWDER specification was published, the HTTP linking draft has been approved by the IETF as [[LINK-REL]] (<a href="http://tools.ietf.org/html/rfc5988">http://tools.ietf.org/html/rfc5988</a>).
+          </p>
+          <p>
+            The same basic mechanism can be used for referencing provence data, for which a new link relation type is registered according to the template in <a href="#iana-considerations" class="sectionRef"></a> :
+            <code>
+              <pre class="example">
+                Link: <cite>provenance-URI</cite>; rel="provenance"
+              </pre>
+            </code>
+            When used in conjunction with an HTTP success response code (2xx ), this HTTP header indicates that <code><cite>provenance-URI</cite></code> is the URI of a provenance resource for which information is returned.  At this time, the meaning of provenance links returned with other HTTP response codes is not defined: future revisions of this specification may define interpretations for these.
+          </p>
+          <p>
+            An HTTP response MAY include multiple provenance link headers, indicating a number of different resources that are known to the responding server, each providing provenance about the accessed resource.
+          </p>
+
+          <section>
+            <h2>Open issues</h2>
+            <p>
+              Are the provenance resources indicated in this way to be considered authoritative?  I.e. if the client trusts information returned by the server (e.g. is prepared to act on inferences based on the returned data), should it also trust the provenance data, or should trust in the linked provenance data be determined separately?  If the linked data <em>is</em> to be trusted, then the data from multiple linked provenance resources MUST be consistent if it is to be meaningful.  I favour an approach whereby trust in the provenance resources is established independently, which is similar to the situation for any other resource; e.g. based on the domain that serves it, or an associated digital signature.
+            </p>
+          </section>
+
+        </section>
+
+        <section>
+          <h2>Resource presented as HTML</h2>
+          <p>
+            For a document presented as HTML or XHTML, without regard for how it has been obtained, [[POWDER-DR]] describes <a href="http://www.w3.org/TR/2009/REC-powder-dr-20090901/#assoc-markup">a mechanism</a> for associating metadata with a resource by adding a <code>&lt;Link&gt;</code> element to the HTML <code>&lt;head&gt;</code> section.
+          </p>
+          <p>
+            The same basic mechanism can be used for referencing provence data, for which a new link relation type is registered according to the template in <a href="#iana-considerations" class="sectionRef"></a> @@CHECK USE OF LINK RELATION REGISTRY IS OK HERE@@:
+            <code>
+              <pre class="example">
+                &lt;html xmlns="http://www.w3.org/1999/xhtml"&gt;
+                   &lt;head&gt;
+                      &lt;meta name="wdr.issuedby" content="http://authority.example.org/company.rdf#me"/&gt;
+                      &lt;link rel="provenance" href="<cite>provenance-URI</cite>"&gt;
+                      &lt;title&gt;Welcome to example.com &lt;/title&gt;
+                   &lt;/head&gt;
+                   &lt;body&gt;
+                      ...
+                   &lt;/body&gt;
+                &lt;/html&gt;
+              </pre>
+            </code>
+            This element indicates that <code><cite>provenance-URI</cite></code> is the URI of a provenance resource for the containing document.
+          </p>
+          <p>
+            An HTML document header MAY include multiple provenance link elements, indicating a number of different resources that are known to the creator of the document, each providing provenance about the document resource.
+          </p>
+          <p>
+            See in particular <a href="http://tools.ietf.org/html/rfc5988#appendix-A">Appendix A.  Notes on Using the Link Header with the HTML4 Format</a> of RFC5988 for further notes about using link relation types in HTML.
+          </p>
+          <section>
+            <h2>Open issues</h2>
+            <p>
+              @@TODO - 
+              The POWDER specification also adds: Documents MAY also include any of the attribution data from the POWDER document in meta tags. In particular, the issuedby field is likely to be useful to user agents deciding whether or not to fetch the full POWDER document. Any attribution data encoded in meta tags within an HTML document should be the same as that in the POWDER document. In case of discrepancy, the POWDER document should be taken as more authoritative.  Is there a parallel we should add here for provenance?
+            </p>
+          </section>
+
+          </p>
+        </section>
+
+        <section>
+          <h2>Resource presented as RDF</h2>
+          <p>
+            If a resource is presented as RDF (in any of its recognized syntaxes, including RDFa), it may contain references to its own provenance using additional RDF statements.
+          </p>
+          <p>
+            For this purpose a new RDF property, <code>prov:hasProvenance</code>, is defined as a relation between two resources, where the object of the property is a resource that provides provenance data about the subject resource.  Multiple <code>prov:hasProvenance</code> assertions may be made about a subject resource.
+          </p>
+          <p>
+            @@TODO: example
+          </p>
+          <p>
+            @@TODO: document namespace.  Check naming style.  Use provenance model namespace?  Define as part of model?
+          </p>
+        </section>
+
+        <section>
+          <h2>Third party services</h2>
+          <p>
+            The mechanisms for provenance discovery described above have all assumed the provenance URI is being supplied by the provider of the original resource.  Where provenance information is provided by a third party without any collaboration from the original resource provider, the provenance link cannot be provided directly and a different approach must be considered.
+          </p>
+          <p>
+            We assume that the application or person requesting provenance information has the URI or other unique identification of the resource for which provenance is required, and also has a URI for a third-party service that provides a provenance information service.  Specifically, the third party service URI is the URI of a SPARQL endpoint which is queried for the desired provenance information.
+          </p>
+          <p>
+            If the requester has a URI for the original resource, they simple issue a simple SPARQL query for the URI(s) of any associated provenance data; e.g., if the original resource has URI <code>http://example.org/resource</code>, 
+            <code>
+              <pre class="example">
+                @prefix prov: &lt;@@TBD&gt;
+                SELECT ?provenance_uri WHERE
+                {
+                  &lt;http://example.org/resource&gt; prov:hasProvenance ?provenance_uri
+                }
+              </pre>
+            </code>
+          </p>
+          <p>
+            If the requester has identifying information that is not the URI of the original resource, then they will need to construct a more elaborate query to locate the target resource and obtain its provenance URI(s).  The nature of identifying information that can be used in this way will depend upon the third party service used,  further definition of which is out of scope for this specification.  For example, a query for a document identified by a DOI, say <code>1234.5678</code>, might look like this:
+            <code>
+              <pre class="example">
+                @prefix prov: &lt;@@TBD&gt;
+                @prefix idservice: &lt;@@TBD&gt;
+                SELECT ?provenance_uri WHERE
+                {
+                  [ idservice:hasDOI "1234.5678" ] prov:hasProvenance ?provenance_uri
+                }
+              </pre>
+            </code>
+          </p>
+          <p>
+            The mechanisms described here focus on finding the URI(s) for provenance information.  Below, <a href="#querying-provenance-data" class="sectionRef"></a> will consider access to provenance information for which there is no separate URI.
+          </p>
+        </section>
+
+    </section>
+    
+    <section>
+      <h2>Querying provenance data</h2>
+      <p>
+        (This section will describe the use of a SPARQL endpoint serice to obtain provenance information directly from a service provider.  No new protocol or vocabulary elements are defined: the mechanisms are used are thosed described above, coupled with possible use of provenance vocabulary terms in a SPARQL query.)
+      </p>
+      <p>
+        @@TODO
+      </p>
+    </section>
+
+    <section class="informative">
+      <h2>Provenance service discovery</h2>
+      <p>
+        (How to discover provenance services.  There is nothing particular about provenance on this respect, and this section will discuss some of the available options without adding any new normative specification.)
+      </p>
+      <p>
+        @@TODO
+      </p>
+    </section>
+
+    <section>
+      <h2>IANA considerations</h2>
+      <p>This document requests registration of "provenance" link relation, per <a href="http://tools.ietf.org/html/rfc5988#section-6.2.1">section-6.2.1 of RFC 5988</a>.  @@TODO At an appropriate time (??), the following template should be submitted to link-relations@ietf.org:
+      </p>
+      <p>
+        <dl>
+          <dt>Relation Name:</dt>
+          <dd>
+            <code>provenance</code>
+          </dd>
+          <dt>Description:</dt>
+          <dd>
+            the resource identified by target URI of the link provides provenance information about the resource identified by the context link
+          </dd>
+          <dt>Reference:</dt>
+          <dd>
+            @@this spec, @@provenance-model-spec
+          </dd>
+          <dt>Notes:</dt>
+          <dd>
+            ...
+          </dd>
+          <dt>Application Data:</dt>
+          <dd>
+            ...
+          </td>
+        </table>
+      </p>
+    </section>
+
+    <section>
+      <h2>Security considerations</h2>
+      <p>
+        Provenance is central to establishing trust in data. If provenance information is corrupted, it may lead agents (human or software) to draw inappropriate and possibly harmful conclusions.  Therefore, care is needed to ensure that the integrity of provenance data is maintained.
+      </p>
+      <p>
+        When using HTTP to access provenance information, or to determine a provenance URI, secure HTTP (https) SHOULD be used.
+      </p>
+      <p>
+        When retrieving a provenance URI from a document, steps SHOULD be taken to ensure the document itself is an accurate copy of the original whose author is being trusted (e.g. signature checking, or verifying its checksum aainst an author-provided secure web service). against
+      </p>
+      <p>
+        @@TODO ... privacy, access control to provenance (from Edinburgh meeting).  In particular, note that the fact that a resource is openly accessible does not mean that its provenance information should also be.
+      </p>
+      <p>
+        @@TODO ... more, probably
+      </p>
+    </section>
+    
+    <section class='appendix'>
+      <h2>Acknowledgements</h2>
+      <p>
+        Many thanks to Robin Berjon for making our lives so much easier with his cool <a href="http://dev.w3.org/2009/dap/ReSpec.js/documentation.html">ReSpec</a> tool.
+      </p>
+    </section>
+  </body>
+</html>
