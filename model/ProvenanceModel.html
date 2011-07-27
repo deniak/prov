@@ -118,7 +118,7 @@ evolve in the first Public Working Draft of the Conceptual Model.</p>
 <p>Let us consider a shared file system in which journalists Alice, Bob, Charles, David, and Edith can share and edit a crime statistics file.
 
 <p>
-Time t: Alice creates an empty file in /share/crime.txt
+Time t: Alice creates an empty file in /share/crime.txt. This is recorded as BOB e1.
 </p>
 
 <p>
@@ -126,12 +126,14 @@ Time t+1: Bob appends the following line to /share/crime.txt:
 <pre>
 There was a lot of crime in London last month.
 </pre>
+This is recorded as BOB e2.
 </p>
 
 <p>Time t+2: Charles emails the contents of /share/crime.txt
 <pre>
 cat /share/crime.txt | sendmail ...
 </pre>
+This is BOB e4.
 </p>
 
 <p>
@@ -139,12 +141,21 @@ Time t+3: David edits file /share/crime.txt as follows.
 <pre>
 There was a lot of crime in London and New-York last month.
 </pre>
+This is BOB e3.
 </p>
 
 <p>Time t+4: Edith emails the contents of /share/crime.txt
 <pre>
 cat /share/crime.txt | sendmail ...
 </pre>
+This is BOB e5.
+</p>
+
+<p>During interval [t+3, t+4[ a separate assertion is made about the C-entity represented by the file. This includes the new <em>disclaimer</em> attribue and is recorded as BOB e6. 
+<pre>
+cat /share/crime.txt | sendmail ...
+</pre>
+
 </p>
 
     </section> 
@@ -160,7 +171,7 @@ bob(e2, [ type: "File", location: "/shared/crime.txt", creator: "Alice", content
 bob(e3, [ type: "File", location: "/shared/crime.txt", creator: "Alice", content: "There was a lot of crime in London and New York last month."])
 bob(e4)
 bob(e5)
-bob(e6, [ type: "File", location: "/shared/crime.txt", creator: "Alice", content: "There was a lot of crime in London and New York last month."], disclaimer: "some text"))
+bob(e6, [ type: "File", location: "/shared/crime.txt", creator: "Alice", content: "There was a lot of crime in London and New York last month.", disclaimer: "some text"])
 </pre>
 </p>
 
@@ -530,7 +541,7 @@ the characterized entity denoted by <b>B</b>.
 
 <p>A derivation, which by definition expresses that some characterized entity is transformed from, created from, or affected by another characterized entity, entails a process execution that transforms, creates or affects this characterized entity.</p>
 
-<p>This is formalized by a novel inference, referred to as <em>process execution introduction</em>:
+<p>This is formalized by the following inference rule, referred to as <em>process execution introduction</em>:<br/>
 if <b>isDerivedFrom(e1,e0)</b> holds, then there exists a process execution <b>pe</b>, and roles <b>r0</b>,<b>r1</b>,
 such that:
   <b>isGeneratedBy(e1,pe,r1)</b> and <b>uses(pe,e0,r0)</b>.</p>
@@ -553,7 +564,7 @@ The converse inference does not hold. Indeed, when a generation <b>isGeneratedBy
 <p>The relationship <dfn id="dfn-isDerivedFrom+">isDerivedFrom+</dfn> is the transitive closure of <b>isDerivedFrom</b>.</p>
 
 <p>Whereas <b>isDerivedFrom(e1,e0)</b>is an assertion that corresponds to a single process execution, <b>isDerivedFrom+(e1,e0)</b> is obtained by transitive closure <b>isDerivedFrom</b>.
-In addition, this specification introduces a further assertion <b>isDerivedFromInMultipleSteps(e1,e0)</b>, which may correspond to one or more process executions.</p>
+In addition, this specification introduces a further assertion <b>isDerivedFromInMultipleSteps(e1,e0)</b>, which may correspond to one or more process executions. The inference rule above (how do you reference?) cannot be used on this assertion, as the number of Process Executions involved in the derivation is not known.</p>
 </section>
 
 
@@ -744,13 +755,13 @@ an agent with respect to a specific process execution.</p>
 are mandatory since they allow for uniform data structures.  To facilitate
 the writing of these assertions when a role is unknown by the
 asserter, syntactic notations MAY allow these to be written without a role. In such a case, a default, uniquely named role from the set
-'unspecified role' will be assumed; the unspecified roles are
+'unspecified role' will be assumed. A countable set of unique labels can be used to denote unspecified roles, as in:
 <b>unspecified0</b>, <b>unspecified1</b>, <b>unspecified2</b>, ....
 
 <pre class="example">
-   uses(pe,e)   expands to    uses(pe,e,unspecified)
+   uses(pe,e)   expands to    uses(pe,e,unspecified1)
 </pre>
-where unspecified is an unspecified role.
+where unspecified1 is an unspecified role.
 </p>
 
 <p> The set of all Use (resp. Generation, Control) assertions that refer to a given process execution MUST contain at most one occurrence of a given role.</p>
