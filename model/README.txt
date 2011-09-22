@@ -25,3 +25,5 @@ and have been closed pending review:
   this issue:
    - preliminaries section: to introduce conceputal model
    - section 6, PROV DM: refers to 'entity expression'
+
+-PM: addressing Khalid's comments
