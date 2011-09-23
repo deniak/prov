@@ -2127,100 +2127,7 @@ Location is an OPTIONAL attribute of entity expressions and process execution ex
 
 </section>
 
-
-<section id="expression-Collection">
-<h3>Collections</h3>
-
-The purpose of this section is to enable modelling of part-of relationships amongst entities. In particular, a form of <strong>collection</strong> entity type is introduced, with relations for asserting
-<ul>
-  <li>that a new entity has been added to the collection
-  <li>that a new entity has been removed from the collection
-  <li>that an entity is a member of the collection
- </ul>
-
- A collection expression is defined as follows.
-<div class='grammar'>
-<span class="nonterminal">collectionExpression</span>&nbsp;:=  
-<span class="nonterminal">membershipExpression</span>
-| <span class="nonterminal">entityRemovalExpression</span>
-| <span class="nonterminal">entityAdditionExpression</span>  <br/>
-<span class="nonterminal">membershipExpression</span>&nbsp;:=  
-<span class="name">wasMemberOf</span> 
- <span class="name">(</span>
- <span class="nonterminal">entityExpression</span>
- <span class="name">,</span>
-<span class="nonterminal">entityExpression</span>
- <span class="name">,</span>
-  <span class="nonterminal">entityExpression</span>
-  <span class="name">,</span>
-  <span class="nonterminal">position</span>
-  <span class="name">)</span>
-<br/>
-
-  <span class="nonterminal">entityRemovalExpression</span>&nbsp;:=  
-<span class="name">wasRemovedFrom</span> 
- <span class="name">(</span>
- <span class="nonterminal">entityExpression</span>
- <span class="name">,</span>
-<span class="nonterminal">entityExpression</span>
- <span class="name">,</span>
-  <span class="nonterminal">entityExpression</span>
-  <span class="name">)</span>
-<br/>
-  
-  <span class="nonterminal">entityAdditionExpression</span>&nbsp;:=  
-<span class="name">wasAddedTo</span> 
- <span class="name">(</span>
- <span class="nonterminal">entityExpression</span>
- <span class="name">,</span>
-<span class="nonterminal">entityExpression</span>
- <span class="name">,</span>
-  <span class="nonterminal">position</span>
-  <span class="name">)</span>
-  </div>
-
-    In the expression:  <span class="name">wasMemberOf(e1,e2,p)</span>:
-
-  <ul>
-    <li> entity <span class="name">e1</span> is a member of a collection;
-    <li> entity <span class="name">e1</span> denotes the collection;
-    <li> <span class="name">p</span> denotes the position of  <span class="name">e1</span> in <span class="name">e2</span>. This argument is optional. The nature of the position depends on the specific collection type, and is left unspecified (in the case of a simple list, this is the position in the list)
-</ul>
-<p/>
-    Similarly, in expression <span class="name">wasRemovedFrom(e1,e2)</span>:
-     <ul>
-    <li>  <span class="name">e1</span> is a former member of a collection, which is now no longer a member;
-    <li> <span class="name">e1</span> denotes the collection;
-</ul>
-
-    Simmetrically, in expression <span class="name">wasAddedTo(e1,e2,p)</span>:
-     <ul>
-    <li>  <span class="name">e1</span> is a new member of a collection, which was previously not a member;
-    <li> <span class="name">e1</span> denotes the collection;
-           <li> <span class="name">p</span> denotes the position of  <span class="name">e1</span> in <span class="name">e2</span> after insertion.
-</ul>
-<p/>
-
-The following collection expressions:
-<pre class="example">
-<span class="name">wasAddedTo(e1,c1,p1)</span>
-<span class="name">memberOf(e1,c1,p1)</span>
-<span class="name">memberOf(e2,c1,p2)</span>
-<span class="name">memberOf(c1,c2,p3)</span>
-<span class="name">wasRemovedFrom(e1,c1)</span>
-</pre>
-assert that:
-<ul>
-  <li><span class="name">e1</span> was added to collection <span class="name">c1</span> at position <span class="name">p1</span>
-  <li><span class="name">e1</span> is a member of  collection <span class="name">c1</span> at position <span class="name">p1</span>
-  <li><span class="name">e2</span> is a member of collection <span class="name">c1</span> at position <span class="name">p2</span>
-  <li><span class="name">c1</span> (itself a collection) is a member of collection <span class="name">c1</span> at position <span class="name">p3</span>. This illustrates that collections can be nested within one another.
-  <li><span class="name">e1</span> was removed from collection <span class="name">c1</span>
-  </ul>
-</p>
-
-      </section> 
-      </section> 
+</section>
 
     <section id="extensibility-section"> 
 <h2>PROV-DM Extensibility Points</h2>
@@ -2255,11 +2162,122 @@ are also qualified by namespaces.</li>
 
 
     <section> 
-<h2>Shortcuts and extensions</h2>
+<h2>Standard extensions</h2>
 
+
+<section id="expression-Collection">
+<h3>Collections</h3>
+
+The purpose of this section is to enable modelling of part-of relationships amongst entities. In particular, a form of <strong>collection</strong> entity type is introduced, consisting of a set of key-value pairs. Key-value pairs provide a generic indexing structure that can be used to model commonly used data structures, including associative lists (also known as "dictionaries" in some programming languages), relational tables, ordered lists, and more.<br/>
+
+The relations introduced here are all specializations of the <a href="#expression-Derivation"><strong>wasDerivedFrom</strong></a> pe-linked derivation. They are designed to model:
+
+<ul>
+  <li><strong>insertion</strong>: a collection entity c' is obtained from collection entity c, by adding entity e having key k to c;
+  <li><strong>removal</strong>: a collection entity c' is obtained from collection entity c, by removing  entity e having key k from c;
+    <li><strong>selection</strong>: an entity e was selected from collection c using key k.
+ </ul>
+
+ A collection expression is defined as follows.
+<div class='grammar'>
+  <span class="nonterminal">collectionExpression</span>&nbsp;:=  
+<span class="nonterminal">collectionDerivationExpression</span>
+| <span class="nonterminal">keyDerivationExpression</span>
+| <span class="nonterminal">entityMembershipExpression</span>
+<br/>
+
+ <span class="nonterminal">collectionDerivationExpression</span>&nbsp;:=  
+<span class="name">wasAddedTo_Coll</span> 
+ <span class="name">(</span>
+ <span class="nonterminal">identifier</span>
+ <span class="name">,</span>
+<span class="nonterminal">identifier</span>
+  <span class="name">)</span>
+  |
+<span class="name">wasRemovedFrom_Coll</span> 
+ <span class="name">(</span>
+ <span class="nonterminal">identifier</span>
+ <span class="name">,</span>
+<span class="nonterminal">identifier</span>
+  <span class="name">)</span>
+<br/>
+
+   <span class="nonterminal">keyDerivationExpression</span>&nbsp;:=  
+<span class="name">wasAddedTo_Key</span> 
+ <span class="name">(</span>
+ <span class="nonterminal">identifier</span>
+ <span class="name">,</span>
+<span class="nonterminal">identifier</span>
+  <span class="name">)</span>
+|
+<span class="name">wasRemovedFrom_Key</span> 
+ <span class="name">(</span>
+ <span class="nonterminal">identifier</span>
+ <span class="name">,</span>
+<span class="nonterminal">identifier</span>
+  <span class="name">)</span>
+  <br/>
+
+  <span class="nonterminal">entityMembershipExpression</span>&nbsp;:=  
+<span class="name">wasAddedTo_Entity</span> 
+ <span class="name">(</span>
+ <span class="nonterminal">identifier</span>
+ <span class="name">,</span>
+<span class="nonterminal">identifier</span>
+  <span class="name">)</span>
+<br/>
+  </div>
+
+    Expression:  <span class="name">wasAddedTo_Coll(c2,c1)</span> (resp.  <span class="name">wasRemovedFrom_Coll(c2,c1)</span>) denotes that collection  <span class="name">c2</span> is an updated version of collection <span class="name">c1</span>, following an insertion (resp. deletion) operation.<p/>
+  
+    Expression:  <span class="name">wasAddedTo_Key(c,k)</span>  (resp.  <span class="name">wasRemovedFrom_Key(c,k)</span>) denotes that collection <span class="name">c</span> had 
+ a new value with key <span class="name">k</span> added to (resp. removed from) it.<p/>
+  
+    Expression:  <span class="name">wasAddedTo_Entity(c,e)</span>   denotes that collection <span class="name">c</span> had entity
+ <span class="name">e</span>   added to it.
+  <p/>
+
+
+<pre class="example">
+Consider the following assertions:
+
+  <span class="name">wasAddedTo_Coll(c2,c1)</span>
+  <span class="name">wasAddedTo_Key(c2,k1)</span>
+  <span class="name">wasAddedTo_Entity(c2,e1)</span>
+
+  <span class="name">wasAddedTo_Coll(c3,c2)</span>
+  <span class="name">wasAddedTo_Key(c3,k2)</span>
+  <span class="name">wasAddedTo_Entity(c3,e2)</span>
+
+  <span class="name">wasRemovedFrom_Coll(c4,c3)</span>
+  <span class="name">wasRemovedFrom_Key(c4,k1)</span>
+
+</pre>
+The corresponding graphical representation is shown below.<p/>
+
+<img src="collections.png" align="center"/>
+
+
+<p/>  With these assertions:
+  <ul>
+    <li><span class="name">c2</span> is known to contain the key-value pair <span class="name">(k1,e1)</span>
+    <li><span class="name">c3</span> is known to contain pairs <span class="name">(k1,e1)</span> and  <span class="name">(k2,e2)</span>.
+    <li><span class="name">c4</span> is known <em>not</em> to contain pair <span class="name">(k1,e1)</span> and to contain pair <span class="name">(k2,e2)</span>.  
+  </ul>
+</p>
+
+      </section> 
+
+<section>
+
+<h3>Common relations</h3>
+  
 <div class='issue'>There are a number of commonly used provenance relations in particular for the web that are not in the model. For practical use and uptake, it would be good to have definitions of these in the provenance model. These concepts should be defined in terms of the already existing "core" concepts. This is  <a href="http://www.w3.org/2011/prov/track/issues/44">ISSUE-44</a>.</div>
 
 <div class='note'>This section needs editing. It needs to be aligned the terminology of previous sections and it needs to adopt the same presentation style. </div>
+
+
+
 
 <section>
 <h3>Quotation</h3>
@@ -2333,7 +2351,7 @@ Represents a characterized thing in which another characterized thing first appe
 
 </section>
     </section> 
-
+</section>
 
 <section class="appendix"> 
 <h2>Illustration Conventions</h2> 
