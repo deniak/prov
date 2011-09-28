@@ -1,0 +1,52 @@
+http://dvcs.w3.org/hg/prov/file/4950f94a3670/ontology/components/readme.txt
+about
+http://dvcs.w3.org/hg/prov/file/4950f94a3670/ontology/components/
+--------------------------------------------------------------------------------------------------------------------------------------------
+editor: Timothy Lebo (http://tw.rpi.edu/instances/TimLebo)
+
+== Introduction ==
+
+This directory contains small components of OWL axioms that _can_ contribute to the PROV ontology [1], or any variant of the PROV ontology.
+
+Note that the presence of an axiom as a component _does_not_ imply that it is a part of the authoritative OWL encoding [1] of PROV.
+
+This collection of components exists to provide concrete encodings of proposals while the authoritative OWL encoding [1] is developed.
+
+It also exists to facilitate others in constructing their own variants (i.e., extensions) of the authoritative PROV OWL encoding [1].
+
+Thus, these components will likely be a SUPERSET of the authoritative OWL encoding [1], and may even be logically inconsistent if all are 
+incorporated into a single OWL ontology.
+
+== Class components ==
+
+The following files describe some classes that can become part of the PROV ontology [1]:
+
+* Controller.ttl       - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#Controller
+* ProcessExecution.ttl - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#ProcessExecution
+
+== Property components ==
+
+The following files describe some properties that can become part of the PROV ontology [1]:
+
+* assumedBy.ttl                - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#assumedBy
+* eventuallyUsed.ttl           - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#eventuallyUsed
+* generated.ttl                - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#generated
+* hasLocation.ttl              - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#hasLocation
+* used.ttl                     - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#used
+* wasComplementOf.ttl          - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasComplementOf
+* wasControlledBy.ttl          - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasControlledBy
+* wasEventuallyGeneratedBy.ttl - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasEventuallyGeneratedBy
+* wasGeneratedBy.ttl           - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasGeneratedBy
+
+== Example instance data for each component ==
+
+While files in this directory (e.g. 'assumedBy.ttl') contain OWL axioms, dirctories (e.g. 'assumedBy/') are also created and named to 
+correspond with the OWL axiom component file.
+
+For example, assumedBy.ttl encodes 'prov:assumedBy rdfs:domain prov:Role',
+while 'assumedBy/appending-a-file-to-itself.ttl' and 'assumedBy/khalid-restaurant.ttl'
+provide examples of how the axioms are intended to be used.
+
+== References ==
+
+[1] http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/ProvenanceOntology.owl
