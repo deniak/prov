@@ -23,5 +23,5 @@ and have been closed pending review:
 - ISSUE-85: the email discussions have indicated where the origin of
   the confusion arises from.  Multiple changes have been introduced to tackle
   this issue:
-   - preliminaries section: to introduce conceputal model
+   - preliminaries section: to introduce conceptual model
    - section 6, PROV DM: refers to 'entity expression'
