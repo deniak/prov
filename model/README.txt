@@ -26,4 +26,13 @@ and have been closed pending review:
    - preliminaries section: to introduce conceputal model
    - section 6, PROV DM: refers to 'entity expression'
 
--PM: addressing Khalid's comments
+- ISSUE-50: definition of process ordering now incorporated
+
+- ISSUE-48: definition of revision also included
+
+- ISSUE-49: definition of participation also included
+
+- ISSUE-51: asserter now defined
+
+- ISSUE-81: container and account now defined
+            scope of identifier discussed in account section
