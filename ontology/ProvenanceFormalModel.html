@@ -26,6 +26,12 @@
           "<a href=\"http://dvcs.w3.org/hg/prov/raw-file/tip/paq/provenance-access.html\"><cite>Provenance Access and Query</cite></a>. "+
           "2011, Work in progress. "+
           "URL: <a href=\"http://dvcs.w3.org/hg/prov/raw-file/tip/paq/provenance-access.html\">http://dvcs.w3.org/hg/prov/tip/paq/provenance-access.html</a>",
+
+		"PROV-Ontology-Namespace":
+          "Luc Moreau, Paolo Missier"+
+          "<a href=\"https://dvcs.w3.org/hg/prov/file/4452648d5a9b/ontology/ProvenanceOntology.owl\"><cite>PROV Ontology Namespace</cite></a>. "+
+          "2011, Work in progress. "+
+          "URL: <a href=\"https://dvcs.w3.org/hg/prov/file/4452648d5a9b/ontology/ProvenanceOntology.owl\">https://dvcs.w3.org/hg/prov/file/4452648d5a9b/ontology/ProvenanceOntology.owl</a>",
  	  };
       var respecConfig = {
           // specification status (e.g. WD, LCWD, NOTE, etc.). If in doubt use ED.
@@ -74,6 +80,9 @@
           // only "name" is required. Same format as editors.
 
           authors:  [
+              { name: "Stian Soiland-Reyes",
+                url:"http://soiland-reyes.com/stian/",
+                company: "University of Manchester, UK" },
               { name: "TBD" },
           ],
           
@@ -106,10 +115,10 @@
     <section>
       <h2>Introduction</h2>
       <p>
-        PROV Formal Model (also PROV ontology) defines the normative modeling of the PROV Data Model [[PROV-DM]] using the W3C OWL2 Web Ontology Language. This document specification describing the set of classes, properties, and restrictions that constitute the PROV ontology, which have been introduced in the PROV Data Model [[PROV-DM]]. This ontology specification provides the foundation for implementation of provenance applications in different applications using the PROV ontology for representing, exchanging, integrating provenance information. Together with the PROV Access and Query [[PROV-PAQ]] and PROV Data Model [[PROV-DM]], this document forms a framework for provenance information management in domain-specific applications.
+        PROV Formal Model (also PROV ontology) defines the normative modeling of the PROV Data Model [[PROV-DM]] using the W3C OWL2 Web Ontology Language. This document specification describes the set of classes, properties, and restrictions that constitute the PROV ontology, which have been introduced in the PROV Data Model [[PROV-DM]]. This ontology specification provides the foundation for implementation of provenance applications in different applications using the PROV ontology for representing, exchanging, and integrating provenance information. Together with the PROV Access and Query [[PROV-PAQ]] and PROV Data Model [[PROV-DM]], this document forms a framework for provenance information management in domain-specific Web-based applications.
       </p>
 	  <p>
-		The PROV ontology classes and properties are defined such that they can be specialized for modeling application-specific provenance information in a variety of domains. Thus, the PROV ontology is expected to serve as a <i>reference model</i> for domain-specific provenance ontology and thereby facilitate consistent provenance interchange. This document used an example <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> introduced in the PROV Data Model [[PROV-DM]] to demonstrate the specialization of PROV ontology. 
+		The PROV ontology classes and properties are defined such that they can be specialized for modeling application-specific provenance information in a variety of domains. Thus, the PROV ontology is expected to serve as a <i>reference model</i> for domain-specific provenance ontology and thereby facilitate consistent provenance interchange. This document uses an example <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> introduced in the PROV Data Model [[PROV-DM]] to demonstrate the specialization of PROV ontology. 
 	  </p>
 	  <p>
 		Finally, this document describes the formal semantics of the PROV ontology using the OWL2 formal semantics, [[!OWL2-DIRECT-SEMANTICS]], [[!OWL2-RDF-BASED-SEMANTICS]], and a set of provenance-specific inference rules. This is expected to support provenance implementations to automatically check for consistency of provenance information represented using PROV ontology and explicitly assert implicit provenance knowledge. 
@@ -118,162 +127,135 @@
 	      NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and
 	      "OPTIONAL" in this document are to be interpreted as described in
 	      [[!RFC2119]].</p>
-    </section>
-    <section>
-      <h2>OWL2 Encoding of the Provenance Model</h2>
-      <p>The PROV Data Model document [[PROV-DM]] introduces an example <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> describing the creation of crime statistics file stored on a shared file system and edited by journalists Alice, Bob, Charles, David, and Edith. The example scenario can be encoded as a <a href = "http://www.w3.org/TR/rdf-primer/"> Resource Description Framework (RDF) </a> graph in <a href = "">Figure 1</a>:</p>
-	<div class='issue'>insert figure 1</div>
-      <p><a href = "">Figure 1</a> represents both the Provenance ontology schema and the instance information. For example,
-		<ul>
-		<li><a href="#agent">Agent</a>, e.g. alice, bob, and edith </li>
-		<li><a href="#processexecution">ProcessExecution</a>, e.g. fileCreation, fileAppending </li>
-		<li>specialization of <a href="#entity">Entity</a>, e.g. e1, e2, and e3 </li>
-		</ul>
-	  </p>
-	  <p>Example given below describes the provenance of <a href="http://dvcs.w3.org/hg/prov/raw-file/default/ontology/ProvenanceFormalModel.html#entity">Entity</a> e2 using RDF/XML syntax
-		<div class="exampleOuter">
-			<pre class="example">
-			&lt;?xml version="1.0"?&gt;
-			&lt;rdf:RDF
-			    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
-			    xmlns:prov="http://www.w3.org/PROV/ProvenanceOntology.owl#"
-			    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" 
-			    xmlns:cf="http://www.w3.org/PROV/CrimeFileOntology.owl#"&gt; 
-
-			    &lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#e2"&gt;
-				  &lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#CrimeFile"/&gt;
-				  &lt;prov:wasGeneratedBy&gt;
-				  &lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe1"&gt;
-					&lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#FileAppending"/&gt;
-					&lt;prov:wasControlledBy&gt;
-						&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#Bob"&gt;
-							&lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#Journalist"/&gt;
-						&lt;/rdf:Description&gt;
-					&lt;/prov:wasControlledBy&gt;						
-				  &lt;/rdf:Description&gt;
-				  &lt;/prov:wasGeneratedBy&gt;
-				  &lt;prov:wasDerivedFrom rdf:resource="http://www.w3.org/PROV/CrimeFile#e1"/&gt;
-				  &lt;cf:hasLocation&gt;
-					&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#sharedDirectoryLocation1"&gt;
-						&lt;cf:hasFilePath rdf:datatype="http://www.w3.org/2001/XMLSchema#string"&gt;/share/crime.txt&lt;/cf:hasFilePath&gt;
-						&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#Location"/&gt;
-					&lt;/rdf:Description&gt;
-				  &lt;/cf:hasLocation&gt; 
-				  &lt;cf:hasFileContent rdf:datatype="http://www.w3.org/2001/XMLSchema#string"&gt;There was a lot of crime in London last month.&lt;/cf:hasFileContent&gt;				 
-			     &lt;/rdf:Description&gt;
-				 &lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe2"&gt;
-				   &lt;prov:Used rdf:resource="http://www.w3.org/PROV/CrimeFile#e2"/&gt;
-			     &lt;/rdf:Description&gt;
-			  &lt;/rdf:RDF&gt;
-		</pre>
-		</div> 
-	  </p>
-	
 	  <section> 
-	  	<h3>Visualization of the Provenance ontology</h3>
-		<h4>Hierarchical view of the ontology</h4>
-		<img src="http://www.w3.org/2011/prov/wiki/images/8/8d/CurrentHierarchy.png" />		
+		<h3>Guide to this Document</h3>
+		<p> This document is intended for provide an understanding of the PROV ontology and how it can be used by various applications to represent their provenance information. The intended audience of this document include users who are new to provenance modeling as well experienced users who would like their provenance model compatible with the PROV ontology to facilitate standardization.This document assumes a basic understanding of the W3C OWL2 specification , including modeling of classes, properties, and restrictions in an OWL2 ontology. Readers are referred to the OWL2 documentations, starting with the [[!OWL2-PRIMER]], for the OWL2 specification. 
+		</p>
+		<p><a href="#prov-ontology--owl-encoding-of-prov-data-model">Section 2</a> describes the mapping of the PROV Data Model [[PROV-DM]] to the PROV ontology. <a href="#specializing-provenance-ontology-for-domain-specific-provenance-applications">Section 3</a> introduces the classes and properties of the PROV ontology. <a href="#specializing-provenance-ontology-for-domain-specific-provenance-applications">Section 4</a> describes the approach used to specialize the PROV ontology create a domain specific ontology for an example <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario">provenance scenario</a> introduced in the PROV Data Model [[PROV-DM]]. The PROV ontology supports a set of provenance entailments and these are described in <a href="#entailments-supported-by-the-provenance-model">Section 5</a>.
+		</p>
+      </section>
+    </section>
+	<section>
+      <h2>PROV Ontology</h2>
+      <p> The PROV Data Model [[PROV-DM]] introduces a minimal set of concepts to represent provenance information in a variety of application domains. This document maps the PROV Data Model to PROV Ontology using the OWL2 ontology language, which facilitates a fixed interpretation and use of the PROV Data Model concepts based on the formal semantics of OWL2 [[!OWL2-DIRECT-SEMANTICS]] [[!OWL2-RDF-BASED-SEMANTICS]]. 
+	  </p>
+	  <p>The PROV Ontology is not designed to be used directly in a domain application and its Classes and Properties represent "higher-level" or abstract level concepts that can be specialized further for representing domain-specific provenance information. We briefly introduce some of the OWL2 modeling terms that will be used to describe the PROV ontology. An OWL2 <i>instance</i> is an individual object in a domain of discourse, for example a person named Alice or a car, and a set of individuals sharing a set of common characteristics is called a <i>class</i>. Person and Car are examples of classes representing the set of individual persons and cars respectively. The OWL2 object properties are used to link individuals, classes, or create a property hierarchy. For example, the object property "hasOwner" can be used to link car with person. The OWL2 datatype properties are used to link individuals or classes to data values, including XML Schema datatypes [[!XMLSCHEMA-2]].   
+	  </p>
+	  <p>The PROV Data Model document [[PROV-DM]] introduces an example <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> describing the creation of crime statistics file stored on a shared file system and edited by journalists Alice, Bob, Charles, David, and Edith. This scenario is used as a running example in this document to describe the PROV ontology classes and properties, the specialization mechanism  and entailments supported by the PROV ontology. 
+	  </p>
+	  <section> 
+	  	<h3>OWL2 Syntax Used in this Document</h3>
+	    <p>We use the RDF/XML syntax, which is the mandatory syntax supported by all OWL2 syntax [[!OWL2-PRIMER]] to represent the PROV ontology. The OWL2 document for the PROV ontology is available at [[PROV-Ontology-Namespace]], which is also the default namespace for PROV ontology and is denoted by "PROV".
+		</p>
 	  </section>
+	</section>
+    <section>
+      <h2>PROV Ontology: Classes and Properties</h2>    	
+      <p> We now introduce the classes and properties that constitute the PROV ontology. We first give a textual description of each ontology term, followed by OWL2 syntax representing the ontology term and an example use of the term in the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario">provenance scenario</a>.
+	  </p>
       <section> 
 	  	<h3>Classes</h3>
-	    <p>The Provenance Model consists of the following classes. </p>
+	      <p>The PROV ontology consists of seven classes that can be organized in a taxonomic structure.
+		  </p>	
+		  <img src="diagram-history/khalidDiagrams/Ontology_hierarchy.png"
+          style="width: 50%; min-width: 25em; max-width: 37em" /><br>
+		  <p/> 
 	    <p><i>Note: CamelBack notation is used for class names</i></p> 
 	    <section>
-		<h4>Entity</h4>
-		<div><b>Class Description</b></div>
-	    <p>Entity is defined to be "An Entity represents an identifiable characterized thing." [[PROV-DM]]</p>
-		<div><b>OWL syntax</b></div>
-		<pre> PROV:Entity rdfs:subClassOf owl:Thing. 
-		</pre>
-		<div><b>Example</b></div>
-		<p> Example of instances of class Entity from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are files with identifiers <i>e1</i> and <i>e2</i>. The RDF/XML syntax for asserting that e1 is an instance of Entity is given below.		
-		<div class="exampleOuter">
+		  <h4>Entity</h4>
+		  <div><b>Class Description</b></div>
+	      <p>Entity is defined to be "An Entity represents an identifiable characterized thing." [[PROV-DM]]</p>
+		  <div><b>OWL syntax</b></div>
+		  <pre> PROV:Entity rdfs:subClassOf owl:Thing. 
+		  </pre>
+		  <div><b>Example</b></div>
+		  <p> Example of instances of class Entity from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are files with identifiers <i>e1</i> and <i>e2</i>. The RDF/XML syntax for asserting that e1 is an instance of Entity is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#e1"&gt;
 				&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#Entity"/&gt;
 			</pre>
-		</div>		
-		<div class='note'> e1 is an instance of class Journalist, which is defined to be "sub-class" of class Agent in the CrimeFile ontology and class Agent is defined to be "sub-class" of class Entity. Hence, using standard RDFS entailment allows us to infer that e1 is also an instance of Entity.
-		</div>
-		<div class='issue'>How is domain specific data combined with the provenance model? This is <a href="http://www.w3.org/2011/prov/track/issues/65">ISSUE-65</a>.</div>
+		  </div>		
+		  <div class='note'> e1 is an instance of class Journalist, which is defined to be "sub-class" of class Agent in the CrimeFile ontology and class Agent is defined to be "sub-class" of class Entity. Hence, using standard RDFS entailment allows us to infer that e1 is also an instance of Entity.
+		  </div>
+		  <div class='issue'>How is domain specific data combined with the provenance model? This is <a href="http://www.w3.org/2011/prov/track/issues/65">ISSUE-65</a>.</div>
 
-		<div class='issue'>Definition of Entity is confusing, maybe over-complex <a href="http://www.w3.org/2011/prov/track/issues/85">ISSUE-85</a>.</div>
-
+		  <div class='issue'>Definition of Entity is confusing, maybe over-complex <a href="http://www.w3.org/2011/prov/track/issues/85">ISSUE-85</a>.</div>
 	    </section>
 		<section>
-		<h4>ProcessExecution</h4>	    
-		<div><b>Class Description</b></div>
-	    <p>ProcessExecution is defined to be "an identifiable activity, which performs a piece of work." [[PROV-DM]]</p>
-		<div><b>OWL syntax</b></div>
-		<pre>PROV:ProcessExecution rdfs:subClassOf owl:Thing.</pre>
-		<div><b>Example</b></div>
-		<p> Example of instances of class ProcessExecution from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are file creation (<i>pe0</i>) and file editing (<i>pe2</i>) . The RDF/XML syntax for asserting that pe2 is an instance of ProcessExecution is given below.		
-		<div class="exampleOuter">
+		  <h4>ProcessExecution</h4>	    
+		  <div><b>Class Description</b></div>
+	      <p>ProcessExecution is defined to be "an identifiable activity, which performs a piece of work." [[PROV-DM]]</p>
+		  <div><b>OWL syntax</b></div>
+		  <pre>PROV:ProcessExecution rdfs:subClassOf owl:Thing.</pre>
+		  <div><b>Example</b></div>
+		  <p> Example of instances of class ProcessExecution from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are file creation (<i>pe0</i>) and file editing (<i>pe2</i>) . The RDF/XML syntax for asserting that pe2 is an instance of ProcessExecution is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe2"&gt;
 				&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#ProcessExecution"/&gt;
 			</pre>
-		</div>
-		<div class='note'> pe2 is an instance of class EmailProcessExecution, which is defined to be "sub-class" of class ProcessExecution in the CrimeFile ontology. Hence, using standard RDFS entailment allows us to infer that pe2 is also an instance of ProcessExecution.
-		</div>
+		  </div>
+		  <div class='note'> pe2 is an instance of class EmailProcessExecution, which is defined to be "sub-class" of class ProcessExecution in the CrimeFile ontology. Hence, using standard RDFS entailment allows us to infer that pe2 is also an instance of ProcessExecution.
+		  </div>
 	    </section>
 		<section>
-		<h4>Agent</h4>	    
-		<div><b>Class Description</b></div>
-	    <p>Agent is defined to be a "characterized entity capable of activity" [[PROV-DM]]</p>
-		<div><b>OWL syntax</b></div>
-		<pre>PROV:Agent rdfs:subClassOf PROV:Entity.</pre>
-		<div><b>Example</b></div>
-		<p> Example of instances of class Agent from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are <i>Alice</i> and <i>Edith</i>. The RDF/XML syntax for asserting that Alice is an instance of Agent is given below.		
-		<div class="exampleOuter">
+		  <h4>Agent</h4>	    
+		  <div><b>Class Description</b></div>
+	      <p>Agent is defined to be a "characterized entity capable of activity" [[PROV-DM]]</p>
+		  <div><b>OWL syntax</b></div>
+		  <pre>PROV:Agent rdfs:subClassOf PROV:Entity.</pre>
+		  <div><b>Example</b></div>
+		  <p> Example of instances of class Agent from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are <i>Alice</i> and <i>Edith</i>. The RDF/XML syntax for asserting that Alice is an instance of Agent is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#Alice"&gt;
 				&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#Agent"/&gt;
 			</pre>
-		</div>
-		<div class='note'> Similar to example for Entity, both Alice and Edith are instances of class Journalist, which is defined to be "sub-class" of class Agent in the CrimeFile ontology. Hence, using standard RDFS entailment allows us to infer that both Alice and Edith are also instances of Agent.
-		</div>
+		  </div>
+		  <div class='note'> Similar to example for Entity, both Alice and Edith are instances of class Journalist, which is defined to be "sub-class" of class Agent in the CrimeFile ontology. Hence, using standard RDFS entailment allows us to infer that both Alice and Edith are also instances of Agent.
+		  </div>
 	    </section>
 		<section>
-		<h4>Time</h4>	    
-	    <div><b>Class Description</b></div>
-	    <p>Time represents temporal information about entities in the Provenance model.</p>
-		<div><b>OWL syntax</b></div>
-	    <pre>PROV:Time rdfs:subClassOf owl:Thing.</pre>
-		<div><b>Example</b></div>
-		<p> Example of instances of class Time from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are <i>t</i> and <i>t+1</i>. The RDF/XML syntax for this asserting that t+1 is an instance of Time is given below.		
-		<div class="exampleOuter">
+		  <h4>Time</h4>	    
+	      <div><b>Class Description</b></div>
+	      <p>Time represents temporal information about entities in the Provenance model.</p>
+		  <div><b>OWL syntax</b></div>
+	      <pre>PROV:Time rdfs:subClassOf owl:Thing.</pre>
+		  <div><b>Example</b></div>
+		  <p> Example of instances of class Time from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are <i>t</i> and <i>t+1</i>. The RDF/XML syntax for this asserting that t+1 is an instance of Time is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#t+1"&gt;
 				&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#Time"/&gt;
 			</pre>
-		</div>
+		  </div>
 	    </section>
 		<section>
-		<h4>Revision</h4>	    
-	    <div><b>Class Description</b></div>
-	    <p>Revision is defined as a modified version of a Entity.</p> 
-		<div><b>OWL syntax</b></div>
-		<pre>PROV:Revision rdfs:subClassOf PROV:Entity.</pre>
-		<div class='issue'>Revision should be a class not a  property. This is <a href="http://www.w3.org/2011/prov/track/issues/48">ISSUE-48</a>.</div>
+		  <h4>Revision</h4>	    
+	      <div><b>Class Description</b></div>
+	      <p>Revision is defined as a modified version of a Entity.</p> 
+		  <div><b>OWL syntax</b></div>
+		  <pre>PROV:Revision rdfs:subClassOf owl:Thing.</pre>
+		  <div class='issue'>Revision should be a class not a  property. This is <a href="http://www.w3.org/2011/prov/track/issues/48">ISSUE-48</a>.</div>
 	    </section>
 		<section>
-		<h4>ProvenanceContainer</h4>	    
-	    <div><b>Class Description</b></div>
-	    <p>ProvenanceContainer is defined to be an aggregation of provenance assertions. A provenance container SHOULD have an URI associated with it.</p>
-		<div><b>OWL syntax</b></div>
-		<pre>PROV:ProvenanceContainer rdfs:subClassOf PROV:Entity.</pre>
-		<div class='issue'>Asserter needs to be defined. This is <a href="http://www.w3.org/2011/prov/track/issues/51">ISSUE-51</a>.</div>
-		<div class='issue'>Scope and Identifiers. This is <a href="http://www.w3.org/2011/prov/track/issues/81">ISSUE-81</a>.</div>
+		  <h4>ProvenanceContainer</h4>	    
+	      <div><b>Class Description</b></div>
+	      <p>ProvenanceContainer is defined to be an aggregation of provenance assertions. A provenance container SHOULD have an URI associated with it.</p>
+		  <div><b>OWL syntax</b></div>
+		  <pre>PROV:ProvenanceContainer rdfs:subClassOf owl:Thing.</pre>
+		  <div class='issue'>Asserter needs to be defined. This is <a href="http://www.w3.org/2011/prov/track/issues/51">ISSUE-51</a>.</div>
+		  <div class='issue'>Scope and Identifiers. This is <a href="http://www.w3.org/2011/prov/track/issues/81">ISSUE-81</a>.</div>
 	    </section>
 		<section>
-		<h4>Location</h4>
-		<div><b>Class Description</b></div>
-	    <p>Location is defined to be "is an identifiable geographic place (ISO 19112)." [[PROV-DM]]</p>
-	    <div><b>OWL syntax</b></div>
-		<pre>PROV:Location rdfs:subClassOf PROV:Entity.</pre>
-		<p> Example of instances of class Location from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is the location of the crime file in the shared directory <i>/share</i> with file path <i>/shared/crime.txt</i>. The RDF/XML syntax for asserting that the location of the crime file is the shared directory.		
-		<div class="exampleOuter">
+		  <h4>Location</h4>
+		  <div><b>Class Description</b></div>
+	      <p>Location is defined to be "is an identifiable geographic place (ISO 19112)." [[PROV-DM]]</p>
+	      <div><b>OWL syntax</b></div>
+		  <pre>PROV:Location rdfs:subClassOf owl:Thing.</pre>
+		  <p> Example of instances of class Location from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is the location of the crime file in the shared directory <i>/share</i> with file path <i>/shared/crime.txt</i>. The RDF/XML syntax for asserting that the location of the crime file is the shared directory.		
+		  <div class="exampleOuter">
 			<pre class="example">
 		&lt;cf:hasLocation&gt;
 			&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#sharedDirectoryLocation1"&gt;
@@ -281,25 +263,25 @@
 				&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#Location"/&gt;
 			&lt;/rdf:Description&gt;
 		  &lt;/cf:hasLocation&gt;
-		</pre>
-	    </div>
-		<div class='note'> Need to clarify whether "geographic" includes "geospatial"?
+		  </pre>
+	      </div>
+		  <div class='note'> Need to clarify whether "geographic" includes "geospatial"?
 	    </section>
 		<section>
-		<h4>Role</h4>	    
-		<div><b>Class Description</b></div>
-	    <p>Role is defined to be a "realizable entity" (cite?) "assumed by a Entity or an agent." [[PROV-DM]]</p>
-		<div><b>OWL syntax</b></div>
-		<pre>PROV:Role rdfs:subClassOf PROV:Entity.</pre>
-		<div><b>Example</b></div>
-		<p> Example of instances of class Role from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are <i>author</i> role assumed by Bob and <i>file creator</i> role assumed by Alice. The RDF/XML syntax for asserting that Bob assumes the role of an author is given below.		
-		<div class="exampleOuter">
+		  <h4>Role</h4>	    
+		  <div><b>Class Description</b></div>
+	      <p>Role is defined to be a "realizable entity" (cite?) "assumed by a Entity or an agent." [[PROV-DM]]</p>
+		  <div><b>OWL syntax</b></div>
+		  <pre>PROV:Role rdfs:subClassOf PROV:Entity.</pre>
+		  <div><b>Example</b></div>
+		  <p> Example of instances of class Role from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> are <i>author</i> role assumed by Bob and <i>file creator</i> role assumed by Alice. The RDF/XML syntax for asserting that Bob assumes the role of an author is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#Alice"&gt;
 				&lt;cf:assumesRole rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#author"/&gt;
 			</pre>
-		</div>
-		<div class='issue'>start to use Role + assumedBy as the controller of a process execution? -dg</div>
+		  </div>
+		  <div class='issue'>start to use Role + assumedBy as the controller of a process execution? -dg</div>
 	    </section>
 	  </section>
 	  <section> 
@@ -307,13 +289,13 @@
 	    <p>The Provenance Model consists of the following object properties. </p>
  	    <p><i>Note: Names of properties starts with a verb in lower case followed by verb(s) starting with upper case </i></p> 
 		<section>
-		<h4>wasGeneratedBy</h4>
-	    <p>wasGeneratedBy links Entity with ProcessExecution representing that Entity was generated as a result of ProcessExecution</p>
-	    <p><i>Note: No arity constraints are assumed between Entity and ProcessExecution</i></p>	
-		<img src="http://www.w3.org/2011/prov/wiki/images/b/b4/WasGeneratedBy.png" />
-		<div><b>Example</b></div>
-		<p> Example of wasGeneratedBy property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>e1 wasGeneratedBy pe0</i>. The RDF/XML syntax for asserting this is given below.		
-		<div class="exampleOuter">
+		  <h4>wasGeneratedBy</h4>
+	      <p>wasGeneratedBy links Entity with ProcessExecution representing that Entity was generated as a result of ProcessExecution</p>
+	      <p><i>Note: No arity constraints are assumed between Entity and ProcessExecution</i></p>	
+		  <img src="http://www.w3.org/2011/prov/wiki/images/b/b4/WasGeneratedBy.png" />
+		  <div><b>Example</b></div>
+		  <p> Example of wasGeneratedBy property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>e1 wasGeneratedBy pe0</i>. The RDF/XML syntax for asserting this is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#e1"&gt;
 				    &lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#CrimeFile"/&gt;
@@ -324,12 +306,12 @@
 					&lt;cf:isGeneratedBy&gt;
 				&lt;/rdf:Description&gt;	
 			</pre>
-		</div>
+		  </div>
 	    </section>
 		<section>
-		<h4>wasDerivedFrom</h4>
-        <p>wasDerivedFrom links two distinct characterized entities, where "some characterized entity is transformed from, created from, or affected by another characterized entity."</p>
-		<img src="http://www.w3.org/2011/prov/wiki/images/3/34/WasDerivedFrom.png" />
+		  <h4>wasDerivedFrom</h4>
+          <p>wasDerivedFrom links two distinct characterized entities, where "some characterized entity is transformed from, created from, or affected by another characterized entity."</p>
+		  <img src="http://www.w3.org/2011/prov/wiki/images/3/34/WasDerivedFrom.png" />
 			<div><b>Example</b></div>
 			<p> Example of wasDerivedFrom property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>e3 wasDerivedFrom e2</i>. The RDF/XML syntax for asserting this is given below.		
 			<div class="exampleOuter">
@@ -339,50 +321,47 @@
 					&lt;/rdf:Description&gt;	
 				</pre>
 			</div>
-		<div class='issue'>Is derivation transitive? If so, it should not be introduced as an assertion.  This is <a href="http://www.w3.org/2011/prov/track/issues/45">ISSUE-45</a>.</div>
-		<div class='issue'>Should derivation have a time? Which time? This is   <a href="http://www.w3.org/2011/prov/track/issues/43">ISSUE-43</a>.</div>
-		<div class='issue'>Should we specifically mention derivation of agents? This is <a href="http://www.w3.org/2011/prov/track/issues/42">ISSUE-42</a>.</div>
-
-<div class='resolved'> What's the difference between one step and multi-step derivation assertion. Justification of why one entity can be generated at most once.  Multi-step derivation is also transitive. This is all in <a href="http://www.w3.org/2011/prov/track/issues/67">ISSUE-67</a>.</div>
+		  <div class='issue'>Should derivation have a time? Which time? This is   <a href="http://www.w3.org/2011/prov/track/issues/43">ISSUE-43</a>.</div>
+		  <div class='issue'>Should we specifically mention derivation of agents? This is <a href="http://www.w3.org/2011/prov/track/issues/42">ISSUE-42</a>.</div>
 	    </section>
 	    <section>
-		<h4>dependedOn</h4>
-        <p>dependedOn links two distinct characterized entities, where "some characterized entity cannot be generated without the existence of another characterized entity."</p>
-		<img src="http://www.w3.org/2011/prov/wiki/images/c/c1/DependedOn.png" />
+		  <h4>dependedOn</h4>
+          <p>dependedOn links two distinct characterized entities, where "some characterized entity cannot be generated without the existence of another characterized entity."</p>
+		  <img src="http://www.w3.org/2011/prov/wiki/images/c/c1/DependedOn.png" />
 	    </section>
 		<section>
-		<h4>Used</h4>
-	    <p>Used links ProcessExecution to Entity, where Entity is consumed by ProcessExecution.</p>
-	    <p><i>Note: No arity constraints are assumed between Entity and ProcessExecution</i></p>
-		<img src="http://www.w3.org/2011/prov/wiki/images/2/2f/Used.png" />
-		<div class='issue'>Should we define a taxonomy of use? This is <a href="http://www.w3.org/2011/prov/track/issues/23">ISSUE-23</a>.</div>
-		<div><b>Example</b></div>
-		<p> Example of Used property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>pe2 Used e2</i>. The RDF/XML syntax for asserting this is given below.		
-		<div class="exampleOuter">
+		  <h4>Used</h4>
+	      <p>Used links ProcessExecution to Entity, where Entity is consumed by ProcessExecution.</p>
+	      <p><i>Note: No arity constraints are assumed between Entity and ProcessExecution</i></p>
+		  <img src="http://www.w3.org/2011/prov/wiki/images/2/2f/Used.png" />
+		  <div class='issue'>Should we define a taxonomy of use? This is <a href="http://www.w3.org/2011/prov/track/issues/23">ISSUE-23</a>.</div>
+		  <div><b>Example</b></div>
+		  <p> Example of Used property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>pe2 Used e2</i>. The RDF/XML syntax for asserting this is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe2"&gt;
 				  	&lt;cf:Used rdf:resource="http://www.w3.org/PROV/CrimeFile#e2"/&gt;
 				  &lt;/rdf:Description&gt;	
 			</pre>
-		</div>
+		  </div>
 	    </section>
 		<section>
-		<h4>hadParticipant</h4>
-	    <p>hadPariticipant links Entity to ProcessExecution, where Entity used or wasGeneratedBy ProcessExecution.
-		<p><i>Note: No arity constraints are assumed between Entity and ProcessExecution</i></p>
-		<div class='pending'>Suggested definition for participation. This is <a href="http://www.w3.org/2011/prov/track/issues/49">ISSUE-49</a>.</div>
+		  <h4>hadParticipant</h4>
+	      <p>hadPariticipant links Entity to ProcessExecution, where Entity used or wasGeneratedBy ProcessExecution.
+		  <p><i>Note: No arity constraints are assumed between Entity and ProcessExecution</i></p>
+		  <div class='pending'>Suggested definition for participation. This is <a href="http://www.w3.org/2011/prov/track/issues/49">ISSUE-49</a>.</div>
 	    </section>
 		<section>
-		<h4>wasComplementOf</h4>
-	    <p>wasComplementOf links two instances of Entity, where "it is relationship between two characterized entities asserted to have compatible characterization over some continuous time interval." <i>(from the Provenance Conceptual Model)</i></p>
+		  <h4>wasComplementOf</h4>
+	      <p>wasComplementOf links two instances of Entity, where "it is relationship between two characterized entities asserted to have compatible characterization over some continuous time interval." <i>(from the Provenance Conceptual Model)</i></p>
 	    </section>
 		<section>
-		<h4>wasControlledBy</h4>
-	    <p>wasControlledBy links ProcessExecution to Agent, where "Control represents the involvement of an agent or a Entity in a process execution"<i>(from the Provenance Conceptual Model)</i></p>
-		<img src="http://www.w3.org/2011/prov/wiki/images/2/2f/WasControlledBy.png" />
-		<div><b>Example</b></div>
-		<p> Example of wasControlledBy property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>FileAppending</i> (ProcessExecution) <i>wasControlledBy Bob</i>. The RDF/XML syntax for asserting this is given below.		
-		<div class="exampleOuter">
+		  <h4>wasControlledBy</h4>
+	      <p>wasControlledBy links ProcessExecution to Agent, where "Control represents the involvement of an agent or a Entity in a process execution"<i>(from the Provenance Conceptual Model)</i></p>
+		  <img src="http://www.w3.org/2011/prov/wiki/images/2/2f/WasControlledBy.png" />
+		  <div><b>Example</b></div>
+	 	  <p> Example of wasControlledBy property from the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario"> provenance scenario </a> is <i>FileAppending</i> (ProcessExecution) <i>wasControlledBy Bob</i>. The RDF/XML syntax for asserting this is given below.		
+		  <div class="exampleOuter">
 			<pre class="example">
 				&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe1"&gt;
 				  &lt;cf:isControlledBy&gt;
@@ -392,59 +371,629 @@
 				  &lt;/cf:isControlledBy&gt;
 				&lt;/rdf:Description&gt;	
 			</pre>
-		</div>
-		<div class='issue'>Mutual ivpOf each other should be agreed. This is <a href="http://www.w3.org/2011/prov/track/issues/29">ISSUE-29</a></div>
-		<div class='issue'>Do we need a sameAsEntity relation. This is <a href="http://www.w3.org/2011/prov/track/issues/35">ISSUE-35</a></div>
-		<div class='issue'>Is ivpOf transitive? This is <a href="http://www.w3.org/2011/prov/track/issues/45">ISSUE-45</a></div>
-		<div class='issue'> Comments on ivpof in <a href="http://www.w3.org/2011/prov/track/issues/57">ISSUE-57</a>.</div>
+		  </div>
+		  <div class='issue'>Mutual ivpOf each other should be agreed. This is <a href="http://www.w3.org/2011/prov/track/issues/29">ISSUE-29</a></div>
+		  <div class='issue'>Do we need a sameAsEntity relation. This is <a href="http://www.w3.org/2011/prov/track/issues/35">ISSUE-35</a></div>
+		  <div class='issue'>Is ivpOf transitive? This is <a href="http://www.w3.org/2011/prov/track/issues/45">ISSUE-45</a></div>
+		  <div class='issue'> Comments on ivpof in <a href="http://www.w3.org/2011/prov/track/issues/57">ISSUE-57</a>.</div>
 	    </section>
 		<section>
-		<h4>preceded</h4>
-	    <p>preceded links two instances of ProcessExecution, where "Ordering of processes execution (in provenance) needs to be modeled as a property linking process entities in specific order along a particular dimension (temporal or control flow)"</p>
-		<img src="http://www.w3.org/2011/prov/wiki/images/e/e5/Preceeded.png" />
-		<div class='issue'>update picture above to show inverse property 'preceded'</div>
+		  <h4>preceded</h4>
+	      <p>preceded links two instances of ProcessExecution, where "Ordering of processes execution (in provenance) needs to be modeled as a property linking process entities in specific order along a particular dimension (temporal or control flow)"</p>
+		  <img src="http://www.w3.org/2011/prov/wiki/images/e/e5/Preceeded.png" />
 	    </section>
+        <section>
+          <h4>hadRecipe</h4>
+          <p>The ProcessExecution activity performed was described by
+          the given recipe resource. Describing process specifications,
+          as referred to by recipe links, are out of scope of this
+          specification. A recipe can be anything from a cooking recipe
+          or textual document to a programmatic script or workflow
+          definition. It is not a requirement that the process execution
+          "went according to the plan", this property merely asserts that
+          the execution was attempting to follow the given recipe.
+          </p>
+          <img
+          src="http://www.w3.org/2011/prov/wiki/images/2/22/HadRecipe.png"
+          style="height: 4em" />
+        </section>
 	  </section>
 	  <section> 
 	  	<h3>Datatype Properties</h3>
-		<p>The Provenance Model consists of the following datatype properties. </p>
- 	    <p><i>Note: Names of properties starts with a verb in lower case followed by verb(s) starting with upper case </i></p>
+		  <p>The Provenance Model consists of the following datatype properties. </p>
+ 	      <p><i>Note: Names of properties starts with a verb in lower case followed by verb(s) starting with upper case </i></p>
+	  </section>
+	<section> 
+	  	<h3>PROV Ontology Annotation Properties</h3>
+		  <p>The PROV ontology uses the OWL2 annotation properties to describe additional information about the PROV ontology classes, properties, individuals, and axioms. OWL2 defines nine annotation properties that are part of the OWL2 structural specification (see OWL2 Syntax document for additional details [[!OWL2-SYNTAX]]): 
+			<ul>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>rdfs:label</b></a>- This property is used to associated a "human-readable label" with a term. For example, the class "<a href="#location">Location</a>" can be annotated with "Geo-spatial Location" label using rdfs:label</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>rdfs:comment</b></a>- This property is used to annotate ontology terms with a readable comment. For example, the class "<a href="#location">Location</a>" can be annotated with "This class represents an identifiable geographic place (ISO 19112)" comment using the rdfs:comment property</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>rdfs:seeAlso</b></a>- Provenance ontologies can use this property for referring to location of additional information, using an Internationalized Resource Identifier (IRI), associated with a provenance ontology resource. For example, a PROV ontology term can refer users to the PROV Data Model for a descriptive specification</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>rdfs:isDefinedBy</b></a>- Information related to the definition of a term can be provided by a PROV ontology term using this property</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>owl:deprecated</b></a>- In many cases, domain-specific provenance ontologies will replace or remove certain ontology terms. These terms can be labeled using this property (with value set to be "true^^xsd:boolean")</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>olw:versionInfo</b></a>- This property is used to associate a version information with ontology terms. For example, the current version of the PROV ontology is version "1.0"</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>owl:priorVersion</b></a>- This property allows provenance applications to locate previous version of ontology terms. For example, the PROV ontology can identify a previous version "0.1" using this property</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>owl:backwardCompatibleWith</b></a>- Provenance ontologies can specify previous version of the ontology that are compatible with the current version of the ontology using this property</li>
+			  <li><a href="http://www.w3.org/TR/2009/REC-owl2-syntax-20091027/#Annotation_Properties"><b>owl:incompatibleWith</b></a>- Similar to the previous property, this property allows provenance applications to identify incompatible version of provenance ontologies.</li> 
+			</ul>
+			Additional annotation properties can be defined by provenance ontologies, but unlike the OWL2 annotation properties, these custom annotation properties may not be interpreted in a standard manner across different provenance applications.
+			</p>
+			<div class='note'> Is there a need to define standard provenance-specific annotation properties?
+			</div> 	      
 	  </section>
 	  <section> 
 	  	<h3>Overview of the ontology</h3>
-	    <p>The following diagram illustrates the complete PROV ontology schema along with the cardinality restrictions imposed on the properties. </p>
-		<img src="http://www.w3.org/2011/prov/wiki/images/9/9a/Object_Properties_overall_diagram.png" />
+	      <p>The following diagram illustrates the complete PROV ontology schema along with the cardinality restrictions imposed on the properties. </p>
+		  <img src="http://www.w3.org/2011/prov/wiki/images/9/9a/Object_Properties_overall_diagram.png" />
+      </section>
     </section>
 	<section>
       <h2>Specializing Provenance Ontology for Domain-specific Provenance Applications</h2>
-	  <p>
-        The Provenance Ontology is conceived as a reference ontology that can be extended by various domain-specific applications to model the required set of provenance terms. The Provenance Ontology classes and properties can be specialized using the following two RDFS properties:
+	    <p>The Provenance Ontology is conceived as a reference ontology that can be extended by various domain-specific applications to model the required set of provenance terms. The Provenance Ontology classes and properties can be specialized using the following two RDFS properties:
 		<ul>
 		<li>rdfs:subClassOf: The property rdfs:subClassOf is an instance of rdf:Property that is used to state that all the instances of one class are instances of another. [RDFS-Ref]</li>
 		<li>rdfs:subPropertyOf: "A rdfs:subPropertyOf axiom defines that the property is a subproperty of some other property." [OWL-Ref]</li>
 		</ul>
 		To illustrate the specialization mechanism, the Provenance Ontology is extended to create an ontology schema for the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#a-file-scenario">provenance scenario</a> describing the creation of the crime statistics file. </p>
-		<section> 
-			<h3>Specialization of Provenance Ontology Classes</h3>
-			<p> The provenance scenario describes 
-			</p>
-		</section>
-		<section> 
-			<h3>Specialization of Provenance Ontology Properties</h3>
-		</section>		
+	  <section>
+		<h3>Modeling the Crime File Scenario</h3>
+		<p>The example scenario can be encoded as a <a href = "http://www.w3.org/TR/rdf-primer/"> Resource Description Framework (RDF) </a> graph in <a href = "">Figure 1</a>:</p>
+		<div class='issue'>insert figure X</div>
+	    <p><a href = "">Figure X</a> represents both the Provenance ontology schema and the instance information. For example,
+		<ul>
+		  <li><a href="#agent">Agent</a>, e.g. alice, bob, and edith </li>
+		  <li><a href="#processexecution">ProcessExecution</a>, e.g. fileCreation, fileAppending </li>
+		  <li>specialization of <a href="#entity">Entity</a>, e.g. e1, e2, and e3 </li>
+		</ul>
+		</p>
+		<p>Example given below describes the provenance of <a href="http://dvcs.w3.org/hg/prov/raw-file/default/ontology/ProvenanceFormalModel.html#entity">Entity</a> e2 using RDF/XML syntax
+		<div class="exampleOuter">
+				<pre class="example">
+				&lt;?xml version="1.0"?&gt;
+				&lt;rdf:RDF
+				    xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+				    xmlns:prov="http://www.w3.org/PROV/ProvenanceOntology.owl#"
+				    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" 
+				    xmlns:cf="http://www.w3.org/PROV/CrimeFileOntology.owl#"&gt; 
+
+				    &lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#e2"&gt;
+					  &lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#CrimeFile"/&gt;
+					  &lt;prov:wasGeneratedBy&gt;
+					  &lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe1"&gt;
+						&lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#FileAppending"/&gt;
+						&lt;prov:wasControlledBy&gt;
+							&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#Bob"&gt;
+								&lt;rdf:type rdf:resource="http://www.w3.org/PROV/CrimeFileOntology.owl#Journalist"/&gt;
+							&lt;/rdf:Description&gt;
+						&lt;/prov:wasControlledBy&gt;						
+					  &lt;/rdf:Description&gt;
+					  &lt;/prov:wasGeneratedBy&gt;
+					  &lt;prov:wasDerivedFrom rdf:resource="http://www.w3.org/PROV/CrimeFile#e1"/&gt;
+					  &lt;cf:hasLocation&gt;
+						&lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#sharedDirectoryLocation1"&gt;
+							&lt;cf:hasFilePath rdf:datatype="http://www.w3.org/2001/XMLSchema#string"&gt;/share/crime.txt&lt;/cf:hasFilePath&gt;
+							&lt;rdf:type rdf:resource="http://www.w3.org/PROV/ProvenanceOntology.owl#Location"/&gt;
+						&lt;/rdf:Description&gt;
+					  &lt;/cf:hasLocation&gt; 
+					  &lt;cf:hasFileContent rdf:datatype="http://www.w3.org/2001/XMLSchema#string"&gt;There was a lot of crime in London last month.&lt;/cf:hasFileContent&gt;				 
+				     &lt;/rdf:Description&gt;
+					 &lt;rdf:Description rdf:about="http://www.w3.org/PROV/CrimeFile#pe2"&gt;
+					   &lt;prov:Used rdf:resource="http://www.w3.org/PROV/CrimeFile#e2"/&gt;
+				     &lt;/rdf:Description&gt;
+				  &lt;/rdf:RDF&gt;
+			</pre>
+			</div> 
+		</p>	  	
+	  <section> 
+		<h4>Specialization of Provenance Ontology Classes</h4>
+		<p>  
+		</p>
+	  </section>
+	  <section> 
+		<h4>Specialization of Provenance Ontology Properties</h4>
+	  </section>
+	</section>
+	<section> 
+		<h3>Modeling an Example Scientific Workflow Scenario</h3>
+        <p>This section describes an example of extending the PROV
+        ontology to create a provenance ontology for scientific
+        workflows.</p>
+
+        <p>Scientific workflow systems allow the specification of a
+        pipeline of processes which are linked from outputs to inputs. 
+        Such workflow definitions are typically created in a graphical
+        user interface or interactive web application, and can then be
+        <em>enacted</em> using particular inputs or parameters.
+        Scientists in fields like bioinformatics, chemistry and 
+        physics use such workflows to perform repeated analysis by
+        connecting together disparate set of domain-specific tools and
+        services.  
+        </p>
+
+        <p>
+          Capturing the provenance of executions in such a workflow
+          system will typically include details of each of the process
+          executions, such as its inputs and outputs, start and stop
+          time, and should ultimately be able to describe the complete
+          data lineage through the workflow for any returned output data.
+          </p>
+        <p>
+        This example is not attempting to be a complete or general
+        ontology for asserting workflow provenance, but highlights how
+        a particular application like a workflow system can express its 
+        domain specific attributes based on the PROV ontology.
+        </p>  
+        <p>
+        <img
+          src="examples/ontology-extensions/workflow/workflowOntology.png"
+          style="width: 60%; min-width: 20em; max-width: 40em" /><br>
+          <em>Example extension of PROV ontology in order to describe
+          workflow provenance</em>
+        </p>
+        <section>
+            <h4>Workflow extensions to PROV classes</h4>
+            <p>
+                In order to describe workflow executions following the
+                model above, the PROV ontology is extended with
+                workflow-specific subclasses described below:
+            </p>
+            <dl>
+                <dt>wf:Process</dt>
+                <dd>
+                    A subclass of <i>prov:ProcessExecution</i> to
+                    signify an execution of a process which
+                    <i>wf:wasDefinedBy</i> a
+                     a <i>wf:ProcessDefinition</i>, e.g. a workflow or a
+                     process in a workflow. A workflow process can also
+                     act as an <i>prov:Agent</i> when controlling nested
+                     process executions.
+                </dd>
+                <dt>wf:WorkflowEngine</dt>
+                <dd>
+                    A subclass of <i>prov:Agent</i> to indicate that a
+                    workflow process was controlled by a workflow
+                    engine. 
+                </dd>
+                <dt>wf:Value</dt>
+                <dd>
+                    A subclass of <i>prov:Entity</i>, representing a
+                    value appearing in the workflow execution, it will
+                    typically be <i>used</i> or <i>generated</i> by
+                    <i>wf:Process</i> executions. The actual value can
+                    be provided with a <i>wf:value</i> property.
+                </dd>
+                <dt>wf:ValueAtPort</dt>
+                <dd>
+                    A subclass of <i>wf:Value</i> and <i>prov:Role</i>,
+                    indicating a value while in the role of being used
+                    or generated by a <i>wf:Process</i> at a particular
+                    <i>wf:Port</i>.
+                </dd>
+                <dt>wf:FileValue</dt>
+                <dd>
+                    A <i>wf:Value</i> which has been read from a file.
+                    As an <i>prov:Entity</i> this represents 
+                    an entity with both attributes <i>wf:value</i> and
+                    <i>wf:filename</i> fixed, that is the entity describes
+                    the point when the given file contained the 
+                    content. As the file might be read a while before
+                    the <i>wf:Value</i> is used by a <i>wf:Process</i>, 
+                    at which point the file content might have changed,
+                    those values are declared as being derived from 
+                    this file value using the <i>wf:wasReadFrom</i>
+                    property.
+                </dd>
+            </dl>
+        </section>
+        <section>
+            <h4>Workflow extensions to PROV properties</h4>
+            <p>
+                While for most cases subclassing will provide the
+                additional expressionality the application needs, this
+                example ontology also expands on the PROV ontology
+                with more specific subproperties.
+            </p>
+            <dl>
+                <dt>wf:wasDefinedBy</dt>
+                <dd>
+                   This sub-property of <i>prov:recipe</i> 
+                   links a
+                   <i>wf:Process</i> to the defining
+                   <i>wf:ProcessDefinition</i>. Thus, if there are
+                   multiple executions of the same workflow definition,
+                   each of the separate <i>wf:Process</i>es will link to
+                   the same definition.  
+                  <div class='issue'>Need prov:recipe in ontology
+                  -Stian. This is <a
+                  href="http://www.w3.org/2011/prov/track/issues/102">ISSUE-102</a></div>
+                  
+                </dd>
+                <dt>wf:ranInWorkflowEngine</dt>
+                <dd>
+                 This subproperty of <i>prov:wasControlledBy</i> links a
+                 <i>wf:Process</i> to the <i>wf:WorkflowEngine</i> it
+                 was executed in. The engine instance might contain
+                 additional details such as which version of the
+                 workflow system was used. 
+                </dd>
+                <dt>wf:wasLaunchedBy</dt>
+                <dd>
+                 This second subproperty of <i>prov:wasControlledBy</i> links a
+                 <i>wf:Process</i> to a <i>prov:Agent</i>, indicating 
+                 which person asked to execute the given
+                 wf:ProcessDefinition in the specified
+                 <i>wf:WorkflowEngine</i>.
+                </dd>
+                <dt>wf:wasSubProcessExecutionOf</dt>
+                <dd>
+                 This subproperty of <i>prov:wasControlledBy</i> links a
+                 <i>wf:Process</i> to another <i>prov:Process</i>, indicating 
+                 this is a child execution 
+                  <div class='issue'>Should there be a general way to state subprocesses? -Stian</div>
+                </dd>
+                <dt>wf:wasReadFrom</dt>
+                <dd>
+                    <p>
+                     This subproperty of <i>prov:wasDerivedFrom</i> links a
+                     <i>wf:Value</i> to the <i>wf:FileValue</i> it was read
+                     from, typically when used as a workflow input. 
+                     As described for <i>wf:FileValue</i> this distinction
+                     is done because at the time the workflow input is used
+                     in the workflow, the file input might be different and
+                     thus should not be described as an attribute of that
+                     <i>wf:Value</i>. 
+                     </p>
+                     <p>
+                      This property hints of an undescribed "Read file"
+                      process execution which is not described. This is
+                      therefore an example of how the provenance asserter 
+                      is limiting the scope of its provenance. The engine
+                      knows that the file was read, but is not able or
+                      willing to provide any deeper assertions, because its
+                      primary scope is at the level of executing workflow
+                      definitions.
+                     </p>
+                 </dd>
+                 <dt>wf:sawValue</dt>
+                 <dd>
+                    A subproperty of <i>prov:wasComplementOf</i> which
+                    indicates that an <i>wf:Value</i> was
+                    <i>wf:seenAtPort</i> within an
+                    <i>wf:ValueAtPort</i>. This ValueAtPort is a complement of the
+                    pointed at Value because one can consider this
+                    entity to to have the same attributes, but in
+                    addition the <i>wf:seenAtPort</i> property is fixed.
+                  <div class='issue'>Should be subproperty of
+                  not-yet-existing prov:assumedBy or similar -Stian -
+                  part of <a
+                  href="http://www.w3.org/2011/prov/track/issues/103">ISSUE-103</a></div>
+                 </dd>
+
+                 <dt>wf:wasSeenAtPort</dt>
+                 <dd>
+                    A subproperty of <i>prov:assumedRole</i> (not yet defined in
+                    PROV ontology) indicating which <i>wf:Port</i> a
+                    <i>wf:ValueAtPort</i> was seen at. Thus one can see
+                    at which output port a value was generated, or at
+                    which input port(s) it was used. 
+                    
+                    As a functional property this requires a different
+                    <i>wf:ValueAtPort</i> for each <i>use</i> and
+                    <i>generation</i> of a value. The
+                    <i>wf:ValueAtPort</i> is linked to the 
+                    <i>wf:Entity</i> using <i>prov:wasComplementOf</i>
+                  <div class='issue'>Need
+                  prov:assumedRole in ontology -Stian</div>
+                </dd>
+            </dl>
+        </section>
+        <section>
+            <h4>Workflow structure</h4>
+            <p>
+             This ontology includes a simple definition language for
+             describing the overall workflow structure. This is not
+             meant as a general workflow definition language, but allows
+             us to describe <i>process executions</i>, <i>use</i> and 
+             <i>generation</i> with relation to particular sections of
+             the workflow definition. 
+            </p>
+            <dl>
+              <dt>wf:ProcessDefinition</dt>
+              <dd>A definition of how to execute a process. It will
+              typically refer to a command or service which will be
+              called. Each process definition also 
+              <i>wf:definesInput</i>s and <i>wf:definesOutput</i>s.
+              </dd>
+              <dt>wf:Port</dt>
+              <dd>
+              A port can be considered as a parameter or return value
+              for a process. These are typically given names which are
+              unique within a process definition. A value is either
+              provided to an input port before execution, or produced
+              from an output port after execution. 
+              </dd>
+              <dt>wf:linksTo</dt>
+              <dd>
+              Ports are connected using links. A link from an output
+              port to an input port means that the value received on
+              that output will be forwarded to the input of the next
+              process.  Note that in this simplified ontology links can
+              also go from Input to Input and Output to Output, these
+              are used to connect workflow ports to processor ports.
+              </dd>
+              <dt>wf:Input</dt>
+              <dd>
+              An input port for a process will receive a value which
+              will be <i>used</i> by the execution. In a dataflow driven
+              workflow model, a process will execute as soon as all its
+              defined input ports have been provided with values. 
+              </dd>
+              <dt>wf:Output</dt>
+              <dd>
+              A process execution might return multiple outputs, for
+              instance a table and a diagram. Each of these are declared
+              as an output port for that process definition.
+              </dd>
+              <dt>wf:definesSubProcess</dt>
+              <dd>
+              <p>
+              Scientific workflows can be composed of nested workflows
+              which can be shared and reused as components. Some
+              workflow systems also allow various execution settings
+              on the nested workflow, like looping or parallelisation. 
+              </p>
+              <p>
+              In this case a process definition will use
+              <i>wf:definesSubProcess</i> to indicate its consistent
+              parts, and there will be additional <i>wf:linksTo</i> from
+              the input ports of this process definition to the input
+              ports of some of its nested sub processes, and vice versa
+              for the outputs. The top-level workflow is always such a
+              process definition. 
+              </p>
+              </dd>
+            </dl>
+        </section>
+        <section>
+            <h4>Example workflow</h4>
+            <img src="http://www.w3.org/2011/prov/wiki/images/5/56/Concatsha1.png" />
+            <p>This is an example workflow which defines a workflow
+            input <i>input</i>, three processes <i>String_constant</i>,
+            <i>Concatenate_two_strings</i> and <i>sha1</i>, and finally
+            two workflow outputs <i>combined</i> and <i>sha1</i>. When
+            executed, it will execute from top to bottom, first
+            concatenating the provided input with the string constant,
+            which is returned on the <i>combined</i> output, but also
+            provided to the <i>sha1</i> process, which output is given
+            to the other workflow port.
+            </p>
+            <p>
+            Using the definition ontology above this workflow can be
+            expressed in RDF/XML as:
+            </p>
+		<div class="exampleOuter">
+				<pre class="example">
+&lt;rdf:RDF xml:base="http://www.example.com/workflow1#"
+    xmlns:impl="http://company.example.org/engine-implementation#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:wf="http://www.example.com/scientific-workflow#"&gt;
+
+    &lt;wf:ProcessDefinition rdf:about="#workflow"&gt;
+        &lt;rdf:type rdf:resource="http://company.example.org/engine-implementation#Workflow"/&gt;
+        &lt;wf:definesInput&gt;
+            &lt;wf:Input rdf:about="#inName"&gt;
+                &lt;wf:linksTo rdf:resource="#catIn2" /&gt;
+            &lt;/wf:Input&gt;
+        &lt;/wf:definesInput&gt;
+        &lt;wf:definesOutput rdf:resource="#combined" /&gt;
+        &lt;wf:definesOutput rdf:resource="#sha1" /&gt;
+        &lt;wf:definesSubProcess&gt;
+            &lt;impl:Constant rdf:about="#String_constant"&gt;
+                &lt;impl:constant&gt;Hello, &lt;/impl:constant&gt;
+                &lt;wf:definesOutput&gt;
+                    &lt;wf:Output rdf:about="#constantValue"&gt;
+                        &lt;wf:linksTo rdf:resource="#catIn1"/&gt;
+                    &lt;/wf:Output&gt;
+                &lt;/wf:definesOutput&gt;
+            &lt;/impl:Constant&gt;
+        &lt;/wf:definesSubProcess&gt;
+        &lt;wf:definesSubProcess&gt;
+            &lt;impl:Command rdf:about="#cat"&gt;
+                &lt;impl:command&gt;cat&lt;/impl:command&gt;
+                &lt;wf:definesInput rdf:resource="#catIn1" /&gt;
+                &lt;wf:definesInput rdf:resource="#catIn2" /&gt;
+                &lt;wf:definesOutput&gt;
+                    &lt;wf:Output rdf:about="#catOut"&gt;
+                        &lt;wf:linksTo rdf:resource="#shaIn"/&gt;
+                    &lt;/wf:Output&gt;
+                &lt;/wf:definesOutput&gt;
+            &lt;/impl:Command&gt;
+        &lt;/wf:definesSubProcess&gt;
+        &lt;wf:definesSubProcess&gt;
+            &lt;impl:Command rdf:about="#shasum"&gt;
+                &lt;impl:command&gt;shasum&lt;/impl:command&gt;
+                &lt;wf:definesInput rdf:resource="#shaIn" /&gt;
+                &lt;wf:definesOutput&gt;
+                    &lt;wf:Output rdf:about="#shaOut"&gt;
+                        &lt;wf:linksTo rdf:resource="#sha1"/&gt;
+                    &lt;/wf:Output&gt;
+                &lt;/wf:definesOutput&gt;
+            &lt;/impl:Command&gt;
+        &lt;/wf:definesSubProcess&gt;
+    &lt;/wf:ProcessDefinition&gt;
+&lt;/rdf:RDF&gt;            
+        </pre></div>
+        </section>
+        <section>
+            <h4>Example workflow run</h4>
+            <p>
+              This example shows how using the workflow extensions
+              together with PROV can provide the provenance of executing
+              the workflow defined above.
+            </p>
+            <div class="exampleOuter"><pre class="example">
+
+&lt;rdf:RDF xmlns="http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/ProvenanceOntology.owl#"
+    xmlns:cnt="http://www.w3.org/2011/content#"
+    xmlns:foaf="http://xmlns.com/foaf/0.1/"
+    xmlns:prov="http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/ProvenanceOntology.owl#"
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:wf="http://www.example.com/scientific-workflow#"
+    xmlns:base="http://www.example.com/run1#" &gt;
+
+    &lt;Agent rdf:about="#aUser"&gt;
+        &lt;rdf:type rdf:resource="http://xmlns.com/foaf/0.1/Person"/&gt;
+        &lt;foaf:name&gt;Stian Soiland-Reyes&lt;/foaf:name&gt;
+    &lt;/Agent&gt;
+
+    &lt;wf:WorkflowEngine rdf:about="#workflowEngine" /&gt;
+
+    &lt;wf:FileValue rdf:about="#inputFile"&gt;
+        &lt;wf:file&gt;/tmp/myinput.txt&lt;/wf:file&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:characterEncoding&gt;UTF-8&lt;/cnt:characterEncoding&gt;
+                &lt;cnt:chars&gt;Steve&lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+    &lt;/wf:FileValue&gt;
+
+    &lt;wf:Value rdf:about="#input"&gt;
+        &lt;wf:wasReadFrom rdf:resource="#inputFile"/&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:characterEncoding&gt;UTF-8&lt;/cnt:characterEncoding&gt;
+                &lt;cnt:chars&gt;Steve&lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+    &lt;/wf:Value&gt;
+
+    &lt;wf:Process rdf:about="#workflowRun"&gt;
+        &lt;used&gt;
+            &lt;wf:ValueAtPort&gt;
+                &lt;wf:sawValue rdf:resource="#input"/&gt;
+                &lt;wf:seenAtPort rdf:resource="http://www.example.com/workflow1#inName"/&gt;
+            &lt;/wf:ValueAtPort&gt;
+        &lt;/used&gt;
+        &lt;wf:ranInWorkflowEngine rdf:resource="#workflowEngine"/&gt;
+        &lt;wf:wasLaunchedBy rdf:resource="#aUser"/&gt;
+        &lt;wf:wasDefinedBy rdf:resource="http://www.example.com/workflow1#workflow"/&gt;
+    &lt;/wf:Process&gt;
+
+    &lt;wf:Process rdf:about="#constant"&gt;
+        &lt;wf:wasSubProcessExecutionOf rdf:resource="#workflowRun"/&gt;
+        &lt;wf:wasDefinedBy
+        rdf:resource="http://www.example.com/workflow1#String_Constant"/&gt;
+    &lt;/wf:Process&gt;
+
+    &lt;wf:Value rdf:about="#hello"&gt;
+        &lt;wasGeneratedBy rdf:resource="#constant"/&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:chars&gt;Hello, &lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+    &lt;/wf:Value&gt;
+
+    &lt;wf:ValueAtPort rdf:about="#helloValue"&gt;
+        &lt;wasGeneratedBy rdf:resource="#constant"/&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:chars&gt;Hello, &lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+        &lt;wf:sawEntity rdf:resource="#hello"/&gt;
+    &lt;/wf:Value&gt;
+
+    &lt;wf:Process rdf:about="#combine"&gt;
+        &lt;used&gt;
+          &lt;wf:EntityAtPort&gt;
+            &lt;wf:sawValue rdf:resource="#hello"/&gt;
+            &lt;wf:seenAtPort rdf:resource="http://www.example.com/workflow1#catIn1"/&gt;
+          &lt;/wf:EntityAtPort&gt;
+        &lt;/used&gt;
+        &lt;used&gt;
+          &lt;wf:EntityAtPort&gt;
+            &lt;wf:sawValue rdf:resource="#input"/&gt;
+            &lt;wf:seenAtPort rdf:resource="http://www.example.com/workflow1#catIn2"/&gt;
+          &lt;/wf:EntityAtPort&gt;
+        &lt;/used&gt;
+        &lt;wf:wasSubProcessExecutionOf rdf:resource="#workflowRun"/&gt;
+        &lt;wf:wasDefinedBy rdf:resource="http://www.example.com/workflow1#cat"/&gt;
+    &lt;/wf:Process&gt;
+
+    &lt;wf:Value rdf:about="#combined"&gt;
+        &lt;wasGeneratedBy rdf:resource="#combine"/&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:chars&gt;Hello, Steve&lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+    &lt;/wf:Value&gt;
+
+    &lt;wf:Process rdf:about="#shasum"&gt;
+        &lt;used rdf:resource="#combined"/&gt;
+        &lt;wf:wasSubProcessExecutionOf rdf:resource="#workflowRun"/&gt;
+        &lt;wf:wasDefinedBy rdf:resource="http://www.example.com/workflow1#shasum"/&gt;
+    &lt;/wf:Process&gt;
+
+    &lt;wf:Value rdf:about="#sha1"&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:characterEncoding&gt;UTF-8&lt;/cnt:characterEncoding&gt;
+                &lt;cnt:chars&gt;a33d1fb1658d4fbf017de59ab67437a3eb5ff50d&lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+    &lt;/wf:Value&gt;
+
+    &lt;wf:EntityAtPort rdf:about="#sha1OutputFromShasum"&gt;
+        &lt;wasGeneratedBy rdf:resource="#shasum"/&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:characterEncoding&gt;UTF-8&lt;/cnt:characterEncoding&gt;
+                &lt;cnt:chars&gt;a33d1fb1658d4fbf017de59ab67437a3eb5ff50d&lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+        &lt;wf:sawValue rdf:resource="#sha1"/&gt;
+        &lt;wf:wasSeenAt rdf:resource="http://www.example.com/workflow1#shaOut"/&gt;
+    &lt;/wf:EntityAtPort&gt;
+
+    &lt;wf:EntityAtPort rdf:about="#sha1OutputFromWorkflow"&gt;
+        &lt;wasGeneratedBy rdf:resource="#workflowRun"/&gt;
+        &lt;wf:value&gt;
+            &lt;cnt:ContentAsText&gt;
+                &lt;cnt:characterEncoding&gt;UTF-8&lt;/cnt:characterEncoding&gt;
+                &lt;cnt:chars&gt;a33d1fb1658d4fbf017de59ab67437a3eb5ff50d&lt;/cnt:chars&gt;
+            &lt;/cnt:ContentAsText&gt;
+        &lt;/wf:value&gt;
+        &lt;wf:sawValue rdf:resource="#sha1"/&gt;
+        &lt;wf:wasSeenAt rdf:resource="http://www.example.com/workflow1#sha1"/&gt;
+    &lt;/wf:EntityAtPort&gt;
+
+&lt;/rdf:RDF&gt;            
+            </pre></div>
+            <p> Note that the example above does not show the inferred classes
+    and properties from the PROV ontology. For interoperability, applications
+    should also expressed such inferred statements, so that the provenance can be
+    read without using OWL2 inferencing and the customized ontologies.
+            </p>
+
+        </section>
+
+
+	  </section>	    			
 	</section>
 	<section>
       <h2>Entailments Supported by the Provenance Model</h2>
-      <p>
-        This section covers the entailments supported by the Provenance Model, which include the standard RDFS, OWL entailments. ([[!OWL2-DIRECT-SEMANTICS]], [[!OWL2-RDF-BASED-SEMANTICS]])
+      <p>This section covers the entailments supported by the Provenance Model, which include the standard RDFS, OWL entailments. ([[!OWL2-DIRECT-SEMANTICS]], [[!OWL2-RDF-BASED-SEMANTICS]])
       </p>
       <h3>Characteristics of Object Properties </h3>
 	  <p>      
       The table below summarizes the characteristics of the object properties that are defined in the OWL schema. Some of them may be subject to discussion. In particular, regarding the object properties <i>wasControlledBy</i>, <i>wasGeneratedBy</i> and <i>isUsedBY</i>, we did not specify whether they are transitive or not. One may argue that given that an agent can be a process execution, a process execution, e.g., <i>pe1</i>, can be controlled by an agent <i>pe2</i>, which happens to be a process execution that is controlled by an agent <i>ag</i>, and that, therefore, <i>ag</i> (indirectly) controls <i>pe1</i>. The same argument can be applied to <i>wasGeneratedBy</i> and <i>isUsedBY</i>. That said, we are not convinced that these properties should be declared as transitive. In fact, we are more inclined towards specifying that they are not. 
       </p>
       <table style="border-collapse: separate; border-spacing: 0; border-width: 1px; border-style: solid; border-color: #000; padding: 0">
-
-<tr>
+      <tr>
 <th style="border-style: solid; border-width: 0 1px 1px 0">
 </th><th style="border-style: solid; border-width: 0 1px 1px 0"> Functional
 </th><th style="border-style: solid; border-width: 0 1px 1px 0"> Reverse functional
@@ -519,7 +1068,7 @@
 </td><td style="border-style: solid; border-width: 0 1px 1px 0">Yes
 </td></tr></table>
 	  <section>
-	  <img src="http://www.w3.org/2011/prov/wiki/images/9/9a/Object_Properties_overall_diagram.png" />
+	  
 		<h4>Additional properties </h4>
 <div class="note">The following constraints are extracted from the
   ProvenanceModel document.  The text below should be kept consistent
@@ -612,9 +1161,22 @@ the characterized thing denoted by <b>e2</b>." (<a href="../model/ProvenanceMode
   </div>
 <li> Various things involving IVP-of
 </li></ul>
-
 	  </section>	
     </section>
+    <section>
+	  <h3>PROV Data Model Terms Currently not Modeled in PROV Ontology</h3>
+	  <p>
+	  The following terms, which are defined in the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html">PROV data model</a>, are still to be encoded within the <a href="http://dvcs.w3.org/hg/prov/raw-file/default/ontology/ProvenanceFormalModel.html">PROV ontology</a>: </br>
+	  <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#expression-Account">Account</a>, 
+	  <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#expression-qualifier">Qualifier</a>.
+	  <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#expression-RecipeLink">Recipe Link</a>, 
+	  <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#process-execution-independent-derivation-expression">wasEventuallyDerivedFrom</a>, 
+	  <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#expression-complement-of">wasComplementOf</a>.  
+	  </p>
+	  <p>
+	  In the PROV ontology, the object property wasPrecededBy is using to specify the order of process executions. PROV-DM, however, uses instead two relationships: <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#expression-OrderingOfProcessExecutions">wasInformedBy</a> and <a href="http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#expression-OrderingOfProcessExecutions">wasScheduledAfter</a>. The ontology needs to be updated to cater for these two relationships.
+	  </p>
+	</section>
     <section class='appendix'>
       <h2>Acknowledgements</h2>
       <p>

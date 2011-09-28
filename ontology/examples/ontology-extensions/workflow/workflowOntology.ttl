@@ -1,0 +1,127 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix cnt: <http://www.w3.org/2011/content#> .
+
+@prefix prov: <http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/ProvenanceOntology.owl#> .
+# Not yet in the official OWL
+@prefix prov2: <http://www.w3.org/2011/prov/new#> .
+
+# Domain-specific ontologies
+@prefix wf: <http://www.example.com/scientific-workflow#> .
+
+wf:WorkflowEngine a owl:Class ;
+    rdfs:subClassOf prov:Agent .
+
+wf:Process a owl:Class ;
+    rdfs:subClassOf prov:Agent, prov:ProcessExecution .
+
+wf:ProvenanceExport a owl:Class ;
+    rdfs:subClassOf prov:Agent, prov:ProcessExecution .
+
+wf:ProcessDefinition a owl:Class ;
+    rdfs:subClassOf prov2:Recipe .
+
+wf:wasDefinedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:subPropertyOf prov2:recipe ;
+    rdfs:range wf:Process ;
+    rdfs:domain wf:ProcessDefinition .
+
+wf:Value a owl:Class ;
+    # For simplicity, but in real workflow systems two identical values 
+    # can have different identities because they have different
+    # origin/generation
+    owl:has_key ( wf:value ) ;
+    rdfs:subClassOf prov:Entity .
+
+wf:value a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:range wf:Value ;
+    rdfs:domain cnt:Content .
+
+
+wf:Port a owl:Class .
+wf:Input a owl:Class ;
+    rdfs:subClassOf wf:Port .
+wf:Output a owl:Class ;
+    rdfs:subClassOf wf:Port  .
+
+wf:ValueAtPort a owl:Class, [
+        a owl:Restriction ;
+        owl:onProperty wf:seenAtPort ;
+        owl:cardinality 1 
+    ] ;
+    rdfs:subClassOf wf:Value, prov:EntityInRole .
+
+wf:seenAtPort a owl:ObjectProperty ;
+    rdfs:domain wf:ValueAtPort ;
+    rdfs:range wf:Port ;    
+    rdfs:subPropertyOf prov2:assumedRole.
+
+
+wf:linksTo a owl:ObjectProperty ;
+    # Not distinguishing between input/output here, to allow the duality of
+    # workflow ports
+    rdfs:domain wf:Port ;    
+    rdfs:range wf:Port .
+
+wf:wasLaunchedBy a owl:ObjectProperty ;
+    rdfs:domain wf:Process ;
+    rdfs:range prov:Agent ;
+    rdfs:subPropertyOf prov:wasControlledBy .
+
+wf:ranInWorkflowEngine a owl:ObjectProperty ;
+    rdfs:domain wf:Process ;
+    rdfs:range wf:WorkflowEngine ;
+    rdfs:subPropertyOf prov:wasControlledBy .
+
+wf:wasSubProcessExecutionOf a owl:ObjectProperty ;
+    rdfs:domain wf:Process ;
+    rdfs:range wf:Process ;
+    rdfs:subPropertyOf prov:wasControlledBy .
+
+
+
+wf:definesSubProcess a owl:ObjectProperty ;
+    rdfs:range wf:ProcessDefinition ;
+    rdf:domain wf:ProcessDefinition .
+
+wf:definesInput a owl:ObjectProperty ;
+    rdfs:range wf:ProcessDefinition ;
+    rdf:domain wf:Input .
+
+wf:definesOutput a owl:ObjectProperty ;
+    rdfs:range wf:ProcessDefinition ;
+    rdf:domain wf:Output .
+
+
+# Example engine implementation extending the general workflow ontology
+@prefix impl: <http://company.example.org/engine-implementation#> .
+
+impl:WorkflowEngine a owl:Class ;
+    rdfs:subClassOf wf:WorkflowEngine .
+
+impl:FileValue a owl:Class ;
+    owl:has_key ( impl:file wf:value ) ;
+    rdfs:subClassOf prov:Entity, wf:Value .
+
+impl:file a owl:DataProperty ;
+    rdfs:domain impl:FileValue .
+
+impl:Workflow a owl:Class ;
+    rdfs:subClassOf wf:ProcessDefinition .    
+
+impl:Constant a owl:Class ;
+    rdfs:subClassOf wf:ProcessorDefinition .
+impl:constant a owl:DataProperty ;
+    rdfs:domain impl:Command .
+
+impl:Command a owl:Class ;
+    rdfs:subClassOf wf:ProcessorDefinition .
+
+impl:command a owl:DataProperty ;
+    rdfs:domain impl:Command .
+
+impl:wasReadFrom a owl:ObjectProperty ;
+    rdfs:domain wf:Value ;
+    rdfs:range impl:FileValue ;
+    rdfs:subPropertyOf prov:wasDerivedFrom .
