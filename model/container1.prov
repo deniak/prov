@@ -1,0 +1,72 @@
+urn:uuid:e0
+urn:uuid:e1
+
+urn:oid:0
+urn:oid:1
+urn:oid:2
+
+
+
+container([x http://x.com,
+           prov: http://w3.org/prov/],
+           ,
+
+                entity(e0, [ type="File", location="/shared/crime.txt", creator="Alice" ])
+                entity(e1, [ type="File", location="/shared/crime.txt", creator="Alice", content="" ])
+                entity(e2, [ type="File", location="/shared/crime.txt", creator="Alice", content="There was a lot of crime in London last month."])
+                entity(e3, [ type="File", location="/shared/crime.txt", creator="Alice", content="There was a lot of crime in London and New York last month."])
+                entity(e4, [ ])
+                entity(e5, [ ])
+                entity(e6, [ type="File", location="/shared/crime.txt", creator="Alice", content="There was a lot of crime in London and New York last month.", spellchecked="yes"])
+
+                processExecution(pe0,create-file,t,,[])
+                processExecution(pe1,add-crime-in-london,t+1,,[])
+                processExecution(pe2,email,t+2,,[])
+                processExecution(pe3,edit-London-New-York,t+3,,[])
+                processExecution(pe4,email,t+4,,[])
+                processExecution(pe5,spellcheck,,,[])
+
+                wasGeneratedBy(e0, pe0, qualifier())
+                wasGeneratedBy(e1, pe0, qualifier(fct="create"))
+                wasGeneratedBy(e2, pe1, qualifier(fct="save"))     
+                wasGeneratedBy(e3, pe3, qualifier(fct="save"))     
+                wasGeneratedBy(e4, pe2, qualifier(port="smtp", section="attachment"))  
+                wasGeneratedBy(e5, pe4, qualifier(port="smtp", section="attachment"))    
+                wasGeneratedBy(e6, pe5, qualifier(file="stdout"))
+
+                used(pe1,e1,qualifier(fct="load"))
+                used(pe3,e2,qualifier(fct="load"))
+                used(pe2,e2,qualifier(fct="attach"))
+                used(pe4,e3,qualifier(fct="attach"))
+                used(pe5,e3,qualifier(file="stdin"))
+                
+                wasDerivedFrom(e2,e1)
+                wasDerivedFrom(e3,e2)
+                wasDerivedFrom(e4,e2,pe2,qualifier(port=smtp, section="attachment"),qualifier(fct="attach"))
+                wasDerivedFrom(e5,e3,pe4,qualifier(port=smtp, section="attachment"),qualifier(fct="attach"))
+
+                wasComplementOf(e1,e0)
+                wasComplementOf(e2,e0)
+                wasComplementOf(e3,e0)
+                wasComplementOf(e6,e3) 
+
+
+                entity(a1, [ type="Person", name="Alice" ])
+                agent(a1)
+
+                entity(a2, [ type="Person", name="Bob" ])
+                agent(a2)
+
+                entity(a3, [ type="Person", name="Charles" ])
+                agent(a3)
+
+                entity(a4, [ type="Person", name="David" ])
+                agent(a4)
+
+                entity(a5, [ type="Person", name="Edith" ])
+                agent(a5)
+
+
+                )
+
+
