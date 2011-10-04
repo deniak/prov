@@ -1,5 +1,6 @@
 @prefix rdf:      <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
 @prefix frbrcore: <http://purl.org/vocab/frbr/core#> .
 @prefix muo:      <http://purl.oclc.org/NET/muo/muo#> .
 @prefix dcterms:  <http://purl.org/dc/terms/> .
@@ -17,7 +18,8 @@
    vehicle:vin "XYZ123";
 .
 :e_3
-   a prov:Entity;
+   a commerce:ReceivedGoods;
+   a prov:Entity; # Since :ReceivedGoods subClassOf Entity.
    vehicle:make   <http://dbpedia.org/resource/Toyota>;
    vehicle:model  <http://dbpedia.org/resource/Toyota_Corolla>;
    vehicle:vin "XYZ123";
@@ -29,26 +31,34 @@
 :e_3 prov:wasDerivedFrom :e_2 .
 
 :pe_4
-   a prov:ProcessExecution, prov:Entity, commerce:Purchase;
+   a commerce:Purchase;
+   a prov:ProcessExecution; # Since :Purchase subClassOf ProcessExecution.
    dcterms:date "2011-09-20";
    prov:used [
-      a commerce:Seller, prov:Role, prov:Entity;
+      a commerce:Seller;
       prov:assumedBy <http://data.semanticweb.org/person/tom-heath>;
+      a prov:EntityInRole, prov:Entity; # Since :Seller subClassOf EntityInRole.
    ];
    prov:used [
-      a commerce:Buyer, prov:Role, prov:Entity;
+      a commerce:Buyer;
       prov:assumedBy <http://data.semanticweb.org/person/luc-moreau>;
+      a prov:EntityInRole, prov:Entity; # Since :Buyer subClassOf EntityInRole.
    ];
-   prov:used :e2;       # The car as owned by Tom, described above and below.
-   prov:used [
-      a commerce:Payment, prov:Role, prov:Entity;
-      rdf:value 25000;
-      muo:measuredIn <http://dbpedia.org/resource/Pound_sterling>;
-   ];
-   prov:generated :e_3; # The car as owned by Luc, described above and below.
+   prov:used :e2;       # The car as owned by Tom becomes -----------.
+   prov:used [                                                     # |
+      a commerce:Payment, prov:Role, prov:Entity;                  # |
+      rdf:value 25000;                                             # |
+      muo:measuredIn <http://dbpedia.org/resource/Pound_sterling>; # |
+   ];                                                              # |
+   prov:generated :e_3; # The car as owned by Luc  <<----------------
    rdfs:seeAlso <http://www.w3.org/2011/prov/track/issues/89>,
                 <http://www.w3.org/2011/prov/track/issues/110>;
 .
 
-:e_2 a commerce:GivenGoods,    prov:Role, prov:Entity .
-:e_3 a commerce:ReceivedGoods, prov:Role, prov:Entity .
+:e_2_not_e_3
+   a owl:NegativePropertyAssertion;
+   rdfs:comment "The car as owned by Tom is not the car as owned by Luc.";
+   owl:sourceIndividual :e_2;
+   owl:assertionProperty owl:sameAs;
+   owl:targetIndividual :e_3;
+.
