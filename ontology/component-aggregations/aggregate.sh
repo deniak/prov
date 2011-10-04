@@ -19,7 +19,7 @@ base="http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/component-aggregations"
 rm -f "_"`basename $0`*.tmp
 TEMP="_"`basename $0``date +%s`_$$.tmp
 
-for aggregation_file in `find . -name "*.ttl" | sed 's/^\.\///'`; do
+for aggregation_file in `find . -name "*.ttl" | grep -v ".prov.ttl" | sed 's/^\.\///'`; do
    aggregation_url="${base}/${aggregation_file}"
    echo "$aggregation_url"
    rm -f $TEMP
@@ -32,10 +32,19 @@ for aggregation_file in `find . -name "*.ttl" | sed 's/^\.\///'`; do
    if [[ "$aggregation" != "$aggregated" ]]; then
       rapper -q -i ntriples -o rdfxml-abbrev $TEMP > $aggregated
       echo "   ==-> $aggregated"
+      echo "@prefix nfo:  <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#> ."                >> $aggregated.prov.ttl
       echo "@prefix prov: <http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/ProvenanceOntology.owl#> ." >> $aggregated.prov.ttl
+      echo "@prefix :     <#> ."                                                                        >> $aggregated.prov.ttl
       echo ""                                                                                           >> $aggregated.prov.ttl
-      echo "<$aggregated> prov:wasDerivedFrom <$aggregation_url> ."                                     >> $aggregated.prov.ttl
-      echo ""                                                                                           >> $aggregated.prov.ttl
+      echo ":result"                                                                                    >> $aggregated.prov.ttl
+      echo "   a prov:Entity;"                                                                          >> $aggregated.prov.ttl
+      echo "   nfo:fileURL <$aggregated>;"                                                              >> $aggregated.prov.ttl
+      echo "   prov:wasDerivedFrom :input;"                                                             >> $aggregated.prov.ttl
+      echo "."                                                                                          >> $aggregated.prov.ttl
+      echo ":input"                                                                                     >> $aggregated.prov.ttl
+      echo "   a prov:Entity;"                                                                          >> $aggregated.prov.ttl
+      echo "   nfo:fileURL <$aggregation_url>;"                                                         >> $aggregated.prov.ttl
+      echo "."                                                                                          >> $aggregated.prov.ttl
    fi
    rm -f $TEMP
 done
