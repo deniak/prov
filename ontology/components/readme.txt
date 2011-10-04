@@ -1,8 +1,23 @@
-http://dvcs.w3.org/hg/prov/file/4950f94a3670/ontology/components/readme.txt
+http://dvcs.w3.org/hg/prov/file/tip/ontology/components/readme.txt
 about
-http://dvcs.w3.org/hg/prov/file/4950f94a3670/ontology/components/
+http://dvcs.w3.org/hg/prov/file/tip/ontology/components/
 --------------------------------------------------------------------------------------------------------------------------------------------
 editor: Timothy Lebo (http://tw.rpi.edu/instances/TimLebo)
+
+
+
+
+
+
+Note, this readme.txt has been replaced by the wiki page at http://www.w3.org/2011/prov/wiki/PROV_OWL_ontology_components.
+
+
+
+The following text is not longer being maintained, but remains for historical reference. -tlebo 2011-10-04
+
+
+
+
 
 == Introduction ==
 
