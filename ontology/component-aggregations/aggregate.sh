@@ -48,13 +48,13 @@ for aggregation_file in `find . -name "*.ttl" | grep -v "\.prov.ttl" | sed 's/^\
       echo "@prefix :     <#> ."                                                                        >> $aggregated.prov.ttl
       echo ""                                                                                           >> $aggregated.prov.ttl
       echo ":result"                                                                                    >> $aggregated.prov.ttl
-      echo "   a prov:Entity;"                                                                          >> $aggregated.prov.ttl
       echo "   nfo:fileURL <$aggregated>;"                                                              >> $aggregated.prov.ttl
       echo "   prov:wasDerivedFrom :input;"                                                             >> $aggregated.prov.ttl
+      echo "   a prov:Entity;"                                                                          >> $aggregated.prov.ttl
       echo "."                                                                                          >> $aggregated.prov.ttl
       echo ":input"                                                                                     >> $aggregated.prov.ttl
-      echo "   a prov:Entity;"                                                                          >> $aggregated.prov.ttl
       echo "   nfo:fileURL <$aggregation_url>;"                                                         >> $aggregated.prov.ttl
+      echo "   a prov:Entity;"                                                                          >> $aggregated.prov.ttl
       echo "."                                                                                          >> $aggregated.prov.ttl
    fi
    rm -f $TEMP
