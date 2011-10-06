@@ -14,7 +14,7 @@
 #3>               doap:download-page <http://download.librdf.org/source/raptor2-1.9.1.tar.gz> ];
 #3> .
 
-base="http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/component-aggregations"
+base="https://dvcs.w3.org/hg/prov/raw-file/tip/ontology/component-aggregations"
 
 if [ ! `which md5` ]; then
    echo "need md5 to proceed"
