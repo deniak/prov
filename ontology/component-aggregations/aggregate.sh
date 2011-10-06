@@ -16,10 +16,21 @@
 
 base="http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/component-aggregations"
 
+if [ ! `which md5` ]; then
+   echo "need md5 to proceed"
+   exit 1
+fi
+
+if [ ! `which rapper` ]; then
+   echo "need rapper to proceed; install http://download.librdf.org/source/raptor2-1.9.1.tar.gz "
+   echo "see http://librdf.org/raptor/INSTALL.html "
+   exit 1
+fi
+
 rm -f "_"`basename $0`*.tmp
 TEMP="_"`basename $0``date +%s`_$$.tmp
 
-for aggregation_file in `find . -name "*.ttl" | grep -v ".prov.ttl" | sed 's/^\.\///'`; do
+for aggregation_file in `find . -name "*.ttl" | grep -v "\.prov.ttl" | sed 's/^\.\///'`; do
    aggregation_url="${base}/${aggregation_file}"
    echo "$aggregation_url"
    rm -f $TEMP
