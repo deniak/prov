@@ -49,7 +49,7 @@ for component_list_file in `find . -name "*.ttl" | grep -v "\.prov.ttl" | sed 's
       rapper -q -g -o ntriples $component | sed "s/_:genid/_:genid${genid}/g" >> $TEMP
       if [ $input_count -eq 1 ]; then
          echo "@prefix nfo:  <http://www.semanticdesktop.org/ontologies/2007/03/22/nfo#> ."                >> $closure_file.prov.ttl
-         echo "@prefix prov: <http://dvcs.w3.org/hg/prov/raw-file/tip/ontology/ProvenanceOntology.owl#> ." >> $closure_file.prov.ttl
+         echo "@prefix prov: <http://www.w3.org/ns/prov-o/> ." >> $closure_file.prov.ttl
          echo "@prefix :     <#> ."                                                                        >> $closure_file.prov.ttl
          id=""
       else
