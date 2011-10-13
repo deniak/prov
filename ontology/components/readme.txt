@@ -36,22 +36,22 @@ incorporated into a single OWL ontology.
 
 The following files describe some classes that can become part of the PROV ontology [1]:
 
-* Controller.ttl       - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#Controller
-* ProcessExecution.ttl - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#ProcessExecution
+* Controller.ttl       - describes the property http://www.w3.org/ns/prov-o/Controller
+* ProcessExecution.ttl - describes the property http://www.w3.org/ns/prov-o/ProcessExecution
 
 == Property components ==
 
 The following files describe some properties that can become part of the PROV ontology [1]:
 
-* assumedBy.ttl                - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#assumedBy
-* eventuallyUsed.ttl           - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#eventuallyUsed
-* generated.ttl                - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#generated
-* hasLocation.ttl              - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#hasLocation
-* used.ttl                     - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#used
-* wasComplementOf.ttl          - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasComplementOf
-* wasControlledBy.ttl          - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasControlledBy
-* wasEventuallyGeneratedBy.ttl - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasEventuallyGeneratedBy
-* wasGeneratedBy.ttl           - describes the property http://dvcs.w3.org/hg/prov/file/tip/ontology/ProvenanceOntology.owl#wasGeneratedBy
+* assumedBy.ttl                - describes the property http://www.w3.org/ns/prov-o/assumedBy
+* eventuallyUsed.ttl           - describes the property http://www.w3.org/ns/prov-o/eventuallyUsed
+* generated.ttl                - describes the property http://www.w3.org/ns/prov-o/generated
+* hasLocation.ttl              - describes the property http://www.w3.org/ns/prov-o/hasLocation
+* used.ttl                     - describes the property http://www.w3.org/ns/prov-o/used
+* wasComplementOf.ttl          - describes the property http://www.w3.org/ns/prov-o/wasComplementOf
+* wasControlledBy.ttl          - describes the property http://www.w3.org/ns/prov-o/wasControlledBy
+* wasEventuallyGeneratedBy.ttl - describes the property http://www.w3.org/ns/prov-o/wasEventuallyGeneratedBy
+* wasGeneratedBy.ttl           - describes the property http://www.w3.org/ns/prov-o/wasGeneratedBy
 
 == Example instance data for each component ==
 
