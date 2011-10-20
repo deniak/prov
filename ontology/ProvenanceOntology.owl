@@ -23,6 +23,7 @@
      xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
     <owl:Ontology rdf:about="">
         <owl:versionInfo rdf:datatype="&xsd;string">0.02</owl:versionInfo>
+        <owl:imports rdf:resource="&time" /> 
         <rdfs:comment xml:lang="en"
             >This document is published by the Provenance Working Group (http://www.w3.org/2011/prov/wiki/Main_Page). 
 
@@ -68,6 +69,7 @@ If you wish to make comments regarding this document, please send them to public
         <rdfs:label xml:lang="en">preceded</rdfs:label>
         <rdfs:domain rdf:resource="ProcessExecution"/>
         <rdfs:range rdf:resource="ProcessExecution"/>
+        <rdfs:subPropertyOf rdf:resource="&time;intervalAfter" />
     </owl:ObjectProperty>
     
 
@@ -118,13 +120,43 @@ If you wish to make comments regarding this document, please send them to public
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="Entity"/>
-                    <rdf:Description rdf:about="ProcessExecution"/>
+                        <rdf:Description rdf:about="ProcessExecution"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
     </owl:ObjectProperty>
     
-
+    <!-- adapted from components/Time.ttl and
+    components/Time/example-3-extension.ttl -->
+    <owl:ObjectProperty rdf:about="startedAt">
+        <rdfs:subPropertyOf rdf:resource="hasTemporalValue" />
+        <rdfs:subPropertyOf rdf:resource="&time;hasBeginning" />
+        <rdfs:domain rdf:resource="ProcessExecution"/>
+        <rdfs:range rdf:resource="&time;Instant"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="endedAt">
+        <rdfs:subPropertyOf rdf:resource="hasTemporalValue" />
+        <rdfs:subPropertyOf rdf:resource="&time;hasEnd" />
+        <rdfs:domain rdf:resource="ProcessExecution"/>
+        <rdfs:range rdf:resource="&time;Instant"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="wasGeneratedAt">
+        <rdfs:subPropertyOf rdf:resource="hasTemporalValue" />
+        <rdfs:subPropertyOf rdf:resource="&time;hasBeginning" />
+        <rdfs:domain rdf:resource="Entity"/>
+        <rdfs:range rdf:resource="&time;Instant"/>
+    </owl:ObjectProperty>
+    <owl:ObjectProperty rdf:about="assumedRoleAt">
+        <rdfs:subPropertyOf rdf:resource="hasTemporalValue" />
+        <rdfs:subPropertyOf rdf:resource="&time;hasBeginning" />
+        <rdfs:domain rdf:resource="EntityInRole"/>
+        <rdfs:range rdf:resource="&time;Instant"/>
+    </owl:ObjectProperty>
+    
+    <owl:Class rdf:about="Time">
+        <rdfs:subClassOf rdf:resource="&time;Instant" />
+    </owl:Class>  
+  
 
     <!-- http://www.w3.org/ns/prov-o/used -->
 
@@ -230,24 +262,6 @@ This is Issue 126 (http://www.w3.org/2011/prov/track/issues/126)</rdfs:comment>
     
 
 
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Data properties
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-    
-
-
-    <!-- http://www.w3.org/2006/time#inXSDDateTime -->
-
-    <owl:DatatypeProperty rdf:about="&time;inXSDDateTime">
-        <rdfs:range rdf:resource="&xsd;dateTime"/>
-        <rdfs:domain rdf:resource="&time;Instant"/>
-    </owl:DatatypeProperty>
-    
 
 
     <!-- 
@@ -262,36 +276,6 @@ This is Issue 126 (http://www.w3.org/2011/prov/track/issues/126)</rdfs:comment>
 
 
     <!-- http://www.w3.org/2006/time#Instant -->
-
-    <owl:Class rdf:about="&time;Instant">
-        <rdfs:subClassOf rdf:resource="&time;TemporalEntity"/>
-    </owl:Class>
-    
-
-
-    <!-- http://www.w3.org/2006/time#Interval -->
-
-    <owl:Class rdf:about="&time;Interval">
-        <rdfs:subClassOf rdf:resource="&time;TemporalEntity"/>
-    </owl:Class>
-    
-
-
-    <!-- http://www.w3.org/2006/time#TemporalEntity -->
-
-    <owl:Class rdf:about="&time;TemporalEntity">
-        <owl:equivalentClass>
-            <owl:Class>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="&time;Instant"/>
-                    <rdf:Description rdf:about="&time;Interval"/>
-                </owl:unionOf>
-            </owl:Class>
-        </owl:equivalentClass>
-        <rdfs:comment xml:lang="en"
-            >Time represents temporal information about entities in the Provenance model.</rdfs:comment>
-    </owl:Class>
-    
 
 
     <!-- http://www.w3.org/ns/prov-o/Agent -->

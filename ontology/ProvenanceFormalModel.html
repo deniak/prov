@@ -324,6 +324,17 @@ Model [[!PROV-DM]] in the OWL2 Web Ontology Language (OWL2). The PROV ontology c
 		  </div>
 	    </section>
 
+		<section id="time">
+		  <h4>Time</h4>	    
+	      <div><b>Class Description</b></div>
+	      <p><code>Time</code> is subclass of <code>time:Instant</code>
+          from [[!OWL-TIME]] which requires that the time is defined 
+          using the <code>time:inXSDDateTime</code> property. This
+          class used with <code>startedAt</code> and other subproperties
+          of <code>hasTemporalValue</code> ensures compatibility with <code>xsd:dateTime</code> literals
+          expressions in [[PROV-DM]] ASN and other serialisations. 
+          c</p> 
+		</section>
 
 
 		<section id="revision">
@@ -579,11 +590,109 @@ Model [[!PROV-DM]] in the OWL2 Web Ontology Language (OWL2). The PROV ontology c
                style="height: 3em"  alt="followed links ProcessExecution to ProcessExecution" />		      
 		</section>
 		
-		 <section id="hastemporalvalue">
+		<section id="hastemporalvalue">
 	          <h4>hasTemporalValue</h4>
-	          <p> This object property links an instance of ProcessExecution or Entity with TemporalEntity thereby allowing association of time value with instances of the two classes and their subclasses
+	          <p> This object property links an instance of
+              <code>ProcessExecution</code> or <code>Entity</code> with an
+              <code>time:TemporalEntity</code> from [[!OWL-TIME]], thereby
+              allowing association of time value with instances of the
+              two classes and their subclasses. This property can be
+              considered an abstract property, specialised by
+              <code>startedAt</code>, <code>endedAt</code>,
+              <code>iwasGeneratedAt</code> and
+              <code>assumedRoleAt</code> where the time MUST be specified as
+              an <code>time:Instant</code> or more specifically MAY be
+              specified using the PROV-O subclass <code>Time</code>
+              which mandates the use of the
+              <code>time:inXSDDateTime</code> data property.
 	          </p>
-	        </section>
+	    </section>
+		<section id="startedAt">
+	          <h4>startedAt</h4>
+              <p> This object property defines the time when a
+              <code>ProcessExecution</code> started. The time is specified as an
+              <code>time:Instant</code> [[!OWL-TIME]], which MAY be a 
+              <code>Time</code> subclass by specifying the time using a
+              <code>time:inXSDDateTime</code> data property.
+	          </p>
+              <div class="exampleOuter">
+                <pre class="example">
+                    &lt;rdf:Description rdf:about="http://www.example.com/crimeFile#pe1"&gt;
+                      &lt;prov:startedAt rdf:parseType="Resource"&gt;
+                          &lt;rdf:type rdf:resource="http://www.w3.org/ns/prov-o/Time"/&gt;
+                          &lt;time:inXSDDateTime&gt;2011-10-20T16:26:45Z&lt;/time:inXSDDateTime&gt;
+                      &lt;/prov:startedAt&gt;
+                    &lt;/rdf:Description&gt;	
+                </pre>
+              </div>		
+	    </section>
+		<section id="endedAt">
+	          <h4>endedAt</h4>
+              <p> This object property defines the time when a
+              <code>ProcessExecution</code> ended. The time is specified as an
+              <code>time:Instant</code> [[!OWL-TIME]], which MAY be a 
+              <code>Time</code> subclass by specifying the time using a
+              <code>time:inXSDDateTime</code> data property.
+	          </p>
+              <div class="exampleOuter">
+                <pre class="example">
+                    &lt;rdf:Description rdf:about="http://www.example.com/crimeFile#pe1"&gt;
+                      &lt;prov:endedAt rdf:parseType="Resource"&gt;
+                          &lt;rdf:type rdf:resource="http://www.w3.org/ns/prov-o/Time"/&gt;
+                          &lt;time:inXSDDateTime&gt;2011-11-21T18:36:52Z&lt;/time:inXSDDateTime&gt;
+                      &lt;/prov:endedAt&gt;
+                    &lt;/rdf:Description&gt;	
+                </pre>
+              </div>		
+	    </section>
+		<section id="wasGeneratedAt">
+	          <h4>wasGeneratedAt</h4>
+              <p> This object property defines the time when a
+              <code>Entity</code> was generated (as specified using
+              <code>wasGeneratedBy</code>), meaning the instant when the entity 
+              first existed (and could be used by other process
+              executions). The time is specified as an
+              <code>time:Instant</code> [[!OWL-TIME]], which MAY be a 
+              <code>Time</code> subclass by specifying the time using a
+              <code>time:inXSDDateTime</code> data property.
+	          </p>
+              <div class="exampleOuter">
+                <pre class="example">
+                    &lt;rdf:Description rdf:about="http://www.example.com/crimeFile#e1"&gt;
+                      &lt;prov:wasGeneratedAt rdf:parseType="Resource"&gt;
+                          &lt;rdf:type rdf:resource="http://www.w3.org/ns/prov-o/Time"/&gt;
+                          &lt;time:inXSDDateTime&gt;2011-10-20T17:14:12Z&lt;/time:inXSDDateTime&gt;
+                      &lt;/prov:wasGeneratedAt&gt;
+                    &lt;/rdf:Description&gt;	
+                </pre>
+              </div>		
+	    </section>
+		<section id="assumedRoleAt">
+	          <h4>assumedRoleAt</h4>
+              <p> This object property defines the time when a
+              <code>Entity</code> assumed a role, ie. when the
+              <code>EntityInRole</code> was generated. 
+              This is intended to be used together with a
+              <code>used</code> statement to define the instant when an
+              entity was first used. The time is specified as an
+              <code>time:Instant</code> [[!OWL-TIME]], which MAY be a 
+              <code>Time</code> subclass by specifying the time using a
+              <code>time:inXSDDateTime</code> data property.
+	          </p>
+              <div class="exampleOuter">
+                <pre class="example">
+                    &lt;rdf:Description rdf:about="http://www.example.com/crimeFile#pe1"&gt;
+                      &lt;prov:used rdf:parseType="Resource"&gt;
+                          &lt;rdf:type rdf:resource="http://www.w3.org/ns/prov-o/EntityInRole"/&gt;
+                          &lt;prov:assumedRoleAt rdf:parseType="Resource"&gt;
+                            &lt;rdf:type rdf:resource="http://www.w3.org/ns/prov-o/Time"/&gt;
+                            &lt;time:inXSDDateTime&gt;2011-10-20T17:14:12Z&lt;/time:inXSDDateTime&gt;
+                          &lt;/prov:assumedRoleAt&gt;
+                      &lt;/prov:assumedRoleAt&gt;
+                    &lt;/rdf:Description&gt;	
+                </pre>
+              </div>		
+	    </section>
 
       </section>
 
