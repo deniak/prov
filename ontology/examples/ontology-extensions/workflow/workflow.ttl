@@ -1,89 +1,142 @@
-@base <http://www.example.com/run1> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix prov: <http://www.w3.org/ns/prov-o/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix run: <http://www.example.com/run1#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix cnt: <http://www.w3.org/2011/content#> .
 @prefix wf: <http://www.example.com/scientific-workflow#> .
-@prefix w: <http://www.example.com/workflow1#> .
-@prefix : <#> .
-    
-:aUser     a prov:Agent, foaf:Person ;
-     foaf:name "Stian Soiland-Reyes" .
+
 
 :workflowEngine     a wf:WorkflowEngine .
 
+:aUser     a prov:Agent,
+            foaf:Person;
+     foaf:name "Stian Soiland-Reyes" .
+
 :inputFile     a wf:FileValue;
      wf:file "/tmp/myinput.txt";
-     wf:value  [ a cnt:ContentAsText;
+     wf:value  [
+         a cnt:ContentAsText;
          cnt:characterEncoding "UTF-8";
          cnt:chars "Steve" ] .
 
 :input     a wf:Value;
-     wf:value  [ a cnt:ContentAsText;
+     wf:value  [
+         a cnt:ContentAsText;
          cnt:characterEncoding "UTF-8";
          cnt:chars "Steve" ];
      wf:wasReadFrom :inputFile .
 
 :workflowRun     a wf:Process;
-     prov:used  [ a wf:ValueAtPort;
-         wf:sawValue :input;
-         wf:seenAtPort w:inName ];
      wf:ranInWorkflowEngine :workflowEngine;
-     wf:wasDefinedBy w:workflow;
-     wf:wasLaunchedBy :aUser .
+     wf:wasDefinedBy <http://www.example.com/workflow1#workflow>;
+     wf:wasLaunchedBy :aUser;
+     prov:startedAt  [
+         a prov:Time;
+         time:inDateTimeXSD "2011-10-21T09:20:15Z" ];
+     prov:endedAt  [
+         a prov:Time;
+         time:inDateTimeXSD "2011-10-21T09:23:32Z" ];
+     prov:used  [
+         a wf:ValueAtPort;
+         wf:sawValue :input;
+         wf:seenAtPort <http://www.example.com/workflow1#inName>;
+         prov:assumedRoleAt  [
+             a prov:Time;
+             time:inDateTimeXSD "2011-10-21T09:21:31Z" ] 
+         ] .
+
+:t0     a prov:Time;
+     time:inDateTimeXSD "2011-10-21T09:20:15Z" .
 
 :constant     a wf:Process;
-     wf:wasDefinedBy w:String_Constant;
-     wf:wasSubProcessExecutionOf :workflowRun .
+     <endedAt> :t0;
+     wf:wasDefinedBy <http://www.example.com/workflow1#String_Constant>;
+     wf:wasSubProcessExecutionOf :workflowRun;
+     prov:startedAt :t0 .
 
 :hello     a wf:Value;
-     prov:wasGeneratedBy :constant;
-     wf:value  [ a cnt:ContentAsText;
-         cnt:chars "Hello, " ] .
+     wf:value  [
+         a cnt:ContentAsText;
+         cnt:chars "Hello, " ];
+     prov:endedAt :t0;
+     prov:wasGeneratedAt :t0;
+     prov:wasGeneratedBy :constant .
 
 :helloValue     a wf:ValueAtPort;
-     prov:wasGeneratedBy :constant;
      wf:sawEntity :hello;
-     wf:value  [ a cnt:ContentAsText;
-         cnt:chars "Hello, " ] .
+     wf:value  [
+         a cnt:ContentAsText;
+         cnt:chars "Hello, " ];
+     prov:wasGeneratedBy :constant .
+
 
 :combine     a wf:Process;
-     prov:used  [ a wf:EntityAtPort;
-             wf:sawValue :hello;
-             wf:seenAtPort w:catIn1 ],
-         [ a wf:EntityAtPort;
-             wf:sawValue :input;
-             wf:seenAtPort w:catIn2 ];
-     wf:wasDefinedBy w:cat;
-     wf:wasSubProcessExecutionOf :workflowRun .
+     wf:wasDefinedBy <http://www.example.com/workflow1#cat>;
+     wf:wasSubProcessExecutionOf :workflowRun;
+     prov:endedAt  [
+         a prov:Time;
+         time:inDateTimeXSD "2011-10-21T09:20:25Z" ];
+     prov:startedAt  [
+         a prov:Time;
+         time:inDateTimeXSD "2011-10-21T09:20:20Z" ];
+     prov:used  [
+         a wf:ValueAtPort;
+         wf:sawValue :hello;
+         wf:seenAtPort <http://www.example.com/workflow1#catIn1>;
+         prov:assumedRoleAt  [
+             a prov:Time;
+             time:inDateTimeXSD "2011-10-21T09:20:21Z" ] 
+       ], [
+         a wf:ValueAtPort;
+         wf:sawValue :input;
+         wf:seenAtPort <http://www.example.com/workflow1#catIn2>;
+         prov:assumedRoleAt  [
+             a prov:Time;
+             time:inDateTimeXSD "2011-10-21T09:20:23Z" ] 
+       ] .
 
 :combined     a wf:Value;
-     prov:wasGeneratedBy :combine;
-     wf:value  [ a cnt:ContentAsText;
-         cnt:chars "Hello, Steve" ] .
+     wf:value  [
+         a cnt:ContentAsText;
+         cnt:chars "Hello, Steve" ];
+     prov:wasGeneratedBy :combine .
 
 :shasum     a wf:Process;
-     prov:used :combined;
-     wf:wasDefinedBy w:shasum;
-     wf:wasSubProcessExecutionOf :workflowRun .
+     wf:wasDefinedBy <http://www.example.com/workflow1#shasum>;
+     wf:wasSubProcessExecutionOf :workflowRun;
+     prov:startedAt  [
+         a prov:Time;
+         time:inDateTimeXSD "2011-10-21T09:20:30Z" ];
+     prov:endedAt  [
+         a prov:Time;
+         time:inDateTimeXSD "2011-10-21T09:21:00Z" ];
+     prov:used :combined .
+
 
 :sha1     a wf:Value;
-     wf:value  [ a cnt:ContentAsText;
+     wf:value  [
+         a cnt:ContentAsText;
          cnt:characterEncoding "UTF-8";
          cnt:chars "a33d1fb1658d4fbf017de59ab67437a3eb5ff50d" ] .
 
-:sha1OutputFromShasum     a wf:EntityAtPort;
-     prov:wasGeneratedBy :shasum;
+:sha1OutputFromShasum     a wf:ValueAtPort;
      wf:sawValue :sha1;
-     wf:value  [ a cnt:ContentAsText;
+     wf:value  [
+         a cnt:ContentAsText;
          cnt:characterEncoding "UTF-8";
          cnt:chars "a33d1fb1658d4fbf017de59ab67437a3eb5ff50d" ];
-     wf:wasSeenAt w:shaOut .
+     wf:wasSeenAt <http://www.example.com/workflow1#shaOut>;
+     prov:wasGeneratedBy :shasum .
 
-:sha1OutputFromWorkflow     a wf:EntityAtPort;
-     prov:wasGeneratedBy :workflowRun;
+:sha1OutputFromWorkflow     a wf:ValueAtPort;
      wf:sawValue :sha1;
-     wf:value  [ a cnt:ContentAsText;
+     wf:value  [
+         a cnt:ContentAsText;
          cnt:characterEncoding "UTF-8";
          cnt:chars "a33d1fb1658d4fbf017de59ab67437a3eb5ff50d" ];
-     wf:wasSeenAt w:sha1 .
+     wf:wasSeenAt <http://www.example.com/workflow1#sha1>;
+     prov:wasGeneratedBy :workflowRun .
+
+
 
