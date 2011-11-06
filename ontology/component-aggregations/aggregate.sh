@@ -30,7 +30,17 @@ fi
 rm -f "_"`basename $0`*.tmp
 TEMP="_"`basename $0``date +%s`_$$.tmp
 
-for component_list_file in `find . -name "*.ttl" | grep -v "\.prov.ttl" | sed 's/^\.\///'`; do
+component_list=""
+while [[ $? -gt 0 && -e "$1" ]]; do
+   component_list="$component_list $1"
+   shift
+done
+if [[ ${#component_list} -eq 0 ]]; then
+   component_list=`find . -name "*.ttl" | grep -v "\.prov.ttl" | sed 's/^\.\///'`
+   
+fi
+
+for component_list_file in $component_list; do
    rm -f $TEMP
    component_url="${base}/${component_list_file}"
    echo "$component_url"
