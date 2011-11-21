@@ -31,11 +31,16 @@
           "<a href=\"http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven\">REST APIs must be hypertext driven</a>. "+
           "October 2008 (blog post), "+
           "URL: <a href=\"http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven\">http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven</a>",
-        "PROV-MODEL":
+        "PROV-DM":
           "L. Moreau; P. Missier. "+
           "<a href=\"http://www.w3.org/TR/prov-dm/\"><cite>The PROV Data Model and Abstract Syntax Notation</cite></a>. "+
           "2011, Work in progress. "+
           "URL: <a href=\"http://www.w3.org/TR/prov-dm/\">http://www.w3.org/TR/prov-dm/</a>",
+        "PROV-O":
+          "S. Sahoo; D. McGuinness. "+
+          "<a href=\"http://dvcs.w3.org/hg/prov/raw-file/default/ontology/ProvenanceFormalModel.html\"><cite>PROV Ontology Model</cite></a>. "+
+          "2011, Work in progress. "+
+          "URL: <a href=\"http://dvcs.w3.org/hg/prov/raw-file/default/ontology/ProvenanceFormalModel.html/\">http://dvcs.w3.org/hg/prov/raw-file/default/ontology/ProvenanceFormalModel.html</a>",
       };
       var respecConfig = {
           // specification status (e.g. WD, LCWD, NOTE, etc.). If in doubt use ED.
@@ -122,7 +127,13 @@
     <section>
       <h2>Introduction</h2>
       <p>
-        @@TODO Introductory text
+        The Provenance Data Model [[PROV-DM]] and Provenance Ontology [[PROV-O]] specifications define how to represent provenance information in the World Wide Web.
+      </p>
+      <p>
+        This note describes how existing web mechanisms may be used to locate, retrieve and query provenance information.
+      </p>
+      <p class="issue">
+        More introduction needed?
       </p>
       
       <section>
@@ -135,7 +146,7 @@
             <dt><dfn>Provenance-URI</dfn></dt>
             <dd>a URI denoting some <a class="internalDFN">provenance information</a>.</dd>
             <dt><dfn>Entity</dfn></dt>
-            <dd>an aspect of a <a class="internalDFN">resource</a>, about which one wishes to present some <a class="internalDFN">provenance information</a>. For example, a weather report for a given date may be an aspect of a resource that is maintained as the current weather report. An entity is itself a <a class="internalDFN">resource</a>.  See also [[PROV-MODEL]], and [[WEBARCH]] <a href="http://www.w3.org/TR/webarch/#representation-reuse">section 2.3.2</a>.</dd>
+            <dd>an aspect of a <a class="internalDFN">resource</a>, about which one wishes to present some <a class="internalDFN">provenance information</a>. For example, a weather report for a given date may be an aspect of a resource that is maintained as the current weather report. An entity is itself a <a class="internalDFN">resource</a>.  See also [[PROV-DM]], and [[WEBARCH]] <a href="http://www.w3.org/TR/webarch/#representation-reuse">section 2.3.2</a>.</dd>
             <dt><dfn>Entity-URI</dfn></dt>
             <dd>a URI denoting an <a class="internalDFN">entity</a>, which allows that entity to be identified for the purpose of finding and expressing <a class="internalDFN">provenance information</a> (see <a href="#provenance-context" class="sectionRef"></a> for discussion)</dd>
             <dt><dfn>Provenance service</dfn></dt>
@@ -158,7 +169,7 @@
           Provenance descriptions of dynamic and context-dependent resources are possible through the notion of entities.  An <a class="internalDFN">entity</a> is simply a web resource that is a contextualized view or instance of an original web resource.  For example, a W3C specification typically undergoes several public revisions before it is finalized.  A URI that refers to the "current" revision might be thought of as denoting the specification through its lifetime.  Separate URIs for each individual revision would then be <a class="internalDFN">entity-URIs</a>, denoting the specification at a particular stage in its development.  Using these, we can make provenance assertions that a particular revision was published on a particular date, and was last modified by a particular editor.  Entity-URIs may use any URI scheme, and are not required to be dereferencable.
         </p>
         <p>
-           Requests for provenance about a resource may return provenance information that uses one or more entity-URIs to refer to it.  Some given provenance information may use multiple entity-URIs if there are assertions referring to the same underlying resource in different contexts.  For example, provenance information describing a W3C document might include information about all revisions of the document using statements that use the different entity-URIs of the various revisions.
+           Requests for provenance about a resource may return provenance information that uses one or more entity-URIs to refer to versions of that resource.  Some given provenance information may use multiple entity-URIs if there are assertions referring to the same underlying resource in different contexts.  For example, provenance information describing a W3C document might include information about all revisions of the document using statements that use the different entity-URIs of the various revisions.
         </p>
         <p>
           In summary, a key notion within the concepts outlined above is that <a class="internalDFN">provenance information</a> may be not universally applicable to a <a class="internalDFN">resource</a>, but may be expressed with respect to that resource in a restricted context (e.g. at a particular time). This restricted view is called an <a class="internalDFN">entity</a>, and an <a class="internalDFN">entity-URI</a> is used to refer to it within provenance information.
@@ -359,26 +370,9 @@
         <p>
           Another new RDF property, <code>prov:hasAnchor</code>, is defined to allow the RDF content to specify one or more <a class="internalDFN">entity-URI</a>s of the RDF document for the purpose of provenance information (similar to the use of the "anchor" link relation in HTML).
         </p>
-        <p class="issue">
-          @@TODO: needs to be completed.
-          <br/><br/>
-          Review choice of RDF property names
-          <br/><br/>
-          Discussion:
-          <br/><br/>
-          The containing RDF resource is the subject.  For RDF documents, this is sometimes written as an empty URI-reference; e.g.<br/>
-          <code>
-            &lt;rdf:Description rdf:about=""&gt;<br/>
-            &nbsp;&nbsp;&lt;prov:hasProvenance rdf:resource="(provenance_URI)"/&gt;<br/>
-            &lt;/rdf:Description&gt;<br/>
-          </code>
-          (If publishing the RDF in a named graph, then use the URI of the graph.)
-        </p>
-        <p>
-          @@TODO: example
-        </p>
-        <p>
-          @@TODO: document namespace.  Check naming style.  Use provenance model namespace?  Define as part of model?
+        <p class="TODO">
+          @@TODO: document namespace.  Check naming style.  Use provenance model namespace?  Define as part of model?<br/>
+          @@TODO: example, when vocabulary issues are settled.
         </p>
       </section>
 
@@ -408,6 +402,9 @@
               Ongoing work in the research community (e.g. <a href="http://eprints.ecs.soton.ac.uk/21587/">Why Linked Data is Not Enough for Scientists</a>, ePub, etc.) to encapsulate data, code, annotations and metadata into a common exchangeable format.
             </li>
           </ul>
+        </p>
+        <p class="TODO">
+          Fix references in above text.
         </p>
       </section>
 
@@ -465,7 +462,7 @@
               <li>Dereference <code>service-URI</code> to obtain a representation of the <a class="internalDFN">service description</a>.</li>
               <li>Extract the provenance information template from the service description.</li>
               <li>Use the provenance information template with <code>context-URI</code> for template variable <code>uri</code> to form <code>provenance-URI</code>.</li>
-              <li>Dereference <code>provenance-URI</code> to obtain <a class="internalDFN">provenance information</a> (@@redundant, maybe misleading: as described by the Provenance Model specification [[PROV-MODEL]]@@).</li>
+              <li>Dereference <code>provenance-URI</code> to obtain <a class="internalDFN">provenance information</a>.</li>
             </ol>
           </p>
         </section>
@@ -530,7 +527,7 @@
         <section>
           <h2>Provenance information</h2>
           <p>
-            Provenance information about a resource or resources may be returned in any format. It is recommended that the format be one defined by the Provenance Model specification [[PROV-MODEL]].
+            Provenance information about a resource or resources may be returned in any format. It is recommended that the format be one defined by the Provenance Model specification [[PROV-DM]].
           </p>
           <p>
             Assuming a given resource URI <code>http://example.info/qdata/</code>, and
@@ -587,7 +584,7 @@
             </pre>
           </code>
         </p>
-        <p class="issue">
+        <p class="TODO">
           @@TODO: specific provenance namespace and property to be determined by the model or ontology specification?
         </p>
       </section>
@@ -607,7 +604,7 @@
             </pre>
           </code>
         </p>
-        <p class="issue">
+        <p class="TODO">
           @@TODO: specific provenance namespace and property to be determined by the model specification?
         </p>
       </section>
@@ -634,7 +631,7 @@
           </code>
           This query essentially extracts all available properties and values available from the query service used that are directly about the specified entity, and returns them as an RDF graph.  This may be fine if the service contains <em>only</em> provenance information about the indicated resource, or if the non-provenance information is also of interest.  A more complex query using specific provenance vocabulary terms may be needed to selectively retrieve just provenance information when other kinds of information are also available.
         </p>
-        <p class="issue">
+        <p class="TODO">
           @@TODO: specific provenance namespace and property to be determined by the model specification?  The above query pattern assumes provenance information is included in direct properties about the entity.  When an RDF provenance vocabulary is formulated, this may well turn out to not be the case.  A better example would probably be one that retrieves specific provenance information when the vocabulary terms have been defined.
         </p>
       </section>
@@ -676,7 +673,10 @@
 
     <section>
       <h2>IANA considerations</h2>
-      <p>This document requests registration of new link relations, per <a href="http://tools.ietf.org/html/rfc5988#section-6.2.1">section-6.2.1 of RFC 5988</a>.  @@TODO At an appropriate time (??), the following templates should be submitted to link-relations@ietf.org:
+      <p>This document requests registration of new link relations, per <a href="http://tools.ietf.org/html/rfc5988#section-6.2.1">section-6.2.1 of RFC 5988</a>.
+      </p>
+      <p class="TODO">
+          @@TODO The following templates should be completed and submitted to link-relations@ietf.org:
       </p>
       <section>
         <h2>Registration template for link relation: "provenance"</h2>
@@ -777,10 +777,10 @@
       <p>
         When retrieving a provenance URI from a document, steps SHOULD be taken to ensure the document itself is an accurate copy of the original whose author is being trusted (e.g. signature checking, or verifying its checksum against an author-provided secure web service).
       </p>
-      <p>
-        @@TODO ... privacy, access control to provenance (from Edinburgh meeting).  In particular, note that the fact that a resource is openly accessible does not mean that its provenance information should also be.
+      <p class="TODO">
+        @@TODO ... privacy, access control to provenance (note to self: discussed in Edinburgh linked data provenance workshop).  In particular, note that the fact that a resource is openly accessible does not mean that its provenance information should also be.
       </p>
-      <p>
+      <p class="TODO">
         @@TODO ... more, probably
       </p>
     </section>
@@ -822,6 +822,9 @@
         <p class="note">
           The provenance URI templates are encoded in RDF as plain string literals, <em>not</em> as resource URIs.
         </p>
+        <p class="TODO">
+          Finalize URIs in the above example.
+        </p>
       </section>
 
       <section>
@@ -841,11 +844,14 @@
             &lt;/rdf:RDF&gt;
           </pre>
         </code>
+        <p class="TODO">
+          Finalize URIs in the above example.
+        </p>
       </section>
 
       <section>
         <h2>Plain XML example of service description</h2>
-        <p class="issue">
+        <p class="TODO">
           @@TODO: provide example and schema
         </p>
       </section>
@@ -868,7 +874,7 @@
         <p class="issue">
           NOTE: The namespace URI used here for the provenance properties is different from that used in the service description.  I am anticipating that it will be defined as part of the provenance model.  If it is not defined as part of the provenance model, then a property name should be allocated in the provenance discovery service namespace.
         </p>
-        <p class="issue">@@TODO: revise to conform with Provenance Model vocabulary</p>
+        <p class="TODO">@@TODO: revise to conform with Provenance Model vocabulary; review URIs</p>
       </section>
 
       <section>
@@ -896,7 +902,7 @@
 
       <section>
         <h2>Plain XML example of provenance locations</h2>
-        <p class="issue">
+        <p class="TODO">
           @@TODO: provide example and schema
         </p>
       </section>
@@ -932,7 +938,7 @@
           <li>I: Accessing the provenance
             <ul>
               <li>W: a web client needs one or more URIs for provenance information, and/or URI(s) for a provenance query service and sufficient additional information about the resource to formulate an effective query.  They may also need access information that can be used to assess (or help a user assess) the trustworthiness of provenance of information obtained, (which could be more provenance information)</li>
-              <li>E: an email client is a passive receiver of information, so asking one to retrieve provenance information is a perverse expectation.  There have been some attempts to standardize email protocols that interact with the email sender (e.g. [[RFC3297]]) but such mechanisms have not been significantly deployed in practice. This case can be viewed as a variation on the shell-client case (S) below.  If all provenance information is sent <em>with</em> the original content using standard email mechanisms (MIME multipart, etc.) then the email client may use that (or hand it off to a helper application) as the basis for provenance-based analysis or presentation.</li>
+              <li>E: an email client is a passive receiver of information, so asking one to retrieve provenance information is a perverse expectation.  There have been some attempts to standardize email protocols that interact with the email sender but such mechanisms have not been significantly deployed in practice. This case can be viewed as a variation on the shell-client case (S) below.  If all provenance information is sent <em>with</em> the original content using standard email mechanisms (MIME multipart, etc.) then the email client may use that (or hand it off to a helper application) as the basis for provenance-based analysis or presentation.</li>
               <li>S: command shell or other local application.  This is the general case for provenance access.  Given some arbitrary information, what does a provenance-aware application need to access the required provenance information?  It may employ any of the mechanisms described above.</li>
             </ul>
           </li>
