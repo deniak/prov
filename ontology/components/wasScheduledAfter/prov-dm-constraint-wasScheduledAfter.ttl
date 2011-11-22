@@ -1,0 +1,49 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix time:    <http://www.w3.org/2006/time#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos:    <http://www.w3.org/2008/05/skos#> .
+@prefix prov:    <http://www.w3.org/ns/prov-o/> .
+@prefix :        <#> .
+
+:a1 a prov:ProcessExecution .
+
+:a2
+   rdfs:seeAlso <http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html#record-OrderingOfActivities>;
+   dcterms:description "Given two activity records identified by a1 and a2, the record wasScheduledAfter(a2,a1) holds, if and only if there are two entity records identified by e1 and e2, such that wasControlledBy(a1,e1,[prov:role='end']) and wasControlledBy(a2,e2,[prov:role='start']) and wasDerivedFrom(e2,e1).";
+
+   a prov:ProcessExecution;
+   prov:wasScheduledAfter :a1;
+.
+
+
+# <= If and only if =>
+
+:e1 a prov:Entity .
+:e2 a prov:Entity .
+
+:a1
+   dcterms:description "wasControlledBy(a1,e1,[prov:role='end'])";
+   prov:wasControlledBy :e1;
+   prov:qualfiedControl [
+      a prov:Control;
+      prov:hadRole "end";
+   ];
+.
+
+:a2
+   dcterms:description "wasControlledBy(a2,e2,[prov:role='start'])";
+   prov:wasControlledBy :e2;
+   prov:qualfiedControl [
+      a prov:Control;
+      prov:hadRole "start";
+   ];
+.
+
+:e2
+   dcterms:description "wasDerivedFrom(e2,e1)";
+   prov:wasDerivedFrom :e1;
+   rdfs:comment "The second agent being 'derived' from the first enforces temporal ordering.";
+.
