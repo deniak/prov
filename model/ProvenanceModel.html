@@ -1529,33 +1529,46 @@ actedOnBehalfOf(ag2,ag3,a,[prov:type="contract"])
 
 <p>In PROV-DM, a <dfn id="dfn-Derivation">derivation record</dfn> is a representation that some entity is transformed from, created from, or affected by another entity in the world.  </p>
 
-<p>In PROV-DM, for an entity to be transformed from, created from, or affected by another in some way, there must be some underpinning activities performing the necessary actions resulting in such a derivation.  
-However, asserters may not have knowledge of these activities: they may not know their number, they may not know their identity, they may not know in what way the relevant entities are used or generated. To accommodate the varying circumstances of the various asserters, PROV-DM allows more or less precise records of derivation to be asserted.  Hence, PROV-DM uses the terms <em>precise</em> and <em>imprecise</em> to characterize the different kinds of derivation record.</p>
+<p>According to <a href="#conceptualization">Section Conceptualization</a>, for an entity to be transformed from, created from, or affected by another in some way, there must be some underpinning activities performing the necessary actions resulting in such a derivation.  
+However, asserters may not assert or have knowledge of these activities and associated details: they may not assert or know their number, they may not assert or know their identity, they may not assert or know the attributes characterizing how the relevant entities are used or generated. To accommodate the varying circumstances of the various asserters, PROV-DM allows more or less precise records of derivation to be asserted.  Hence, PROV-DM uses the terms <em>precise</em> and <em>imprecise</em> to characterize the different kinds of derivation record. We note that the derivation itself is exact (i.e., deterministic, non-probabilistic), but it is its description, expressed in a derivation record, that may be imprecise. </p>
 
-<p>Furthermore, assuming that an asserter has full knowledge of an activity underpinning a derivation, the same activity can generally be modelled in terms of sub-activities, composed in a such a way as to deliver the same behavior. Hence, since activities can be modelled at arbitrary levels of granularity, there is a distinguished case in which a derivation between two entities <span class="name">e2</span> and <span class="name">e1</span> corresponds <em>exactly</em> to <em>one</em> activity that used <span class="name">e1</span> and generated <span class="name">e2</span>.    This is to be contrasted to the case where one activity corresponds to n activities, where n can be any number greater than 1.
+<p>The  lack of precision may come from two sources:</p>
+<ul>
+<li> the number of activities that underpin a derivation is not asserted or known, or</li>
+<li> any of the other details that are involved in the derivation is not asserted or known; these include activity identities, generation and usage records, and their attributes.</li>
+</ul>
+
+
+<!--
+Furthermore, assuming that an asserter has full knowledge of an activity underpinning a derivation, the same activity can generally be modelled in terms of sub-activities, composed in a such a way as to deliver the same behavior. Hence, since activities can be modelled at arbitrary levels of granularity, there is a distinguished case in which a derivation between two entities <span class="name">e2</span> and <span class="name">e1</span> corresponds <em>exactly</em> to <em>one</em> activity that used <span class="name">e1</span> and generated <span class="name">e2</span>.    This is to be contrasted to the case where one derivation corresponds to n activities, where n can be any number greater than 1.
 Hence, PROV-DM uses the terms <em>one-activity</em> and <em>n-activities</em> to distinguish these two cases.</p>
+-->
 
 
-
-<p>We can then form a matrix of possible derivations, precise or imprecise, or corresponding to one activity or  n activities.
-Out of the four possibilities, PROV-DM offers three forms of derivation, while the  fourth one is not meaningful.  The following table summarises names for the three kinds of derivation. </p>
+<p>Hence, given a precision axis, with values <em>precise</em> and <em>imprecise</em>, and an activity axis, with values  <em>one-activity</em> and <em>n-activities</em>, we can then form a matrix of possible derivations, precise or imprecise, or corresponding to one activity or  n activities.
+Out of the four possibilities, PROV-DM offers three forms of derivation, while the  fourth one is not meaningful.  The following table summarises names for the three kinds of derivation, which we then explain.</p>
 <div class="table">
 <table border="1" align="center">
-<tr><td></td><td>precise</td><td>imprecise</td></tr> 
-<tr><td>one-activity</td><td>precise-1</td><td>imprecise-1</td></tr> 
-<tr><td>n-activities</td><td>---</td><td>imprecise-n</td></tr> 
+<tr><td colspan=2 rowspan=2></td><td colspan=2>precision axis</td></tr>
+<tr><td>precise</td><td>imprecise</td></tr> 
+<tr><td rowspan=2>activity<br>axis</td><td>one-activity</td><td>precise-1 derivation</td><td>imprecise-1 derivation</td></tr> 
+<tr><td>n-activities</td><td>---</td><td>imprecise-n derivation</td></tr> 
 <caption>PROV-DM Derivation Type Summary</caption>
 </table>
 </div>
 
-<p> We note that the fourth case of a precise derivation, where the number of activities is known and greater than 1 is not meaningful.
-Indeed, consider that we know that two activities are involved in the derivation of <span class="name">e2</span> from <span class="name">e1</span>.   If these activities are really involved, then there is some intermediary entity generated by the first entity and used by the second.  The derivation is therefore precise, since it does not explain how <span class="name">e2</span> should also be derived from this intermediary entity.
-</p>
+<ul>
+<li> The asserter asserts that derivation is due to exactly one activity, and all the details are asserted. We call this a precise-1 derivation record.</li>
+<li> The asserter asserts that derivation is due to exactly one activity, but other details,  whether known or unknown, are not asserted. We call this an imprecise-1 derivation record.</li>
+<li> The asserter does not know how many activities are involved in the derivation, and other details, whether known or unknown, are also not asserted. We call this an imprecise-n derivation record.</li>
+</ul>
+
+<p> We note that the fourth theoretical case of a precise derivation, where the number of activities is not known cannot occur. </p>
 
 
-<p>The three kinds of derivation records are successively introduced.</p>
+<p>The three kinds of derivation records are successively introduced.  To minimize the number of relation types in PROV-DM, we introduce a PROV-DM reserved attribute <span class="name">steps</span>, which allows us to distinguish the various derivation types. </p>
 
-<p>A precise-1 derivation record, written <span class="name">wasDerivedFrom(id, e2, e1, a, g2, u1)</span> in PROV-ASN, contains:</p>
+<p>A precise-1 derivation record, written <span class="name">wasDerivedFrom(id, e2, e1, a, g2, u1, attr)</span> in PROV-ASN, contains:</p>
 <ul>
 <li><em>id</em>:  an OPTIONAL identifier  <span class="name">id</span> identifying the derivation record;</li> 
 <li><em>generatedEntity</em>: the identifier <span class="name">e2</span> of  an entity record, which is a representation of the generated entity;</li>
@@ -1563,43 +1576,43 @@ Indeed, consider that we know that two activities are involved in the derivation
 <li><em>activity</em>: an identifier <span class="name">a</span> of an activity record, which is a representation of the activity using and generating the above entities;</li>
 <li><em>generation</em>: an identifier  <span class="name">g2</span> of the generation record pertaining to <span class="name">e2</span> and <span class="name">a</span>;</li> 
 <li><em>usage</em>: an identifier  <span class="name">u1</span> of the usage record pertaining to <span class="name">e1</span> and <span class="name">a</span>.</li> 
+<li><em>attributes</em>: a set of attribute-value pairs <span class="name">attrs</span> that describe the modalities of this derivation, OPTIONALLY including the attribute-value pair <span class="name">prov:steps="1"</span>.</li>
 </ul>
+<p>It is OPTIONAL to include  the attribute <span class="name">prov:steps</span> in a precise-1 derivation since the record already refers to the one and only one activity underpinning the derivation.</p>
 
 
-<p>An imprecise-1 derivation record, written <span class="name">wasDerivedFrom(id, e2,e1)</span> in PROV-ASN, contains:</p>
+<p>An imprecise-1 derivation record, written <span class="name">wasDerivedFrom(id, e2,e1, attrs)</span> in PROV-ASN, contains:</p>
 <ul>
 <li><em>id</em>:  an OPTIONAL identifier  <span class="name">id</span> identifying the derivation record;</li> 
 <li><em>generatedEntity</em>: the identifier <span class="name">e2</span> of  an entity record, which is a representation of the generated entity;</li>
 <li><em>usedEntity</em>: the identifier <span class="name">e1</span> of  an entity record, which is a representation of the used entity.</li>
+<li><em>attributes</em>: a set of attribute-value pairs <span class="name">attrs</span> that describe the modalities of this derivation; it MUST include the attribute-value pair <span class="name">prov:steps="1"</span>.</li>
 </ul>
+<p>It is MANDATORY to include  the attribute <span class="name">prov:steps</span> in an imprecise-1 derivation since it is the mechanism used to distinguish it from an imprecise-n derivation record.</p>
 
 
-<p>An imprecise-n derivation record, written <span class="name">wasBasedOn(id, e2,e1)</span> in PROV-ASN, contains:</p>
+<p>An imprecise-n derivation record, written <span class="name">wasDerivedFrom(id, e2, e1, attrs)</span> in PROV-ASN, contains:</p>
 <ul>
 <li><em>id</em>:  an OPTIONAL identifier  <span class="name">id</span> identifying the derivation record;</li> 
 <li><em>generatedEntity</em>: the identifier <span class="name">e2</span> of  an entity record, which is a representation of the generated entity;</li>
 <li><em>usedEntity</em>: the identifier <span class="name">e1</span> of  an entity record, which is a representation of the used entity.</li>
+<li><em>attributes</em>: a set of attribute-value pairs <span class="name">attrs</span> that describe the modalities of this derivation; it OPTIONALLY includes the attribute-value pair <span class="name">prov:steps="n"</span>.</li>
 </ul>
+<p>It is OPTIONAL to include  the attribute <span class="name">prov:steps</span>. It defaults to <span class="name">prov:steps="n"</span>.</p>
+
 
 <p>None of the three kinds of derivation is defined to be transitive. Domain-specific specializations of these derivations may be defined in such a way that the transitivity property holds.</p>
 
-<div class="note">
-Proposal: drop the name wasBasedOn and use wasDerivedFrom for all derivation. Require subtypes precise-1, imprecise-1, imprecise-1 to distinguish which kind of derivation  we are considering.  In ASN, the precise-1 derivation can be recognized by its syntactic form. In absence of any other type information, a wasDerivedFrom(id, e2,e1) record would be considered a imprecise-n.
-</div>
-
-<div class="note">
-Give counter-example of transitivity? maybe?
-</div>
 
 <p>In PROV-ASN, a derivation record's text matches the <span class='nonterminal'>derivationRecord</span> production of the grammar defined in this specification document.</p>
 
 <div class='grammar'>
 <span class="nonterminal">derivationRecord</span>&nbsp;:= 
-<span class="nonterminal">exact-1-derivationRecord</span>
+<span class="nonterminal">precise-1-derivationRecord</span>
 | <span class="nonterminal">imprecise-1-derivationRecord</span>
 | <span class="nonterminal">imprecise-n-derivationRecord</span><br/>
 <br/>
-<span class="nonterminal">exact-1-derivationRecord</span>:=  
+<span class="nonterminal">precise-1-derivationRecord</span>:=  
 <span class="name">wasDerivedFrom</span>
 <span class="name">(</span>
 <span class="nonterminal">identifier</span>
@@ -1610,57 +1623,65 @@ Give counter-example of transitivity? maybe?
 <span class="name">,</span>
 <span class="nonterminal">generationIdentifier</span>
 <span class="name">,</span>
-<span class="nonterminal">usageIdentifier</span>
+<span class="nonterminal">usageIdentifier</span>,
+<span class="nonterminal">attribute-values</span>
 <span class="name">)</span><br/>
 <span class="nonterminal">imprecise-1-derivationRecord</span>:=  
 <span class="name">wasDerivedFrom</span>
 <span class="name">(</span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
-<span class="nonterminal">identifier</span>
+<span class="nonterminal">identifier</span>,
+<span class="nonterminal">attribute-values</span>
 <span class="name">)</span>
 <br/>
 <span class="nonterminal">imprecise-n-derivationRecord</span>:=  
-<span class="name">wasBasedOn</span>
+<span class="name">wasDerivedFrom</span>
 <span class="name">(</span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
-<span class="nonterminal">identifier</span>
+<span class="nonterminal">identifier</span>,
+<span class="nonterminal">attribute-values</span>
 <span class="name">)</span>
 <br/>
 <br/>
 <span class="nonterminal">generationIdentifier</span>:=  <span class="nonterminal">identifier</span><br/>
 <span class="nonterminal">usageIdentifier</span>:=  <span class="nonterminal">identifier</span>
 </div>
-
-<div class="anexample">
-<p>The following derivation assertions</p>
-<pre class="codeexample">
-wasDerivedFrom(e5,e3,a4,g2,u2)
-wasDerivedFrom(e3,e2)
-wasBasedOn(e2,e1)
-</pre>
-<p>
-state the existence of derivations;
-the first expresses that the activity represented by the activity <span class="name">a4</span>, by
-using the entity denoted by <span class="name">e3</span> obtained during use documented by usage record <span class="name">u2</span>
- derived the
-entity denoted by <span class="name">e5</span> and generated it according to generation record
- <span class="name">g2</span>. The second is similar for <span class="name">e3</span> and <span class="name">e2</span>, but it leaves the activity record and associated attributes implicit. In the third one, a derivation is asserted between  <span class="name">e2</span> and  <span class="name">e1</span>, but no information is provided as to the number and indentity of activities underpinning the derivation.
-</p>
+<div class="note">
+The grammar should make it clear that attribute <span class="name">prov:steps=1</span> is required for imprecise-1-derivationRecord.
 </div>
 
-<div class="note">The WG needs to confirm the exact names for these relations.</div>
-<div class="note">These derivations should probably be given attributes like all the other relations.</div>
+<div class="anexample">
+<p>The following assertions state the existence of derivations.</p>
+<pre class="codeexample">
+wasDerivedFrom(e5,e3,a4,g2,u2,[])
+wasDerivedFrom(e5,e3,a4,g2,u2,[prov:steps=1])
+
+wasDerivedFrom(e3,e2,[prov:steps=1])
+
+wasDerivedFrom(e2,e1,[])
+wasDerivedFrom(e2,e1,[prov:steps=n])
+</pre>
+<p>
+The first two are precise-1 derivation records expressing that the activity represented by the activity <span class="name">a4</span>, by
+using the entity denoted by <span class="name">e3</span> according to usage record <span class="name">u2</span>
+ derived the
+entity denoted by <span class="name">e5</span> and generated it according to generation record
+ <span class="name">g2</span>. 
+
+The third record is an imprecise-1 derivation, which is similar for <span class="name">e3</span> and <span class="name">e2</span>, but it leaves the activity record and associated attributes implicit. The fourth and fifth records are imprecise-n derivation records between  <span class="name">e2</span> and  <span class="name">e1</span>, but no information is provided as to the number and identity of activities underpinning the derivation.
+</p>
+</div>
 
 
 <p>An precise-1  derivation record is a richer  than an imprecise-1 derivation record, itself, being more informative that an imprecise-n derivation record. Hence, the following implications hold.</p>
 <div class='constraint' id='derivation-implications'>
-Given two entity records denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the assertion  <span class="name">wasDerivedFrom(e2, e1, a, g2, u1)</span>
- holds for some generation record identified by <span class="name">g2</span>, and usage record identified by <span class="name">u1</span>, then <span class="name">wasDerivedFrom(e2,e1)</span> also holds.<br>
+Given two entity records denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the assertion  <span class="name">wasDerivedFrom(e2, e1, a, g2, u1, attrs)</span>
+ holds for some generation record identified by <span class="name">g2</span>, and usage record identified by <span class="name">u1</span>, then <span class="name">wasDerivedFrom(e2,e1,[prov:steps=1] &cup; attrs)</span> also holds.<br>
 
-Given two entity records denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the assertion  <span class="name">wasDerivedFrom(e2, e1)</span>
- holds, then <span class="name">wasBasedOn(e2,e1)</span> also holds.<br>
+Given two entity records denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the assertion  <span class="name">wasDerivedFrom(e2, e1, [prov:steps=1] &cup; attrs)</span>
+ holds, then <span class="name">wasDerivedFrom(e2,e1,attrs)</span> also holds.<br>
  </div>
 
 
@@ -1671,8 +1692,8 @@ this means that the entity represented by entity record identified by <span clas
   which at the minimum implies temporal ordering, specified as follows.</p>
 First, we consider one-activity derivations.</p>
 
-<div class='interpretation' id='derivation-use-generation-ordering'>Given an activity record identified by <span class="name">a</span>, entity records identified by <span class="name">e1</span> and <span class="name">e2</span>, generation record identified by <span class="name">g2</span>, and usage record identified by <span class="name">u1</span>, <span class='conditional'>if</span> the record <span class="name">wasDerivedFrom(e2,e1,a,g2,u1)</span>
-or <span class="name">wasDerivedFrom(e2,e1)</span> holds, <span class='conditional'>then</span>
+<div class='interpretation' id='derivation-use-generation-ordering'>Given an activity record identified by <span class="name">a</span>, entity records identified by <span class="name">e1</span> and <span class="name">e2</span>, generation record identified by <span class="name">g2</span>, and usage record identified by <span class="name">u1</span>, <span class='conditional'>if</span> the record <span class="name">wasDerivedFrom(e2,e1,a,g2,u1,attrs)</span>
+or <span class="name">wasDerivedFrom(e2,e1,[prov:steps=1] &cup; attrs)</span> holds, <span class='conditional'>then</span>
 the <a title="entity usage event">use</a>
 of entity denoted by <span class="name">e1</span> <a>precedes</a> the <a title="entity generation event">generation</a> of
 the entity denoted by <span class="name">e2</span>.
@@ -1681,7 +1702,7 @@ the entity denoted by <span class="name">e2</span>.
 <p>Then, imprecise-n derivations.</p>
 
 <div class='interpretation' id='derivation-generation-generation-ordering'>
-Given two entity records denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the record <span class="name">wasBasedOn(e2,e1)</span>
+Given two entity records denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the record <span class="name">wasDerivedFrom(e2,e1,[prov:steps=1] &cup; attrs)</span>
  holds, <span class='conditional'>then</span> the
 <a title="entity generation event">generation event</a> of the entity  represented by the entity record denoted by <span class="name">e1</span> <a>precedes</a> the <a title="entity generation event">generation event</a> of
 the entity represented by the entity record denoted by <span class="name">e2</span>.
@@ -1697,7 +1718,7 @@ since there is no associated activity.</p>
 
 
 
-<p>The imprecise-1 derivation has the same meaning as the  exact-1
+<p>The imprecise-1 derivation has the same meaning as the  precise-1
  derivation, except that an activity  
  is known to exist, though it does not need to be 
 asserted.  This is formalized by the following inference rule,
@@ -1706,11 +1727,11 @@ referred to as <em>activity introduction</em>:</p>
 <span class='conditional'>If</span> <span class="name">wasDerivedFrom(e2,e1)</span> holds, <span class='conditional'>then</span> there exist an activity record identified by <span class="name">a</span>, a usage record identified by <span class="name">u</span>, and a generation record identified by <span class="name">g</span>
 such that:
 <pre class="codeexample">
-activity(a,attrs)
+activity(a,aAttrs)
 wasGeneratedBy(g,e2,a,gAttrs)
 used(u,a,e1,uAttrs)
 </pre>
-for sets of attribute-value pairs <span class="name">gAttrs</span>, <span class="name">uAttrs</span>, and <span class="name">attrs</span>.
+for sets of attribute-value pairs <span class="name">gAttrs</span>, <span class="name">uAttrs</span>, and <span class="name">aAttrs</span>.
 </div>
 
 
@@ -1733,11 +1754,11 @@ of <span class="name">e1</span>.
 generation-unicity applies. Maybe move it to separate section with all
 related material. </div>
 
-<p>A further inference is permitted from the compact version of derivation record: </p>
+<p>A further inference is permitted from the imprecise-1 derivation record: </p>
 <div class='constraint' id='derivation-use'>
 <p>Given an activity record identified by <span class="name">pe</span>, entity records identified by <span class="name">e1</span> and <span class="name">e2</span>, and set of attribute-value pairs <span class="name">attrs2</span>,
-<span class='conditional'>if</span> <span class="name">wasDerivedFrom(e2,e1)</span> and <span class="name">wasGeneratedBy(e2,pe,attrs2)</span> hold, <span class='conditional'>then</span> there exists a set of attribute-value pairs <span class="name">attrs1</span>,
-such that <span class="name">used(pe,e1,attrs1)</span> also holds.
+<span class='conditional'>if</span> <span class="name">wasDerivedFrom(e2,e1, [prov:steps=1])</span> and <span class="name">wasGeneratedBy(e2,pe,attrs2)</span> hold, <span class='conditional'>then</span> <span class="name">used(pe,e1,attrs1)</span> also holds
+for some set of attribute-value pairs <span class="name">attrs1</span>.
 </div>
 <p>This inference is justified by the fact that the entity represented by entity record identified by <span class="name">e2</span> is generated by at most one activity in a given account (see <a href="#generation-unicity">generation-unicity</a>). Hence,  this activity record is also the one referred to in the usage record of <span class="name">e1</span>. 
 </p>
