@@ -155,7 +155,7 @@
 
     <section id="abstract">
 <p>
-PROV-DM is a core data model for provenance for building
+PROV-DM is a data model for provenance for building
 representations of the entities, people and activities involved in
 producing a piece of data or thing in the world. PROV-DM is
 domain-agnotisc, but with well-defined extensibility points allowing
@@ -191,15 +191,15 @@ the mechanisms for accessing and querying provenance.
 </h2> 
 
 <p> 
-The term 'provenance' refers to the sources of information, such
-as people, entities, and activities, involved in producing,
+For the purpose of this specification, provenance is defined as a record that describes the people,
+institutions, entities, and activities, involved in producing,
 influencing, or delivering a piece of data or a thing in the world.
 In particular, the provenance of information is crucial in deciding
 whether information is to be trusted, how it should be integrated with
 other diverse information sources, and how to give credit to its
 originators when reusing it.  In an open and inclusive environment
 such as the Web, users find information that is often contradictory or
-questionable:  provenance can help those users to make trust judgments.
+questionable: provenance can help those users to make trust judgments.
 </p>
 
 
@@ -211,23 +211,25 @@ Heterogeneous systems can then export their provenance into such a core data mod
 
 <p>A set of specifications define the various aspects
 that are necessary to achieve this vision in an inter-operable
-way:</p>
+way, the first of which is contained in this document:</p>
 <ul>
-<li> This document defines  the PROV-DM data model for provenance, accompanied with a notation to express instances of that data model for human consumption; </li>
+<li>  The PROV-DM data model for provenance, accompanied with a notation to express instances of that data model for human consumption; </li>
 <li> A normative serialization of PROV-DM in RDF [[PROV-O]], specified by means of a mapping to the OWL2 Web Ontology Language [[!OWL2-SYNTAX]];</li>
-<li> The mechanisms for accessing and querying provenance [[PROV-PAQ]].</li>
+<li> The mechanisms for accessing and querying provenance [[PROV-PAQ]];</li>
+<li> A Primer for the PROV approach [[PROV-PRIMER]].</li>
 </ul>
 
 
 <p>
 The PROV-DM data model for provenance consists of a set of core
-concepts, and a few common extensions, based on these core concepts.  PROV-DM is a core model, domain-agnotisc, but with well-defined extensibility points allowing further domain-specific and application-specific extensions to be defined.</p>
+concepts, and a few common relations, based on these core concepts.  PROV-DM is a domain-agnotisc model, but with well-defined extensibility points allowing further domain-specific and application-specific extensions to be defined.</p>
 
 <p>This specification also introduces
 PROV-ASN, an abstract syntax that is primarily aimed at human consumption. PROV-ASN allows
-serializations of PROV-DM instances to be created in a technology independent manner,
+serializations of PROV-DM instances to be written in a technology independent manner,
 it facilitates its mapping to concrete syntax, and it is used as the basis for a
-formal semantics.
+formal semantics. This specification uses instances of provenance written in PROV-ASN 
+to illustrate the data model. 
 </p>
 
     <section> 
@@ -247,7 +249,7 @@ graphically.</p>
 
 <p><a href="#extensibility-section">Section 7</a> summarizes PROV-DM extensibility points.</p>
 
-<p><a href="#resource-section">Section 8</a> discusses how the PROV-DM can be applied to the notion of resource.</p>
+<p><a href="#resource-section">Section 8</a> discusses how PROV-DM can be applied to the notion of resource.</p>
 
 
     </section> 
@@ -258,8 +260,11 @@ graphically.</p>
 
 <p>The PROV-DM namespace is <span class="name">http://www.w3.org/ns/prov-dm/</span> (TBC).</p>
 
-<p> All the elements, relations, reserved names and attributes introduced in this specification belong to the PROV-DM namespace.
-</p>
+<p> All the elements, relations, reserved names and attributes introduced in this specification belong to the PROV-DM namespace.</p>
+
+<div class="note">
+There is a desire to use a single namespace that all specs can share to refer to common provenance terms.
+</div>
 
 </section>
 
@@ -295,8 +300,7 @@ graphically.</p>
 <p>This specification is based on a conceptualization of the world
 that is described in this section. In the world (whether real or not),
 there are things, which can be physical, digital, conceptual, or
-otherwise, and activities involving things.  Words such 'thing' or
-'activity' should be understood with their informal meaning.</p>
+otherwise, and activities involving things.  </p>
 
 <p>When we talk about things in the world in natural language and even when we assign identifiers, we are often imprecise in ways that make it difficult to clearly and unambiguously report provenance: a resource with a URL may be understood as referring to a report available at that URL, the version of the report available there today, the report independent of where it is hosted over time, etc.</p>
 
@@ -311,7 +315,7 @@ expressed:
 <li>a report available at  URL: fixes the nature of the thing, i.e. a document, and its location; </li>
 <li>the version of the report available there today: fixes its version number, contents, and its date;</li>
 <li>the report independent of where it is hosted and of its content over time: fixes the nature of the thing as a conceptual artifact.</li></ul>
-The provenance of these three entities will differ, and may be along the follow lines: 
+The provenance of these three entities may differ, and may be along the follow lines: 
 <ul>
 <li>the provenance of a report available at  URL may include: the act of publishing it and making it available at a given location, possibly under some license and access control;</li>
 <li>the provenance of the version of the report available there today may include: the authorship of the specific content, and reference to imported content;</li>
@@ -527,50 +531,54 @@ application of inferences defined by this specification.
     <section id="prov-dm-overview"> 
 <h2>PROV-DM: An Overview </h2>
 
-<div class="note"> Figure and text in this section needs to be adapted to the new relations between activity and agent. The term "characterizing attribute" needs also to be removed from the figure. 
-</div>
-
 <p>
-The following ER diagram provides a high level overview of the <strong>structure of PROV-DM assertions</strong>. Examples of provenance assertions that conform to this schema are provided in the next section (note: cardinality constraints on the associations are 0..* unless otherwise stated)</p>
+The following ER diagram provides a high level overview of the <strong>structure of PROV-DM records</strong>. Examples of provenance assertions that conform to this schema are provided in the next section.</p>
 
   <img src="overview.png" alt="PROV-DM overview"/>
 
+<div class="note"> Overview diagram does not represent the sub-relations -- proposal to use a UML notation instead of ER.</div>
+
+
 <p>The model includes the following elements:</p>
 <ul>
-  <li>An <strong>Entity Record</strong> (noted <samp>entity</samp> in the diagram, to reflect the term used in the ASN) is a representation of an <em>entity</em>. The EntityRecord may specify a set of <strong>attributes</strong>. The
-      <strong>wasComplementOf</strong> relationship is used to denote that two <samp>entities</samp> <em>complement</em> each other, in the sense that they each represent a partial, but mutually compatible characterization of the same thing.</li>
+  <li>An <a title="entity record">Entity Record</a> (noted <samp>entity</samp> in the diagram, to reflect the term used in the ASN) is a representation of an <em>entity</em>. 
+
+  <li>An <a title="activity record">Activity Record</a> </strong>(noted <samp>activity</samp> in the diagram) represents an activity that has an effect on entities, namely it either <em>generates</em> or <em>uses</em> one or more entities. Usage and generation are modelled by means of the <a title="usage record">used</a> and the <a title="generation record">wasGeneratedBy</a> relationships.  Activities may include not only computations, but also any other type of activity that can be described in terms of their effect on <samp>entities</samp>.
+Note that multiple <samp>activities</samp> may <em>use</em> the same <samp>entity</samp>, and each activity may use multiple <samp>entities</samp>. Finally, entities can be derived from other entities, and this is specified using the <a title="derivation record">wasDerivedFrom</a> relation.</li>
   
-  <li>An <strong>Activity Record </strong>(noted <samp>activity</samp> in the diagram) represents an activity that has an effect on entities, namely it either <em>generates</em> or <em>uses</em> one or more entities. Usage and generation are modelled by means of the <strong>used</strong> and the <strong>wasGeneratedBy</strong> relationships.  Activities may include not only computations, but also any other type of activity that can be described in terms of their effect on <samp>entities</samp>.
-Note that multiple <samp>activities</samp> may <em>use</em> the same <samp>entity</samp>, and each may use multiple <samp>entities</samp>. Finally, entities can be derived from other entities, and this is specified using the <strong>wasDerivedFrom</strong> relation.</li>
-  
-  <li>An  <strong>Agent Record</strong> represent a particular <samp>entity</samp> that can be associated to activities, meaning it is capable of controlling <samp>activitys</samp>.
-  Agents have a rather generic connotation: their  association with an activity is  represented by the <strong>wasAssociatedWith</strong> relationship, which can take up various meanings (attribution, responsibility, supervision, management, etc.), which are not individually specified in the model.</li>
+  <li>An <a title="agent record">Agent Record</a> represent a particular <samp>entity</samp> that can be associated to activities, meaning that it can be assigned some degree of responsibility for an <samp>activity</samp> taking place.
+  Agents have a rather generic connotation: their  association with an activity is  represented by the <a title="activity association record">wasAssociatedWith</a> relationship, which can take up various meanings (attribution, responsibility, supervision, management, etc.), which are not individually specified in the model. Relations <a title="start record">wasStartedBy</a> and <a title="end record">wasEndedBy</a> are specializations of <a title="activity association record">wasAssociatedWith</a> that can optionally be used to carry additional meaning. Furthermore, it is recognized that agents can act on behalf of others: hence, the relation <a title="responsibility record">actedOnBehalfOf</a> allows for chains of responsibility to be stated.
+</li>
 
-<div class="note"> Add ref. to wasStartedBy and wasEndedBY</div>
-
-<div class="note"> Overview does not represent the sub-relations -- proposal to use a UML notation instead of ER.</div>
-
-<div class="note"> FWD ref to the common relations of sec. 6</div>
 
 
 </ul>
 
 <p> Set of attribute-value pairs can be associated to all element and relations of the PROV model in order to further characterize
-their nature. <strong>Role</strong> is a pre-defined attribute.</li>
+their nature. 
+The       <a title="complementarity record">wasComplementOf</a> relationship is used to denote that two <samp>entities</samp> <em>complement</em> each other, in the sense that they each represent a partial, but mutually compatible characterization of the same thing.
+The attributes <a title="prov:role">role</a> and <a title="prov:type">type</a> are pre-defined.  
 </p>
 
+
+<p>The set of relations presented here forms a core, which is further extended with additional relations, defined in Section <a href="#common-relations">Common Relations</a>.</p>
+
+
 <p>
-The model includes a further additional elements: <strong>notes</strong>. These are also structured as sets of attribute-value pairs.  Notes are used to provide additional, "free-form" information regarding <strong>any</strong> identifiable construct of the model, with no prescribed meaning. The difference between attributes in notes attributes and the other attributes is further clarified <a href="#record-note">here</a>. 
+The model includes a further additional elements: <a title="note record">notes</a>. These are also structured as sets of attribute-value pairs.  Notes are used to provide additional, "free-form" information regarding <em>any</em> identifiable construct of the model, with no prescribed meaning. The difference between attributes in notes attributes and the other attributes is further clarified <a href="#record-note">here</a>. 
 </p>
    
 <p> 
-Attributes and annotations are the main <strong>extensibility points</strong> in the model: individual interest groups  are expected to extend PROV-DM by introducing new sets of attributes and annotations as needed to address applications-specific provenance modelling requirements. </p>
+Attributes and annotations are the main <em>extensibility points</em> in the model: individual interest groups  are expected to extend PROV-DM by introducing new sets of attributes and annotations as needed to address applications-specific provenance modelling requirements. </p>
     
 </section> 
 
 
     <section class="informative" id="prov-dm-example"> 
 <h2>Example</h2>
+
+<div class='issue'> There is a suggestion that a better example should be adopted for this document. Possibly, several shorter examples. This is <a href="http://www.w3.org/2011/prov/track/issues/132">ISSUE-132</a></div>
+
 
 To illustrate PROV-DM, this section presents an example encoded according to PROV-ASN.  For more detailed explanations of how PROV-DM should be used, and for more examples, we refer the reader to the Provenance Primer [[PROV-PRIMER]].
 
@@ -843,7 +851,7 @@ Furthermore,  PROV-DM includes a "house-keeping construct", a record container,
       
 <h4>Entity Record</h4>
 
-<p>In PROV-DM, an  <dfn id="dfn-entity" title="entity">entity record</dfn> is a representation of an entity.</p>
+<p>In PROV-DM, an  <dfn id="dfn-entity">entity record</dfn> is a representation of an entity.</p>
 
 
 
@@ -938,7 +946,7 @@ Beginning and end of characterization interval could be expressed by attributes 
 <p> An activity record, written <span class="name">activity(id, rl, st, et, [ attr1=val1, ...])</span> in PROV-ASN, contains:</p>
 <ul>
 <li><em>id</em>: an identifier <span class="name">id</span> identifying an activity;</li>
-<li><em>recipeLink</em>: an OPTIONAL <a href="#record-RecipeLink">recipe link</a> <span class="name">rl</span>, which consists of a domain specific description of the activity;</li>
+<li><em>recipeLink</em>: an OPTIONAL <a href="#record-RecipeLink">recipe link</a> <span class="name">rl</span>, which consists of a domain specific specification of the activity;</li>
 <li><em>startTime</em>: an OPTIONAL time <span class="name">st</span> indicating the start of the activity;</li>
 <li><em>endTime</em>: an OPTIONAL time <span class="name">et</span> indicating the end of the activity;</li>
 <li><em>attributes</em>:  a set of attribute-value pairs <span class="name">[ attr1=val1, ...]</span>, representing other attributes of this activity that hold for its whole duration.</li>
@@ -953,12 +961,12 @@ Beginning and end of characterization interval could be expressed by attributes 
 <span class="name">activity</span>
 <span class="name">(</span>
 <span class="nonterminal">identifier</span>
-[ <span class="name">,</span>
-<span class="nonterminal">recipeLink</span> ]
+<span class="optional"><span class="name">,</span>
+<span class="nonterminal">recipeLink</span> </span>
 <span class="name">,</span>
-[ <span class="nonterminal">time</span> ]
+<span class="optional"><span class="nonterminal">time</span></span>
 <span class="name">,</span>
-[ <span class="nonterminal">time</span> ]
+<span><span class="nonterminal">time</span></span>
 <span class="name">,</span>
 <span class="nonterminal">other-attribute-values</span>
 <span class="name">)</span><br/>
@@ -1122,11 +1130,11 @@ Attribute-value pairs occurring in notes differ from attribute-value pairs occur
 <div class="table">
 <table border="1" align="center">
 <tr><td></td><td>Entity</td><td>Activity</td><td>Agent</td><td>Note</td></tr> 
-<tr><td>Entity</td><td>wasDerivedFrom<br>wasComplementOf</td><td>wasGeneratedBy</td><td>-</td><td>hasAnnotation</td></tr>
-<tr><td>Activity</td><td>used</td><td>-</td><td>wasStartedBy<br>wasEndedBy<br>wasAssociatedWith</td><td>hasAnnotation</td></tr>
-<tr><td>Agent</td><td>-</td><td>-</td><td>actedOnBehalfOf<br>wasComplementOf</td><td>hasAnnotation</td></tr>
-<tr><td>Note</td><td>-</td><td>-</td><td>-</td><td>hasAnnotation</td></tr>
-<caption>PROV-DM Relation Summary</caption>
+<tr><td>Entity</td><td><a title="derivation record">wasDerivedFrom</a><br><a title="complementarity record">wasComplementOf</a></td><td><a title="generation record">wasGeneratedBy<a></td><td>-</td><td><a title="annotation record">hasAnnotation</a></td></tr>
+<tr><td>Activity</td><td><a title="usage record">used</a></td><td>-</td><td><a title="start record">wasStartedBy</a><br><a title="end record">wasEndedBy</a><br><a title="activity association record">wasAssociatedWith</a></td><td><a title="annotation record">hasAnnotation</a></td></tr>
+<tr><td>Agent</td><td>-</td><td>-</td><td><a title="responsibility record">actedOnBehalfOf</a><br><a title="complementarity record">wasComplementOf</a></td><td><a title="annotation record">hasAnnotation</a></td></tr>
+<tr><td>Note</td><td>-</td><td>-</td><td>-</td><td><a title="annotation record">hasAnnotation</a></td></tr>
+<caption>PROV-DM Core Relation Summary</caption>
 </table>
 </div>
 
@@ -1161,15 +1169,15 @@ The representation of this <a>event</a> encompasses a description of the modalit
 <span class="nonterminal">generationRecord</span>&nbsp;:=  
 <span class="name">wasGeneratedBy</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>
-<span class="name">,</span>]
+<span class="optional"><span class="nonterminal">identifier</span>
+<span class="name">,</span></span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">attribute-values</span>
-[<span class="name">,</span>
-<span class="nonterminal">time</span>]
+<span class="optional"><span class="name">,</span>
+<span class="nonterminal">time</span></span>
 <span class="name">)</span><br/>
 </div>
 
@@ -1240,15 +1248,19 @@ If two activities sequentially set different values to some attribute by means o
 <span class="nonterminal">usageRecord</span>&nbsp;:=  
 <span class="name">used</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>
-<span class="name">,</span>]
+<span class="optional">
+<span class="nonterminal">identifier</span>
+<span class="name">,</span>
+</span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">attribute-values</span>
-[<span class="name">,</span>
-<span class="nonterminal">time</span>]
+<span class="optional">
+<span class="name">,</span>
+<span class="nonterminal">time</span>
+</span>
 <span class="name">)</span><br/>
 </div>
 
@@ -1328,7 +1340,7 @@ responsibility that needs to be captured. </p>
 
 <p>To this end, PROV-DM offers two kinds of records. The first, introduced in this section, represents an association between an agent and an activity; the second, introduced in <a href="#record-responsibility">Section Responsibility record</a>, represents the fact that an agent was acting on behalf of another, in the context of an activity. </p>
 
-<p>An activity association record, written <span class="name">wasAssociatedWith(a,ag2,attrs)</span> in PROV-ASN, has the following constituents:</p>
+<p>An <dfn id="dfn-activity-association">activity association record</dfn>, written <span class="name">wasAssociatedWith(a,ag2,attrs)</span> in PROV-ASN, has the following constituents:</p>
 <ul>
 <li><em>id</em>:  an OPTIONAL identifier  <span class="name">id</span> identifying the activity association record;</li> 
 <li><em>activity</em>: an identifier <span class="name">a</span> for an activity record;</li>
@@ -1342,7 +1354,7 @@ responsibility that needs to be captured. </p>
 <span class="nonterminal">activityAssociationRecord</span>&nbsp;:= 
 <span class="name">wasAssociatedWith</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>,]
+<span class="optional"><span class="nonterminal">identifier</span>,</span>
 <span class="nonterminal">identifier</span>,
 <span class="nonterminal">identifiers</span>,
 <span class="nonterminal">attribute-values</span>
@@ -1396,7 +1408,7 @@ wasAssociatedWith(a,ag2,[prov:role="designer", ex:context="phd"])
 <span class="nonterminal">startRecord</span>&nbsp;:= 
 <span class="name">wasStartedBy</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>,]
+<span class="optional"><span class="nonterminal">identifier</span>,</span>
 <span class="nonterminal">identifier</span>,
 <span class="nonterminal">identifier</span>,
 <span class="nonterminal">attribute-values</span>
@@ -1404,7 +1416,7 @@ wasAssociatedWith(a,ag2,[prov:role="designer", ex:context="phd"])
 <span class="nonterminal">endRecord</span>&nbsp;:= 
 <span class="name">wasEndedBy</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>,]
+<span class="optional"><span class="nonterminal">identifier</span>,</span>
 <span class="nonterminal">identifier</span>,
 <span class="nonterminal">identifier</span>,
 <span class="nonterminal">attribute-values</span>
@@ -1508,7 +1520,7 @@ might be a need to define specific aspects of control that various
 agents exert over a given activity.</p>
 
 <p>Given an activity association record <span class="name">wasAssociatedWith(a,ag2,attrs)</span>,
-a responsibility record, written <span class="name">actedOnBehalfOf(id,ag2,ag1,a,attrs)</span> in PROV-ASN, has the following constituents:</p>
+a <dfn id="dfn-responsibility">responsibility record</dfn>, written <span class="name">actedOnBehalfOf(id,ag2,ag1,a,attrs)</span> in PROV-ASN, has the following constituents:</p>
 <ul>
 <li><em>id</em>:  an OPTIONAL identifier  <span class="name">id</span> identifying the responsibility record;</li> 
 <li><em>subordinate</em>: an identifier <span class="name">ag2</span> for an agent record, which represents an agent associated with an activity, acting on behalf of the responsible agent;</li>
@@ -1522,10 +1534,10 @@ a responsibility record, written <span class="name">actedOnBehalfOf(id,ag2,ag1,a
 <span class="nonterminal">responsibilityRecord</span>&nbsp;:= 
 <span class="name">actedOnBehalfOf</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>,]
+<span class="optional"><span class="nonterminal">identifier</span>,</span>
 <span class="nonterminal">identifier</span>,
 <span class="nonterminal">identifiers</span>,
-[<span class="nonterminal">identifier</span>,]
+<span class="optional"><span class="nonterminal">identifier</span>,</span>
 <span class="nonterminal">attribute-values</span>
 <span class="name">)</span>
 </div>
@@ -2035,7 +2047,8 @@ one <span class="nonterminal">container</span> is not.
 <span class="name">,</span> 
 <span class="nonterminal">asserter</span> 
 <span class="name">,</span> 
-{ <span class="nonterminal">record</span> }
+<span class="plus">
+<span class="nonterminal">record</span> </span>
 <span class="name">)</span> 
 </div>
 
@@ -2165,11 +2178,11 @@ account(acc3,
 <span class="nonterminal">recordContainer</span>&nbsp;:=  
 <span class="name">container</span> 
 <span class="name">(</span> 
-{ <span class="nonterminal">namespaceDeclarations</span> }
+<span class="nonterminal">namespaceDeclarations</span> 
 <span class="name">,</span> 
-{ <span class="nonterminal">identifier</span> }
+<span class="star"> <span class="nonterminal">identifier</span> </span>
 <span class="name">,</span> 
-{ <span class="nonterminal">record</span> }
+<span class="plus"> <span class="nonterminal">record</span> </span>
 <span class="name">)</span> 
 </div>
 
@@ -2185,7 +2198,8 @@ account(acc3,
 <p>
 The following container </p>
 <pre class="codeexample">
-container([x http://example.org/], [acc1,acc2]
+container(x: http://example.org/,
+          [acc1,acc2]
           account(acc1,http://example.org/asserter1,...)
           account(acc2,http://example.org/asserter1,...))
 </pre>
@@ -2207,7 +2221,7 @@ container([x http://example.org/], [acc1,acc2]
 <section  id="sub-record">
 <h3>Further Terms in Records</h3>
 
-This section specifies the productions of further terms in PROV-DM records.
+This section further terms in PROV-DM records.
 
 
 
@@ -2218,27 +2232,45 @@ This section specifies the productions of further terms in PROV-DM records.
  by concatenating the IRI associated with the prefix and the local part (see detailed rule in [[!RDF-SPARQL-QUERY]], Section <a href="http://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/#QSynIRI">4.1.1</a>).</p>
 
 <div class='grammar'>
-<span class="nonterminal">attribute</span>&nbsp;:=  
-<em>a qualified name compatible with the production PNAME_LN of SPARQL [[!RDF-SPARQL-QUERY]]</em></div>
-
-<div class="note">
-Confirm the principle of qualified names. Explitly introduce the productions for prefix and local name, since they are used elsewhere. Note that SPARQL local names allow leading digits while XML local names do not.
+<span class="nonterminal">attribute</span>&nbsp;:=  <span class="nonterminal">qualifiedName</span><br/>
+<span class="nonterminal">qualifiedName</span> &nbsp;:= <span class="nonterminal">prefixedName</span> | <span class="nonterminal">unprefixedName</span><br/>
+<span class="nonterminal">prefixedName</span> &nbsp;:= <span class="nonterminal">prefix</span> <span class="name">:</span> <span class="nonterminal">localPart</span><br/>
+<span class="nonterminal">unprefixedName</span> &nbsp;:= <span class="nonterminal">localPart</span><br/>
+<span class="nonterminal">prefix</span> &nbsp;:= <em>a name without colon compatible with the <a href="http://www.w3.org/TR/2009/REC-xml-names-20091208/#NT-NCName">NC_NAME</a> production [[!XML-NAMES]]</em><br/>
+<span class="nonterminal">localPart</span> &nbsp;:= <em>a name without colon compatible with the <a href="http://www.w3.org/TR/2009/REC-xml-names-20091208/#NT-NCName">NC_NAME</a> production [[!XML-NAMES]]</em>
 </div>
 
-<p>If a namespace prefix occurs in the qualified name, it refers to a namespace declared in the record container.</p>
+<p>A qualified name's prefix is OPTIONAL. If a prefix occurs in a
+ qualified name, it refers to a <a>namespace</a> declared in the
+ record container.  In the absence of prefix, the qualified name
+ refers to the default namespace declared in the container.</p>
 
+<p>From this specification's viewpoint, the interpretation of an attribute declared in a namespace other than prov-dm is out of
+scope.</p>
 
-<p>The PROV data model introduces the attribute <span class="name">role</span> in the <a href="#prov-dm-namespace">PROV-DM namespace</a> to denote the function of an entity with respect to an activity, in the context of a use/generation/control relation. The value associated with a <span class="name">role</span> attribute MUST be conformant with  <span class="nonterminal">Literal</span>. </p>
-
+<p>The PROV data model introduces a fixed set of attributes in the <a href="#prov-dm-namespace">PROV-DM namespace</a>:</p>
+<ul>
+<li> The attribute <dfn id="dfn-role"><span class="name">prov:role</span></dfn>  denotes the function of an entity with respect to an activity, in the context of a usage, generation, activity association, start, end record. The value associated with a <span class="name">prov:role</span> attribute MUST be conformant with  <span class="nonterminal">Literal</span>. </p>
 
 <div class="anexample">
 <p>The following start record describes the role of the agent identified by <span class="name">ag</span> in this start relation with activity <span class="name">a</span>. </p>
 <pre class="codeexample">
    wasStartedBy(a,ag, [prov:role="program-operator"])
 </pre>
-<p>From this specification's viewpoint, the interpretation of an attribute declared in a namespace other than prov-dm is out of
-scope.</p>
 </div>
+
+<li> The attribute <dfn id="dfn-type"><span class="name">prov:type</span></dfn>  provides further typing information for the element or relation asserted in the record. The value associated with a <span class="name">prov:type</span> attribute MUST be conformant with  <span class="nonterminal">Literal</span>. </p>
+
+<div class="anexample">
+<p>The following record declares an agent of type software agent</p>
+<pre class="codeexample">
+   agent(ag, [prov:type="prov:SoftwareAgent" %% xsd:QName])
+</pre>
+</div>
+
+<li> The  attribute <dfn id="dfn-steps"><span class="name">prov:steps</span></dfn>  defines the precision associated with a derivation record. The value associated with a <span class="name">prov:steps</span> attribute  MUST be   <span class="name">"1"</span> or <span class="name">"n"</span>. </p>
+
+</ul>
 </section>
 
 
@@ -2251,8 +2283,8 @@ scope.</p>
  by concatenating the IRI associated with the prefix and the local part (see detailed rule in [[!RDF-SPARQL-QUERY]], Section <a href="http://www.w3.org/TR/2008/REC-rdf-sparql-query-20080115/#QSynIRI">4.1.1</a>).</p>
 
 <div class='grammar'>
-<span class="nonterminal">identifier</span>&nbsp;:=  
-<em>a qualified name compatible with the production PNAME_LN of SPARQL [[!RDF-SPARQL-QUERY]]</em></div>
+<span class="nonterminal">identifier</span>&nbsp;:=  <span class="nonterminal">qualifiedName</span><br/>
+</div>
 
 
 <div class='note'>We are going to introduce a notion of "qualified identifier", which allows us to refer to a provenance record in the scope of a given account. Given that accounts may be nested, a qualified identifier will be prefixed by a sequence of account identifiers, and then followed by an identifier, local to the innermost account.
@@ -2273,8 +2305,9 @@ or number.  A PROV-DM Literal represents a value whose interpretation is outside
 
 <div class='grammar'>
 <span class="nonterminal">Literal</span> &nbsp;:= <span class="nonterminal">typedLiteral</span> | <span class="nonterminal">stringConvenienceNotation</span> </br>
-<span class="nonterminal">typedLiteral</span> := <span class="nonterminal">quotedString</span> <span class="name">%%</span> <span class="nonterminal">Datatype</span></br>
-<span class="nonterminal">Datatype</span> := <span class="nonterminal">IRI</span></br>
+<span class="nonterminal">typedLiteral</span> := <span class="nonterminal">quotedString</span> <span class="name">%%</span> <span class="nonterminal">datatype</span></br>
+<span class="nonterminal">datatype</span> := <span class="nonterminal">IRI</span></br>
+<span class="nonterminal">IRI</span>&nbsp;:=  <em>an IRI compatible with production IRI in [[!IRI]] </em>
 </br>
 <span class="nonterminal">stringConvenienceNotation</span> &nbsp;:= <span class="nonterminal">stringLiteralNoLanguage</span> | <span class="nonterminal">stringLiteralWithLanguage</span></br>
 <span class="nonterminal">stringLiteralNoLanguage</span> := <span class="nonterminal">quotedString</span></br>
@@ -2331,10 +2364,10 @@ The following examples respectively are the string "abc", the string "abc" with 
 <section id="record-Asserter">
 <h3>Asserter</h3>
 
-<p>An <dfn id="dfn-asserter">asserter</dfn> is a creator of PROV-DM records. An asserter is denoted by an IRI.</p>
+<p>An <dfn id="dfn-asserter">asserter</dfn> is a creator of PROV-DM records. An asserter is denoted by an IRI. Such IRI has no specific interpretation in the context of PROV-DM.</p> 
 
 <div class='grammar'>
-<span class="nonterminal">asserter</span>&nbsp;:=  <em>an IRI</em>
+<span class="nonterminal">asserter</span>&nbsp;:=  <span class="nonterminal">IRI</span>
 </div>
 
 <div class='note'>
@@ -2345,13 +2378,19 @@ Currently, the non-terminal <span class="nonterminal">asserter</span> is defined
 <section id="record-NamespaceDeclaration">
 <h3>Namespace Declaration</h3>
 
-<p>A <dfn id="dfn-namespaceDeclaration">namespace declaration</dfn> consists of a namespace and a prefix to denote it.</p>
+<p>A PROV-DM <dfn id="dfn-namespace">namespace</dfn> is identified by an IRI reference [[!IRI]]. In PROV-DM, attributes, identifiers, and literals of type (with datatype <span class="name">xsd:QName</span>) can be placed in a namespace using the mechanisms described in this specification. </p>
+
+
+<p>A <dfn id="dfn-namespaceDeclaration">namespace declaration</dfn> consists of a binding between a prefix and a namespace. Every qualified name with this prefix in the scope of this declaration refers to this namespace. 
+A <dfn id="dfn-defaultNamespaceDeclaration">default namespace declaration</dfn> consists of a namespace. Every unprefixed qualified name in the scope of this default namespace declaration refers to this namespace.</p>
 
 <div class='grammar'>
 <span class="nonterminal">namespaceDeclarations</span>&nbsp;:=  
- |  <span class="nonterminal">namespaceDeclaration</span> (<span class="name">,</span> <span class="nonterminal">namespaceDeclaration</span>)*<br>
+ |  (<span class="nonterminal">defaultNamespaceDeclaration</span> | <span class="nonterminal">namespaceDeclaration</span>) (<span class="name">,</span> <span class="nonterminal">namespaceDeclaration</span>)*<br>
 <span class="nonterminal">namespaceDeclaration</span>&nbsp;:=  
-  PREFIX <span class="name">:</span> IRI
+<span class="nonterminal">prefix</span> <span class="name">:</span> <span class="nonterminal">IRI</span><br/>
+<span class="nonterminal">defaultNamespaceDeclaration</span>&nbsp;:=  
+ <span class="name">_:</span> <span class="nonterminal">IRI</span> <br/>
 </div>
 </section>
 
@@ -2360,11 +2399,11 @@ Currently, the non-terminal <span class="nonterminal">asserter</span> is defined
 <h3>Recipe Link</h3>
 
 
-<p>A <dfn id="dfn-RecipeLink">recipe link</dfn> is an association between an activity record and a process specification that underpins the represented activity.
+<p>A <dfn id="dfn-RecipeLink">recipe link</dfn> is an association between an activity record and a process specification that underpins the represented activity. Such IRI has no specific interpretation in the context of PROV-DM.
 </p>
 
 <div class='grammar'>
-<span class="nonterminal">recipeLink</span>&nbsp;:=  <em>an IRI</em>
+<span class="nonterminal">recipeLink</span>&nbsp;:=  <span class="nonterminal">IRI</span>
 </div>
 
 <p>
@@ -2375,6 +2414,14 @@ It is OPTIONAL to assert recipe links in activities.
 <p>
 Process specifications, as referred to by recipe links, are out of scope of this specification.
 </p>
+
+<div class="note">
+By defining a recipe link as an IRI whose interpretation is out of
+scope of PROV-DM, we don't allow it to refer to an entity (in an
+inter-operable manner). Is this what we intend?
+</div>
+
+<div class='issue'> Simplify the references to recipe link. This is <a href="http://www.w3.org/2011/prov/track/issues/131">ISSUE-131</a></div>
 
 </section>
 
@@ -2423,7 +2470,7 @@ Location is an OPTIONAL attribute of entity records and activity records.  The v
 
 The purpose of this section is to enable modelling of part-of relationships amongst entities. In particular, a form of <strong>collection</strong> entity type is introduced, consisting of a set of key-value pairs. Key-value pairs provide a generic indexing structure that can be used to model commonly used data structures, including associative lists (also known as "dictionaries" in some programming languages), relational tables, ordered lists, and more.<br/>
 
-The relations introduced here are all specializations of the <a href="#record-Derivation"><strong>wasDerivedFrom</strong></a> pe-linked derivation. They are designed to model:
+The relations introduced here are all specializations of the <a href="#record-Derivation"><strong>wasDerivedFrom</strong></a> relation, specifically precise-1 or imprecise-1. They are designed to model:
 
 <ul>
   <li><strong>insertion</strong>: a collection entity c' is obtained from collection entity c, by adding entity e having key k to c;
@@ -2541,8 +2588,8 @@ The relations introduced here are all specializations of the <a href="#record-De
 <span class="nonterminal">traceabilityRecord</span>&nbsp;:= 
 <span class="name">tracedTo</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>
-<span class="name">,</span>]
+<span class="optional"><span class="nonterminal">identifier</span>
+<span class="name">,</span></span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">identifier</span>
@@ -2583,6 +2630,8 @@ for any i such that <span class="name">0&le;i&le;n-1</span>, at least of the fol
 </ul>
 </div>
 
+<p>We note that the previous constraint is not really an inference <em>rule</em>, since there is nothing that we can actually infer. Instead,  this constraint should simply be seen as part of the definition of the traceability record. </p>
+
 
 </section>
 
@@ -2617,8 +2666,9 @@ A <dfn id="ControlOrdering">control ordering record</dfn> is a representation th
 <span class="nonterminal">controlOrderingRecord</span> &nbsp;:= 
 <span class="name">wasStartedBy</span>
 <span class="name">(</span>
-[<span class="nonterminal">identifier</span>
-<span class="name">,</span>]
+<span class="optional"><span class="nonterminal">identifier</span>
+<span class="name">,</span>
+</span>
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">identifier</span>
@@ -2741,8 +2791,8 @@ the activity record denoted by <span class="name">a2</span>.
 <span class="nonterminal">identifier</span>
 <span class="name">,</span>
 <span class="nonterminal">identifier</span>
-[<span class="name">,</span>
-<span class="nonterminal">identifier</span>]
+<span class="optional"><span class="name">,</span>
+<span class="nonterminal">identifier</span></span>
 <span class="name">)</span>
 </div>
 
@@ -2763,7 +2813,7 @@ Given two identifiers <span class="name">old</span> and <span class="name">new</
 <span class='conditional'>if</span> a record <span class="name">wasRevisionOf(new,old,ag)</span> is asserted, <span class='conditional'>then</span> 
 there exists an entity record identifier <span class="name">e</span> and attribute-values <span class="name">av</span>, such that the following records hold:
 <ul>
-<li> <span class="name">wasEventuallyDerivedFrom(new,old)</span>;
+<li> <span class="name">wasDerivedFrom(new,old)</span>;
 <li> <span class="name">entity(e,av)</span>;
 <li> <span class="name">wasComplementOf(new,e)</span>;
 <li> <span class="name">wasComplementOf(old,e)</span>.
@@ -2771,8 +2821,8 @@ there exists an entity record identifier <span class="name">e</span> and attribu
 </div>
 
 <p><span class="name">wasRevisionOf</span> is a strict sub-relation
- of <span class="name">wasEventuallyDerivedDerivedFrom</span> since two entities <span class="name">e2</span> and <span class="name">e1</span>
- may satisfy <span class="name">wasEventuallyDerivedDerivedFrom(e2,e1)</span> without being a variant of
+ of <span class="name">wasDerivedDerivedFrom</span> since two entities <span class="name">e2</span> and <span class="name">e1</span>
+ may satisfy <span class="name">wasDerivedDerivedFrom(e2,e1)</span> without being a variant of
  each other.
 </p>
 
@@ -2865,7 +2915,7 @@ the <span class="nonterminal">quotationRecord</span> production.</p>
 <span class="name">e2</span>, <span class="name">e1</span>, <span class="name">ag2</span>, <span class="name">ag1</span>, 
 <span class='conditional'>then</span> the following records hold:
 <pre>
-wasEventuallyDerivedFrom(e2,e1)
+wasDerivedFrom(e2,e1)
 wasAttributedTo(e2,ag2)
 wasAttributedTo(e1,ag1)
 </pre>
@@ -2897,7 +2947,7 @@ wasAttributedTo(e1,ag1)
 </ul>
 
 <p>
-<span class="name">wasSummaryOf</span> is a strict sub-relation of <span class="name">wasEventuallyDerivedFrom</span>.
+<span class="name">wasSummaryOf</span> is a strict sub-relation of <span class="name">wasDerivedFrom</span>.
 </p>
 
 
@@ -2928,7 +2978,7 @@ record is compliant with the
 </ul>
 
 <p>
-  <span class="name">hasOriginalSource</span> is a strict sub-relation of <span class="name">wasEventuallyDerivedFrom</span>
+  <span class="name">hasOriginalSource</span> is a strict sub-relation of <span class="name">wasDerivedFrom</span>
 </p>
 
 
@@ -2975,7 +3025,7 @@ Such attributes are also qualified by namespaces.
 <section id="resource-section">
 <h2>Resources, URIs, Entities, Identifiers, and Scope</h2> 
 
-<p>This specification  introduces the  notion of an identifiable entity in the world. In PROV-DM, an entity record is a representation of such an identifiable entity. An entity record includes an identifier identifying this entity.  Identifiers are URIs (TBC).  </p>
+<p>This specification  introduces the  notion of an identifiable entity in the world. In PROV-DM, an entity record is a representation of such an identifiable entity. An entity record includes an identifier identifying this entity.  Identifiers are qualified names, which can be mapped to IRIs.  </p>
 
 <p>The term 'resource' is used in a general sense
       for whatever might be identified by a URI [[!RFC3986]].  On the Web, a URI denotes a resource, without any expectation that the resource is accessed. </p>
@@ -2988,51 +3038,64 @@ Such attributes are also qualified by namespaces.
 </p>
 
 <pre>
-account(acc1,
-        http://example.org/asserter1,
+container (app: urn:example:,
+           cr: http://example.org/crime/,
+           [acc1],
+   account(acc1,
+           http://example.org/asserter1,
 
-        entity(urn:example:0, [ prov:type="Document", ex:path="http://example.org/crime.txt" ])
-        entity(urn:example:1, [ prov:type="Document", ex:path="http://example.org/crime.txt", ex:version="2.1", ex:content="...", ex:date="2011-10-07" ])
-        entity(urn:example:2, [ prov:type="Document", ex:author="John" ])
-        ...)
+           entity(app:0, [ prov:type="Document", cr:path="http://example.org/crime.txt" ])
+           entity(app:1, [ prov:type="Document", cr:path="http://example.org/crime.txt", cr:version="2.1", cr:content="...", cr:date="2011-10-07" ])
+           entity(app:2, [ prov:type="Document", cr:author="John" ])
+        ...))
 </pre>
 
 <p>Each entity record contains an idenfier that identifies the entity it represents.
-In this example, three identifiers were minted using the URN syntax with "example" namespace.</p>
+In this example, three identifiers were minted, and their prefix uses the URN syntax with "example" namespace.</p>
 
 <p>Given that the report is a resource denoted by the URI <span class="name">http://example.org/crime.txt</span>, we could simply use this URI as the identifier of an entity. This would avoid us minting new URIs.  Hence, the report URI would play a double role: as a URI it denotes a resource accessible at that URI, and as a PROV-DM identifier, it identifies a specific characterization of this report. A given identifier identifies a single entity within the scope of an account. Hence, below, all entities records have been given the same identifier but appear in the scope of different accounts. </p>
 
 <pre>
-account(acc2,
-        http://example.org/asserter1,
+container (app: http://example.org/,
+           cr: http://example.org/crime/,
+           [acc2, acc3, acc4],
 
-        entity(http://example.org/crime.txt, [ prov:type="Document", ex:path="http://example.org/crime.txt" ])
-        ...)
+   account(acc2,
+           http://example.org/asserter1,
 
-account(acc3,
-        http://example.org/asserter1,
+           entity(app:crime.txt, [ prov:type="Document", cr:path="http://example.org/crime.txt" ])
+           ...)
 
-        entity(http://example.org/crime.txt, [ prov:type="Document", ex:path="http://example.org/crime.txt", ex:version="2.1", ex:content="...", ex:date="2011-10-07" ])
-        ...)
+   account(acc3,
+           http://example.org/asserter1,
 
-account(acc4,
-        http://example.org/asserter1,
-        entity(http://example.org/crime.txt, [ prov:type="Document", ex:author="John" ])
-        ...)
+           entity(app:crime.txt, [ prov:type="Document", cr:path="http://example.org/crime.txt", cr:version="2.1", cr:content="...", cr:date="2011-10-07" ])
+           ...)
+
+   account(acc4,
+           http://example.org/asserter1,
+           entity(app:crime.txt, [ prov:type="Document", cr:author="John" ])
+           ...))
 </pre>
 
-<p>In this case, the URI <span class="name">http://example.org/crime.txt</span> still denotes the same resource; however, it identifies a different entity in each account. </p>
+<p>In this case, the qualified name  <span class="name">app:crime.txt</span> maps to URI <span class="name">http://example.org/crime.txt</span> still denotes the same resource; however, the perspective we take about that resource is expressed as a different entity record, happening to have the same identifier in different accounts. </p>
 
-<p> Alternatively, if we need to assert the existence of two different characterizations of the report within the same account, then alternate identifiers MUST be used, one of them being allowed to be the resource URI.</p>
+<p> Alternatively, if we need to assert the existence of two different perspectives on the report within the same account, then alternate identifiers MUST be used, one of them being allowed to be the resource URI.</p>
 
 <pre>
-account(acc5,
-        http://example.org/asserter1,
+container (app: http://example.org/,
+           app2: urn:example:,
+           cr: http://example.org/crime/,
 
-        entity(http://example.org/crime.txt, [ prov:type="Document", ex:path="http://example.org/crime.txt" ])
-        entity(urn:example:1, [ prov:type="Document", location="http://example.org/crime.txt", version="2.1", ex:content="...", ex:date="2011-10-07" ])
+           [acc5],
 
-        ...)
+   account(acc5,
+           http://example.org/asserter1,
+
+           entity(app:crime.txt, [ prov:type="Document", cr:path="http://example.org/crime.txt" ])
+           entity(app2:1, [ prov:type="Document", cr:path="http://example.org/crime.txt", cr:version="2.1", cr:content="...", cr:date="2011-10-07" ])
+
+           ...))
 
 </pre>
 
@@ -3046,8 +3109,12 @@ account(acc5,
 
 
 <section class="appendix"> 
-      <h2>Changes Since Previous Version</h2> 
+      <h2>Changes Since First Public Working Draft</h2> 
 <ul>
+<li>11/28/11: Changed grammar notation.  </li>
+<li>11/25/11: Updated examples of section 8.  </li>
+<li>11/25/11: Definition of namespace. Clarification about interpretation of IRI occurrences.  </li>
+<li>11/25/11: Definition of attribute and identifier.  </li>
 <li>11/24/11: Added figure of Common Relations in Section 6.  </li>
 <li>11/24/11: Updated text preceding graphical illustration, removed appendix A.  </li>
 <li>11/24/11: Fix on traceability record.  </li>
