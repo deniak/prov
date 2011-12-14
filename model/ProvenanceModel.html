@@ -1966,35 +1966,37 @@ many activity records, but they may not be referred to in generation records con
 
 <div class="note">This section is currently under revision and in flux</div>
 
-<p>A <dfn id="view">view record</dfn> is used to establish a relationship between two entity records, which asserts that the two records provide a different characterization of the same entity.<br/>
+<p>A <dfn id="view">view record</dfn> is used to establish a relationship between two entity records, which asserts that the two records provide a different characterization of the same entity.  One example is an entity record <span class="name">e1</span> describing "Bob, the holder of facebook account ABC", and another entity record <span class="name">e2</span> describing "Bob, the holder of twitter account XYZ". 
 
-Two versions of this relation are considered.
+In this case it may be desirable to assert that these two entity records indeed provide  a different characterization of the same entity. Relation
+<span class="name">ViewOf(e2,e1)</span>, where  <span class="name">e1</span>,  <span class="name">e2</span> are the two entity records involved,  is introduced to convey this meaning. </br>
+
+As we know from [entity record], each of the two entity records involved in the relation is valid within a certain time interval. The relation <span class="name">ViewOf(e2,e1)</span> itself is only meaningful if those two intervals overlap, and then only for the extent of such overlap. If the entity records are valid in disjoint intervals, the <span class="name">ViewOf</span> assertion is meaningless by definition.<br/>
+Note that it is not necessary to assume that the validity interval of <span class="name">e1</span> be <em>contained</em> within the validity interval of <span class="name">e1</span>, which is a stronger requirement. Indeed, in the example given above one would like to assert  <span class="name">ViewOf</span> in the more common case where the two intervals overlap, but there is no strict containment.<p/>
+
+With these assumptions, the  <span class="name">ViewOf</span> relation enjoys two properties:
+
 <ul>
+<li> <strong>symmetry</strong>: if <span class="name">ViewOf(e2,e1)</span> holds in some interval <span class="name">[t1,t2]</span>, then  <span class="name">ViewOf(e1,e2)</span> also holds in the same interval.
 
-  <li>The <span class="name">strictViewOf(e2,e1)</span> relation captures the intuition that <span class="name">e2</span> and <span class="name">e1</span> denote the same entity, but <span class="name">e2</span> provides a <em>more specific</em> characterization of the entity than <span class="name">e1</span> does.  One example is an entity record <span class="name">e1</span> describing "Bob as a person", and another entity record <span class="name">e2</span> describing "Bob, the holder of twitter account XYZ". Following this interpretation, relation <span class="name">strictViewOf()</span> is both <strong>transitive</strong> and <strong>anti-symmetric</strong>:
+<li> <strong>pseudo-transitivity</strong>: Suppose that <span class="name">ViewOf(e3,e2)</span> and <span class="name">ViewOf(e2,e1)</span> hold, and <em>suppose further that the validity intervals of  <span class="name">e1</span>,  <span class="name">e3</span> also overlap</em>. Under these conditions,
+   <span class="name">ViewOf(e3,e1)</span> also holds <em>for the extent of such interval overlap</em>.  <br/>
 
-  <ul>
-    <li>if <span class="name">strictViewOf(e3,e2)</span> and <span class="name">strictViewOf(e2,e1)</span> hold then it follows that <span class="name">strictViewOf(e3,e1)</span> holds.
-
-    <li>if <span class="name">strictViewOf(e2,e1)</span> then it follows that <span class="name">strictViewOf(e1,e2)</span> does not hold.
   </ul>
+  Note that this second property is a weak form of transitivity, which only applies on condition that the derived transitive assertion  <span class="name">ViewOf(e3,e1)</span> is meaningful, that is, that the validity interval of the involved entity records do overlap.
 
-  <li>The <span class="name">ViewOf(e2,e1)</span> relation captures the intuition that <span class="name">e2</span> and <span class="name">e1</span> provide a different characterization of the same entity, but there is no indication that one is more specific than the other.  One example is an entity record <span class="name">e1</span> describing "Bob, the holder of facebook account ABC", and another entity record <span class="name">e2</span> describing "Bob, the holder of twitter account XYZ". Following this interpretation, relation <span class="name">strictViewOf()</span> is <strong>transitive</strong> and <strong>symmetric</strong>:
+  There is no guarantee that this is always the case, as the simple example in the figure below (b) illustrates. In this case, no new relations are asserted from the pseudo-transitivity rule.
 
- <ul>
-    <li>if <span class="name">ViewOf(e3,e2)</span> and <span class="name">ViewOf(e2,e1)</span> hold then it follows that <span class="name">ViewOf(e3,e1)</span> holds.
+<div style="text-align: center;">
+<img src="viewOf.png" alt="illustration viewOf"/>
+</div>
 
-    <li>if <span class="name">ViewOf(e2,e1)</span> then it follows that <span class="name">ViewOf(e1,e2)</span> also holds.
-  </ul>
+<div class="note">this second part is optional and still subject to discussion</div>
   
-</ul>
-
-The definition of entity record includes a specification of the characterization interval within which the record is valid. In both versions, the two relations <span class="name">e2</span> are only valid within the intersection of the characterization intervals of the two participating entity records. <p/>
-
-
-<p>A strict view record is written <span class="name">strictView(e2,e1)</span>, where <span class="name">e1</span> and <span class="name">e2</span> are  two identifiers denoting entity records.</p>
-
-<p>A view record is written <span class="name">View(e2,e1)</span>, where <span class="name">e1</span> and <span class="name">e2</span> are  two identifiers denoting entity records.</p>
+ It may be desirable to provide a stronger connotation of the notion of "different characterization", namely to state that an entity record <span class="name">e1</span> is <em>more constrained</em>, or provides a  <em>more specific</em> characterization of a entity, relative to another entity record <span class="name">e2</span>. For example, one would like to assert that the entity record that describes "Bob, the holder of facebook account ABC" refers to the same entity as the entity record "Bob, the person", but offers a more specific characterization of such entity. To accommodate this stronger semantics, we introduce a variant of the <span class="name">ViewOf(e2,e1)</span> relation,  denoted by
+  <span class="name">StrictViewOf(e2,e1)</span>. By definition, this relation is <strong>anti-symmetric</strong>, that is: <br/>
+if <span class="name">strictViewOf(e2,e1)</span> then it follows that <span class="name">strictViewOf(e1,e2)</span> does not hold. <br/>
+<span class="name">StrictViewOf(e2,e1)</span> also enjoys the pseudo-transitivity property, as specified above.
 
 
 <div class="anexample">
