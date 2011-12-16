@@ -82,8 +82,8 @@
  
           // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
           // and its maturity status
-          previousPublishDate:  "2011-10-18",
-          previousMaturity:  "FPWD",
+          previousPublishDate:  "2011-12-15",
+          previousMaturity:  "WD",
  
           // if there a publicly available Editor's Draft, this is the link
           edDraftURI:           "http://dvcs.w3.org/hg/prov/raw-file/default/model/ProvenanceModel.html",
@@ -192,7 +192,7 @@ the mechanisms for accessing and querying provenance; 3) a primer for the proven
 </h2> 
 
 <p> 
-For the purpose of this specification, provenance is defined as a record that describes the people,
+For the purpose of this specification, <dfn>provenance</dfn> is defined as a record that describes the people,
 institutions, entities, and activities, involved in producing,
 influencing, or delivering a piece of data or a thing in the world.
 In particular, the provenance of information is crucial in deciding
@@ -333,9 +333,9 @@ The provenance of these three entities may differ, and may be along the followin
 <p>We do not assume that any characterization is more important than any other, and in fact, it is possible to describe the processing that occurred for the report to be commissioned, for individual versions to be created, for those versions to be published at the given URL, etc., each via a different entity that characterizes the report appropriately.</p>
 
 <p>In the world, <dfn id="concept-activity">activities</dfn> involve
-entities in multiple ways: they consume them, they process them, they
-transform them, they modify them, they change them, they relocate
-them, they use them, they generate them, they are controlled by them,
+entities in multiple ways:  consuming them,  processing them, 
+transforming them,  modifying them,  changing them,  relocating
+them,  using them,  generating them, being controlled by them,
 etc.</p>
 
 
@@ -344,6 +344,14 @@ This definition intentionally stays away from using concepts such as enabling, c
 
 <p> Even software agents can be assigned some responsibility for the effects they have in the world, so for example if one is using a Text Editor and one's laptop crashes, then one would say that the Text Editor was responsible for crashing the laptop.  If one invokes a service to buy a book, that service can be considered responsible for drawing funds from one's bank to make the purchase (the company that runs the service and the web site would also be responsible, but the point here is that we assign some measure of responsibility to software as well).  So when someone models software as an agent for an activity in our model, they mean the agent has some responsibility for that activity.
 </p>
+
+<p>PROV-DM considers agents as a type of entity so that the model can be
+ used to represent the provenance of the agents themselves.  For
+ example, a spellchecker software may be an agent of a document
+ preparation activity, but itself can have a provenance record that
+ states who its vendor is.</p>
+
+
 <p> In this specification, the qualifier 'identifiable' is implicit whenever a reference is made to an activity, agent, or an entity.</p>
 
 </section>
@@ -530,13 +538,13 @@ application of inferences defined by this specification.
 <p>This specification includes a grammar for PROV-ASN expressed using the Extended  Backus-Naur Form (EBNF) notation.</p>
 
 <div class="grammar">
-<p> Each rule in the grammar defines one symbol, in the form:</p>
+<p> Each production rule (or <dfn>production</dfn>, for short) in the grammar defines one non-terminal symbol, in the form:</p>
 <p>
 <span class="nonterminal">E</span>&nbsp;::= <em>expression</em>
 </p>
 
 
-Within the expression on the right-hand side ofa rule, the follwoing expressions are used to match strings of one or more characters:
+Within the expression on the right-hand side of a rule, the following expressions are used to match strings of one or more characters:
 <ul>
 <li> 
 <span class="nonterminal">E</span>: matches term satisfying rule for symbol E.
@@ -573,6 +581,7 @@ The following ER diagram provides a high level overview of the <strong>structure
 
 <div style="text-align: center;">
   <img src="overview.png" alt="PROV-DM overview"/>
+<figcaption>PROV-DM overview</figcaption>
 </div>
 
 <div class="note"> Overview diagram does not represent the sub-relations -- proposal to use a UML notation instead of ER.</div>
@@ -597,6 +606,10 @@ Note that multiple <samp>activities</samp> may <em>use</em> the same <samp>entit
 their nature. 
 The       <a title="complementarity record">wasComplementOf</a> relationship is used to denote that two <samp>entities</samp> <em>complement</em> each other, in the sense that they each represent a partial, but mutually compatible characterization of the same thing.
 The attributes <a title="prov:role">role</a> and <a title="prov:type">type</a> are pre-defined.  
+</p>
+
+<p>
+In addition to the kinds of record introduced in the overview figure, PROV-DM also features a notion of <a title="account record">Account Record</a> that allows attribution of provenance records to be expressed.
 </p>
 
 
@@ -657,7 +670,7 @@ attachment, which we refer to as e4. (We specifically refer to a copy of the fil
 <p>
 <a>Event</a> evt4: David edits (a3) file /share/crime.txt as follows.</p>
 <pre>
-There was a lot of crime in London and New-York last month.
+There was a lot of crime in London and New York last month.
 </pre>
 <p>
 We denote the revised file e3.
@@ -720,7 +733,9 @@ activity(a5, , ,[prov:type="spellcheck"])
 
 <p>
 Generation Records (described in <a href="#record-Generation">Section Generation</a>) represent the <a>event</a> at which a file is created in a specific form. Attributes are used to describe the modalities according to which a given entity is generated by a given activity.  The interpretation of attributes is application specific. Illustrations of such attributes for the scenario are: no attribute is provided for <span class="name">e0</span>;
-<span class="name">e2</span> was generated by the editor's  save function;  <span class="name">e4</span> can be found on the smtp port, in the attachment section of the mail message; <span class="name">e6</span> was produced on the standard output of <span class="name">a5</span>. Two identifiers <span class="name">g1</span> and <span class="name">g2</span> identify the generation records referenced in derivations introduced below.</p>
+<span class="name">e2</span> was generated by the editor's  save function;  <span class="name">e4</span> can be found on the smtp port, in the attachment section of the mail message; <span class="name">e6</span> was produced on the standard output of <span class="name">a5</span>. 
+Sometimes, it is necessary to refer to generation records in other records. For those cases, we introduce
+ identifiers such as <span class="name">g1</span> and <span class="name">g2</span> to  identify the generation records; these identifiers are used in derivations introduced below to reference those specific records.</p>
 <pre>
 wasGeneratedBy(e0, a0)
 wasGeneratedBy(e1, a0, [ex:fct="create"])
@@ -737,7 +752,8 @@ wasGeneratedBy(e6, a5, [ex:file="stdout"])
 Usage Records (described in <a href="#record-Usage">Section Usage</a>) represent the <a>event</a> by which a file is read by an activity. 
 
 Likewise, attributes describe the modalities according to which the various entities are used by activities.  Illustrations of such attributes are: 
-<span class="name">e1</span> is used in the context of  <span class="name">a1</span>'s <span class="name">load</span> functionality; <span class="name">e2</span> is used by <span class="name">a2</span> in the context of its attach functionality; <span class="name">e3</span> is used on the standard input by <span class="name">a5</span>. Two identifiers <span class="name">u1</span> and <span class="name">u2</span> identify the Usage records referenced in derivations introduced below.</p>
+<span class="name">e1</span> is used in the context of  <span class="name">a1</span>'s <span class="name">load</span> functionality; <span class="name">e2</span> is used by <span class="name">a2</span> in the context of its attach functionality; <span class="name">e3</span> is used on the standard input by <span class="name">a5</span>. 
+Sometimes, it is also necessary to refer to usage records in other records. To this end, for these usage records, identifiers such as <span class="name">u1</span> and <span class="name">u2</span> are introduced to identify them; these identifiers are used later in derivations introduced below to refer to these specific Usage records.</p>
 <pre>
 used(a1,e1,[ex:fct="load"])
 used(a3,e2,[ex:fct="load"])
@@ -804,7 +820,7 @@ wasAssociatedWith(a4, ag5, [prov:role="communicator"])
 <p>
 Provenance assertions can be <em>illustrated</em> graphically. The illustration is not intended to represent all the details of the model, but it is intended to show the essence of a set of provenance assertions.  Therefore, it cannot be seen as an alternate notation for expressing provenance.</p>
 
-<p>The graphical illustration takes the form of a graph. Entities, activities and agents are represented as nodes, with oval, rectangular, and half-hexagonal shapes, respectively.  Usage, Generation, Derivation, Activity Association, and Complementarity are represented as directed edges.</p>
+<p>The graphical illustration takes the form of a graph. Entities, activities and agents are represented as nodes, with oval, rectangular, and pentagonal shapes, respectively.  Usage, Generation, Derivation, Activity Association, and Complementarity are represented as directed edges.</p>
 
 <p>Entities are layed out according to the ordering of their generation event.  We endeavor to show time progressing from left to right.  This means that edges for Usage, Generation and Derivation typically point from right to left.</p>
 
@@ -839,13 +855,43 @@ inferences associated with well-formed accounts.
       
 <h3>Record</h3>
 
-<p>PROV-DM consists of a set of constructs, referred to as <em>records</em>, to formulate representations of the world and constraints that must be satisfied by them.</p>
+<p>This specification introduced <a>provenance</a> as a record
+describing the people, institutions, entities, and activities,
+involved in producing, influencing, or delivering a piece of data or a
+thing in the world. PROV-DM is a data model defining the structure and
+meaning of such record.</p>
+
+
+<p>Concretely, PROV-DM consists of a set of constructs to formulate representations of the world and constraints that must be satisfied by them.
+A PROV-DM construct is referred to as a <em>record</em>, a body of information about something which is of interest from a provenance viewpoint.   PROV-DM records may be asserted directly or may be inferred from others.  
+</p>
+
+<p>
+PROV-DM records are typed and can be among the following types, introduced one by one in this section:
+<a>entity record</a>,
+<a>activity record</a>,
+<a>agent record</a>,
+<a>note record</a>,
+<a>generation record</a>,
+<a>usage record</a>,
+<a>derivation record</a>,
+<a>activity association record</a>,
+<a>responsibility record</a>,
+<a>start record</a>,
+<a>end record</a>,
+<a>complementarity record</a>, 
+<a>annotation record</a>, and
+<a>account record</a>.
+</a>
+
 
 <p>
 Furthermore,  PROV-DM includes a "house-keeping construct", a record container,
- used to wrap PROV-DM records and facilitate their interchange.</p>
+ used to wrap PROV-DM records and facilitate their interchange.
+Hence, by creating a set of PROV-DM records and packaging them into a record container, 
+one forms a provenance record. </p>
 
-<p>In PROV-ASN, such representations of the world MUST be conformant with the toplevel production <span class="nonterminal">record</span> of the grammar. These <span class="nonterminal">record</span>s are grouped in three categories:
+<p>In PROV-ASN, such representations of the world MUST be conformant with the toplevel <a>production</a> <span class="nonterminal">record</span> of the grammar. These <span class="nonterminal">record</span>s are grouped in three categories:
 <span class="nonterminal">elementRecord</span> (see section <a href="#record-element">Element</a>),
 <span class="nonterminal">relationRecord</span>  (see section <a href="#record-relation">Relation</a>), and
 <span class="nonterminal">accountRecord</span> (see section <a href="#record-Account">Account</a>).</p>
@@ -950,7 +996,7 @@ states the existence of an entity, denoted by identifier <span class="name">e0</
 
 Further considerations:
 <ul>
-<li>If an asserter wishes to characterize an entity  with the same attribute-value pairs over several intervals, then they are required to assert multiple entity records, each with its own identifier (so as to allow potential dependencies between the various entity records to be expressed).  </li>
+<li>If an asserter wishes to characterize an entity  with the same attribute-value pairs over several intervals, then they are required to create multiple entity records (either by direct assertion or by inference), each with its own identifier (so as to allow potential dependencies between the various entity records to be expressed).  </li>
 
 <li>There is no assumption that the set of attributes is complete and that the attributes are independent/orthogonal of each other.</li>
 
@@ -1010,16 +1056,12 @@ Examples of activities include assembling a data set based on a set of measureme
 <span class="name">activity</span>
 <span class="name">(</span>
 <span class="nonterminal">identifier</span>
-<span class="optional"><span class="name">,</span>
-<!--
-<span class="nonterminal">recipeLink</span> </span>
 <span class="name">,</span>
--->
 <span class="optional"><span class="nonterminal">time</span></span>
 <span class="name">,</span>
 <span class="optional"><span class="nonterminal">time</span></span>
 <span class="nonterminal">optional-attribute-values</span>
-<span class="name">)</span><br/>
+<span class="name">)</span>
 </div>
 
 <div class="anexample">
@@ -1051,6 +1093,7 @@ unfolds or develops through time, but is typically not identifiable by
 the characteristics it exhibits at any point during its duration. 
 This distinction is similar to the distinction between 
 'continuant' and 'occurrent' in logic [[Logic]].</p>
+
 
 
 </section> 
@@ -1128,6 +1171,8 @@ and
 the record <span class="name">agent(e,attrs)</span> also holds.
 </div>
 
+<div class='issue'> Shouldn't we allow for entities (not agent) to be associated with an activity?  Should we delete the constraint association-agent? <a href="http://www.w3.org/2011/prov/track/issues/203">ISSUE-203</a>.</div>
+
 </section>
 
    <section id="record-note"> 
@@ -1159,14 +1204,16 @@ the record <span class="name">agent(e,attrs)</span> also holds.
 
 <div class="anexample">
 <p>
-The following note record</p>
+The following note record consists of a set of application-specific attribute-value pairs, intended
+to help the rendering of the record it is associated with, by
+specifying its color and its position on the screen.</p>
 <pre class="codeexample">
 note(ann1,[ex:color="blue", ex:screenX=20, ex:screenY=30])
+hasAnnotation(g1,n1)
 </pre>
-<p>consists of a set of application-specific attribute-value pairs, intended
-to help the rendering of the record it is associated with, by
-specifying its color and its position on the screen.  In this example,
-these attribute-value pairs do not constitute a representation of something
+<p>The note record is associated with a record <span class="name">g1</span> previously introduced (<a title="annotation record">hasAnnotation</a> is 
+discussed in Section <a href="#record-annotation">Annotation Record</a>).  In this example,
+the attribute-value pairs do not constitute a representation of something
 in the world; they are just used to help render provenance.
 </p>
 </div>
@@ -1680,7 +1727,7 @@ a <dfn id="dfn-responsibility">responsibility record</dfn>, written <span class=
 </div>
 
 <div class="anexample">
-In the following example, a programmer, a researcher and a funder agents are asserted.  The porgrammer and researcher are associated with a workflow activity.  The programmer acts on behalf of the researcher (delegation) encoding the commands specified by the researcher; the researcher acts on behalf of the funder, who has an contractual agreement with the researcher.
+In the following example, a programmer, a researcher and a funder agents are asserted.  The porgrammer and researcher are associated with a workflow activity.  The programmer acts on behalf of the researcher (delegation) encoding the commands specified by the researcher; the researcher acts on behalf of the funder, who has an contractual agreement with the researcher. The terms 'delegation' and 'contact' used in this example are domain specific.
 <pre class="codeexample">
 activity(a,[prov:type="workflow"])
 agent(ag1,[prov:type="programmer"])
@@ -1702,7 +1749,7 @@ actedOnBehalfOf(ag2,ag3,a,[prov:type="contract"])
 <p>In PROV-DM, a <dfn id="dfn-Derivation">derivation record</dfn> is a representation that some entity is transformed from, created from, or affected by another entity in the world.  </p>
 
 
-<p>Examples of derivation include the transformation of a canvas into a painting, the transportation of a person from London to New-York, the transformation of a relational table into a linked data set, and the melting of ice into water.</p>
+<p>Examples of derivation include the transformation of a canvas into a painting, the transportation of a person from London to New York, the transformation of a relational table into a linked data set, and the melting of ice into water.</p>
 
 
 <p>According to <a href="#conceptualization">Section Conceptualization</a>, for an entity to be transformed from, created from, or affected by another in some way, there must be some underpinning activities performing the necessary actions resulting in such a derivation.  
@@ -1742,8 +1789,11 @@ Out of the four possibilities, PROV-DM offers three forms of derivation, while t
 
 <p> We note that the fourth theoretical case of a precise derivation, where the number of activities is not known or asserted cannot occur. </p>
 
+<p>In order to represent the number of activities in a derivation, we introduce a PROV-DM attribute <span class="name">steps</span>, which can take two possible values.  
+When <span class="name">prov:steps="1"</span>, derivation is due to one activity; when <span class="name">prov:steps="n"</span>, the number of activities is not known.</p>
 
-<p>The three kinds of derivation records are successively introduced.  To minimize the number of relation types in PROV-DM, we introduce a PROV-DM reserved attribute <span class="name">steps</span>, which allows us to distinguish the various derivation types. </p>
+
+<p>The three kinds of derivation records are successively introduced.  Making use of the attribute <span class="name">steps</span>, we can distinguish the various derivation types.</p>
 
 <p>A <dfn>precise-1 derivation record</dfn>, written <span class="name">wasDerivedFrom(id, e2, e1, a, g2, u1, attrs)</span> in PROV-ASN, contains:</p>
 <ul>
@@ -2311,6 +2361,10 @@ one <a>record container</a> is not.
 <section id="record-Account">
 <h3>Account Record</h3>
 
+<p>It is common for multiple provenance records to co-exist. For instance, when emailing
+ a file, there could be a provenance record kept by the mail client,
+ and another by the mail server. Such provenance records may provide different explanations about something happening in the world, because they are created by different parties or observed by different witnesses. A given party could also create multiple provenance records about an execution, to capture different levels of details, targeted at different end-users: the programmer of an experiment may be interested in a detailed log of execution, while the scientists may focus more on the scientific-level description.   Given that multiple provenance records can co-exist, it is important to know who asserted these records. </p>
+
 <p>In PROV-DM, an <dfn id="dfn-Account">account record</dfn> is a wrapper of records with a dual purpose:  </p> 
 <ul>
 <li> It is the mechanism by which attribution of provenance can be assserted; it allows asserters to bundle up their assertions, and assert suitable attribution;
@@ -2417,7 +2471,7 @@ account(ex:acc2,
           wasGeneratedBy(e0,a1,[ex:fct="create"])     
           ... )
 </pre>
-<p>with identifier <span class="name">ex:acc2</span>, containing assertions by asserter by <span class="name">http://example.org/asserter2</span> stating that the entity represented by entity record identified by <span class="name">e0</span> was generated by an activity represented by activity record identified by <span class="name">a1</span> instead of <span class="name">a0</span> in the previous account <span class="name">ex:acc0</span>.  If accounts <span class="name">ex:acc0</span> and <span class="name">ex:acc2</span> are merged together, the resulting set of records violates <a href="#generation-unicity">generation-unicity</a>.</p>
+<p>with identifier <span class="name">ex:acc2</span>, containing assertions by asserter by <span class="name">http://example.org/asserter2</span> stating that the entity represented by entity record identified by <span class="name">e0</span> was generated by an activity represented by activity record identified by <span class="name">a1</span> instead of <span class="name">a0</span> in the previous account <span class="name">ex:acc0</span>.  If accounts <span class="name">ex:acc0</span> and <span class="name">ex:acc2</span> are merged together, the resulting set of records violates <a href="#generation-unicity">generation-unicity</a> if the two activities <span class="name">a0</span> and <span class="name">a1</span> are distinct.</p>
 </div>
 
 <p>Account records constitute a scope for record identifiers. Since accounts can be nested,  scopes can also be nested; thus, the scope of record identifiers should be understood in the context of such nested scopes.  When a record with an identifier occurs directly within an account, then its identifier denotes this record in the scope of this account, except in sub-accounts where records with the same identifier occur. </p>
@@ -2450,7 +2504,7 @@ account(ex:acc3,
 <section id="RecordContainer">
 <h4>Record Container</h4>
 
-<p>A <dfn id="dfn-RecordContainer">record container</dfn> is a house-keeping construct of PROV-DM, also capable of bundling PROV-DM records. A record container is not a record, but can be exploited to return assertions in response to a request for the provenance of something ([[PROV-PAQ]]). </p> 
+<p>A <dfn id="dfn-RecordContainer">record container</dfn> is a house-keeping construct of PROV-DM, also capable of bundling PROV-DM records. A record container is the root of a provenance record and can be exploited to package up prov-dm records in response to a request for the provenance of something ([[PROV-PAQ]]). Given that a record container is the root of a provenance record, it is not defined as a PROV-DM record (production <span class="nonterminal">record</span>), since otherwise it could appear arbitrarily nested inside accounts.</p> 
 
 <p>
 
@@ -2876,7 +2930,9 @@ The relations introduced here are all specializations of the <a href="#record-De
 <section id="record-traceability">
 <h3>Traceability Record</h3>
 
-<p> A <dfn id="dfn-Traceability">traceability record</dfn> states the existence of  a  "dependency path" between two entities, indicating that one entity can be shown to be in the lineage of another, and may have influenced it in some way. This relation is transitive. </p>
+<p> It is common that we may want to know who or what may have some influence, whether direct or indirect, on a given entity, or who may, directly or not, have some responsibility for a given outcome.  Hence, we may want to infer such a notion from an existing set of PROV-DM records.   Vice-versa, we may have knowledge of this influence and responsibility, but without knowing its actual details. Thus, we may also want to assert such a notion. </p>
+
+<p> A <dfn id="dfn-Traceability">traceability record</dfn> states the existence of  a  "dependency path" between two entities, indicating that one entity can be shown to be in the lineage of another, and may have influenced it, or may bear some responsibility for it, in some way. A traceability record subsumes derivation, activity association, and responsibility, and is defined to be transitive.  </p>  
 
 <p> A traceability record, written <span class="name">tracedTo(id,e2,e1,attrs)</span> in PROV-ASN:</p>
 <ul>
@@ -3030,6 +3086,7 @@ from
 
 <div style="text-align: center;">
 <img src="informedByNonTransitive.png" alt="non transitivity of wasInformedBy" />
+
 </div>
 
 <p>
@@ -3178,7 +3235,21 @@ wasRevisionOf(e2,e1,ag)
 <li><em>agent</em>: an identifier <span class="name">ag</span> of an agent whom the entity is attributed to;</li>
 <li><em>attributes</em>: an OPTIONAL set <span class="name">attrs</span> of attribute-value pairs to further describe this record.</li>
 </ul>
-<p>Attribution models the notion of an activity generating an entity identified by <span class="name">e</span> being controlled by an agent <span class="name">ag</span>, which takes responsibility for generating <span class="name">e</span>. Formally, this is expressed as the following necessary condition.</p>
+<p>Attribution models the notion of an activity generating an entity identified by <span class="name">e</span> being associated with an agent <span class="name">ag</span>, which takes responsibility for generating <span class="name">e</span>. Formally, this is expressed as the following necessary condition.</p>
+
+
+<div class='constraint' id='attribution-implication'>
+<span class='conditional'>If</span>
+<span class="name">wasAttributedTo(e,ag)</span> holds for some identifiers
+<span class="name">e</span> and <span class="name">ag</span>,  
+<span class='conditional'>then</span> there exists an activity identified by <span class="name">pe</span> such that the following statements hold:
+<pre>
+activity(pe,t1,t2,attr1)
+wasGenerateBy(e,pe)
+wasAssociatedWith(pe,ag,attr2)
+</pre>
+for some sets of attribute-value pairs <span class="name">attr1</span> and  <span class="name">attr2</span>, time <span class="name">t1</span>, and <span class="name">t2</span>.
+</div>
 
 <p>In PROV-ASN, an attribution record's text matches the <span class="nonterminal">attributionRecord</span> production of the grammar.</p>
 
@@ -3193,18 +3264,6 @@ wasRevisionOf(e2,e1,ag)
 <span class="name">)</span> 
 </div>
 
-<div class='constraint' id='attribution-implication'>
-<span class='conditional'>If</span>
-<span class="name">wasAttributedTo(e,ag)</span> holds for some identifiers
-<span class="name">e</span> and <span class="name">ag</span>,  
-<span class='conditional'>then</span> there exists an activity identified by <span class="name">pe</span> such that the following statements hold:
-<pre>
-activity(pe,t1,t2,attr1)
-wasGenerateBy(e,pe)
-wasAssociatedWith(pe,ag,attr2)
-</pre>
-for some sets of attribute-value pairs <span class="name">attr1</span> and  <span class="name">attr2</span>, time <span class="name">t1</span>, and <span class="name">t2</span>.
-</div>
 </section>
 
 
@@ -3262,8 +3321,7 @@ wasAttributedTo(e1,ag1)
 
 <section>
 <h3>Summary Record</h3>
-<p>A <dfn>summary record</dfn> represents that an entity is a synopsis or abbreviation of another entity. A summary record is compliant with the 
-<span class="nonterminal">summaryRecord</span> production.</p>
+<p>A <dfn>summary record</dfn> represents that an entity (expected to be a document) is a synopsis or abbreviation of another entity (also expected to be a document). </p>
 
 
 
@@ -3273,6 +3331,11 @@ wasAttributedTo(e1,ag1)
 <li><em>fullEntity</em>: an identifier <span class="name">e1</span> for the entity record that represents what is being summarized;
 <li><em>attributes</em>: an OPTIONAL set <span class="name">attrs</span> of attribute-value pairs to further describe this record.</li>
 </ul>
+
+<p>
+<span class="name">wasSummaryOf</span> is a strict sub-relation of <span class="name">wasDerivedFrom</span>.
+</p>
+
 
 <p>In PROV-ASN, a summary record's text matches the <span class="nonterminal">summaryRecord</span> production of the grammar.</p>
 
@@ -3287,9 +3350,6 @@ wasAttributedTo(e1,ag1)
 <span class="name">)</span> 
 </div>
 
-<p>
-<span class="name">wasSummaryOf</span> is a strict sub-relation of <span class="name">wasDerivedFrom</span>.
-</p>
 
 
 </section>
