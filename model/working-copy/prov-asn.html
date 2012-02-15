@@ -212,7 +212,7 @@ So far, PROV-ASN has been used in the following ways:</p>
 <li> PROV-ASN is instrumental in defining the mapping mapping of PROV-DM to concrete syntaxes. Mappings translate each PROV-ASN expression to RDF [[PROV-RDF]] and to XML [[PROV-XML]];</li>
 <li> PROV-ASN is the basis for a
 formal semantics, in which each PROV-ASN expression is provided with an interpretation [[PROV-SEM]].
-</p>
+</ul>
 
 <p>PROV-ASN was designed to be as close as possible to PROV-DM without the syntactic bias and modelling constraints that concrete technologies bring with them, e.g., XML's choice between attribute and element, RDF's reliance on triples, or JSON's usage of dictionaries. </p>
 
@@ -237,6 +237,13 @@ that are necessary to achieve the vision of  inter-operable exchange of provenan
 <li>PROV-SEM: semantics of the PROV-DM data model [[PROV-SEM]];</li>
 </ul>
 
+    <section id="structure-of-this-document"> 
+<h3>Structure of this Document</h3>
+
+<div class='note'>TODO</div>
+
+
+    </section> 
 
 
 <section id="prov-dm-namespace">
@@ -252,6 +259,21 @@ There is a desire to use a single namespace that all specifications of the PROV 
 </div>
 
 </section>
+
+    <section id="conventions"> 
+<h3>Conventions</h3>
+
+
+
+<p>The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL
+      NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED",  "MAY", and
+      "OPTIONAL" in this document are to be interpreted as described in
+      [[!RFC2119]].</p>
+    </section> 
+
+</section> 
+
+
 
 </section>
 
@@ -301,9 +323,46 @@ Within the expression on the right-hand side of a rule, the following expression
 
 <h2>PROV-DM Core</h2>
 
+<p>Instances of the PROV-DM data model are expressed in PROV-ASN by a text conformant with the toplevel <a>production</a> <span class="nonterminal">expression</span> of the grammar. These <span
+class="nonterminal">expression</span>s are grouped in two categories:
+<span class="nonterminal">elementExpression</span> (see section <a href="#expression-element">Element</a>) and
+<span class="nonterminal">relationExpression</span>  (see section <a href="#expression-relation">Relation</a>).</p>
+
+
+<div class='grammar'>
+<span class="nonterminal">expression</span>&nbsp;::=  
+<span class="nonterminal">elementExpression</span> 
+| <span class="nonterminal">relationExpression</span> 
+<br/>
+<!-- -->
+<br/>
+<span class="nonterminal">elementExpression</span>&nbsp;::=  
+<span class="nonterminal">entityExpression</span> 
+| <span class="nonterminal">activityExpression</span> 
+| <span class="nonterminal">agentExpression</span>
+| <span class="nonterminal">noteExpression</span> <br/>
+<!-- -->
+<br/>
+<span class="nonterminal">relationExpression</span>&nbsp;::=  
+<span class="nonterminal">generationExpression</span> 
+| <span class="nonterminal">usageExpression</span> 
+| <span class="nonterminal">derivationExpression</span> 
+| <span class="nonterminal">activityAssociationExpression</span> 
+| <span class="nonterminal">responsibilityExpression</span> 
+| <span class="nonterminal">startExpression</span> 
+| <span class="nonterminal">endExpression</span> 
+| <span class="nonterminal">alternateExpression</span> 
+| <span class="nonterminal">specializationExpression</span>
+| <span class="nonterminal">annotationExpression</span> 
+</div>
+
+
+
+
 <section id="expression-element"> 
 <h3>Element</h3>
 
+<p>PROV-DM elements can be entities, activities, agents, or notes. This section defines a production for the textual representation of each of these element types. </p>
 
    <section id="expression-Entity"> 
       
@@ -341,6 +400,15 @@ An entity's text matches the <span class="nonterminal">entityExpression</span> p
 </div>
 </div>
 
+<div class="anexample">
+<pre class="codeexample">
+entity(tr:WD-prov-dm-20111215)
+entity(tr:WD-prov-dm-20111215, [ prov:type="document" ])
+entity(tr:WD-prov-dm-20111215, [ prov:type="document", ex:version=2 ])
+</pre>
+</div>
+
+
     </section> 
 
     <section id="expression-Activity"> 
@@ -367,6 +435,14 @@ An entity's text matches the <span class="nonterminal">entityExpression</span> p
 </div>
 </div>
 
+<div class="anexample">
+<pre class="codeexample">
+activity(ex:edit1,,)
+activity(ex:edit1,,,[prov:type="edit"])
+activity(ex:a0, 2011-11-16T16:00:00,,[prov:type="createFile"])
+activity(ex:a0, 2011-11-16T16:00:00,2011-11-16T16:00:01, [prov:type="createFile"])
+</pre>
+</div>
 
 
 </section> 
@@ -389,6 +465,14 @@ An entity's text matches the <span class="nonterminal">entityExpression</span> p
 <span class="name">)</span>
 </div>
 </div>
+
+<div class="anexample">
+<pre class="codeexample">
+agent(ag4)
+agent(ag4, [ prov:type="prov:Human" %% xsd:QName, ex:name="David" ])
+</pre>
+</div>
+
 
 </section>
 
@@ -413,6 +497,12 @@ An entity's text matches the <span class="nonterminal">entityExpression</span> p
 </div>
 </div>
 
+<div class="anexample">
+<pre class="codeexample">
+note(ann1,[ex:color="blue", ex:screenX=20, ex:screenY=30])
+</pre>
+</div>
+
    </section> 
 
 </section>
@@ -421,7 +511,9 @@ An entity's text matches the <span class="nonterminal">entityExpression</span> p
 <section id="expression-relation">
 <h3>Relation</h3>
 
-<p>In PROV-ASN, relation expressions are  conformant to the <span class='nonterminal'>relationExpression</span> production of the grammar.</p>
+<p>
+PROV-DM relatiosn can be generation, usage, derivation, activity association, responsibility chain, activity start, activity end, alternate, specialization, or annotations. This section defines a production for the textual representation of each of these relation types. </p>
+
 
 
 <section id="expression-Generation">
@@ -874,6 +966,8 @@ TO ADD
 <div class="note">
 Has not been edited yet.
 </div>
+<p>In PROV-ASN, a record container is compliant with the production <span class="nonterminal">recordContainer</span> (see section <a href="#RecordContainer">Record Container</a>). </p>
+
 
 <p>In this section, two constructs are introduced to group
 PROV-DM records.  The first
