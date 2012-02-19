@@ -1,5 +1,6 @@
 
 
+
 glossary_root='  \
 <div class="glossary" id="glossary-entity">   \
 <dfn title="concept-entity">Entities</dfn> are things in the world one  \
