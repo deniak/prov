@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/5b68cdbc1071/model/working-copy/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/7e2a18f9d5d6/model/working-copy/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -35,8 +35,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-derivation">   ' + 
-'<dfn id="concept-derivation">Derivation</dfn> is the fact that some entity is transformed from, created from, or affected by another entity in the world.   ' + 
-'</span> ' + 
+'<dfn id="concept-derivation">Derivation</dfn>  is something by which some entity is transformed from, created from, or affected by another entity in the world.</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-plan">   ' + 
 'A <dfn id="concept-plan">plan</dfn> is an entity that represent a set of ' + 
