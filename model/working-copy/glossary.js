@@ -1,4 +1,9 @@
-glossary_hg='http://dvcs.w3.org/hg/prov/file/e4fd2ac1a464/model/working-copy/glossary.html';
+//Automatically generated file, don't edit!
+//Include this glossary.js file in your specification
+//  with <script src="glossary.js" class="remove"></script>
+//Insert glossary definitions with the following 
+// <div class="glossary-ref" ref="glossary-generation"></div>
+glossary_hg='http://dvcs.w3.org/hg/prov/file/30b5f248a3c3/model/working-copy/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -34,16 +39,16 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-plan">   ' + 
-'A <dfn id="concept-plan">Plan</dfn> is an entity that represent a set of ' + 
+'A <dfn id="concept-plan">plan</dfn> is an entity that represent a set of ' + 
 'actions or steps intended by one or more agents to achieve some goals.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-collection">   ' + 
-'A <dfn id="concept-collection">Collection</dfn> is an entity that has internal structure. PROV-DM defines provenance constructs for a very general type of collection, namely a set of key-value pairs (referred to as a <em>map</em> or, in some programming languages, a <em>dictionary</em> or <em>associative array</em>).  ' + 
+'A <dfn id="concept-collection">collection</dfn> is an entity that has internal structure. PROV-DM defines provenance constructs for a very general type of collection, namely a set of key-value pairs (referred to as a <em>map</em> or, in some programming languages, a <em>dictionary</em> or <em>associative array</em>).  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-accountEntity">   ' + 
-'A <dfn id="concept-accountEntity">AccountEntity</dfn> is an entity that is contains a bundle of provenance assertions.  ' + 
+'A <dfn id="concept-accountEntity">accountentity</dfn> is an entity that is contains a bundle of provenance assertions.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance">   ' + 
