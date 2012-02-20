@@ -1,6 +1,5 @@
-echo "glossary_hg='http://dvcs.w3.org/hg/prov/file/`hg parents --template='{node|short}'`/model/working-copy/glossary.html';"
 glossary_hg='http://dvcs.w3.org/hg/prov/file/eb9d5a320b5c/model/working-copy/glossary.html';
-glossary_html='\ 
+glossary_string='\ 
   \
 <html>  \
   \
@@ -17,4 +16,4 @@ glossary_html='\
   \
   \
   \
-'
+';
