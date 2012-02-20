@@ -19,3 +19,20 @@ documentation:
 	@echo "//Insert glossary definitions with the following "  >> glossary.js
 	@echo "// <div class=\"glossary-ref\" ref=\"glossary-generation\"></div>"  >> glossary.js
 
+
+# uses html2xhtml
+# http://www.it.uc3m.es/jaf/html2xhtml/downloads/html2xhtml-1.1.2-2.tar.gz
+
+
+xsl:
+	html2xhtml -t 1.1 towards-wd4.html -o towards-wd4.xhtml
+	grep -v mdash towards-wd4.xhtml | grep -v "/html" > towards-wd4-2.xhtml
+#	xsltproc transform-examples.xsl towards-wd4-2.xhtml
+	csplit -f out towards-wd4-2.xhtml /body/
+	echo "<html>" > all-divs.html
+	xpath out01 .//div[@class] >> all-divs.html
+	echo "</html>" >> all-divs.html
+
+
+//	xpath towards-wd4.xhtml //div[@class='anexample']
+
