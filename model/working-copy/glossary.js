@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/d44c6c99059c/model/working-copy/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/5b68cdbc1071/model/working-copy/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -44,17 +44,28 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-collection">   ' + 
-'A <dfn id="concept-collection">collection</dfn> is an entity that has internal structure. PROV-DM defines provenance constructs for a very general type of collection, namely a set of key-value pairs (referred to as a <em>map</em> or, in some programming languages, a <em>dictionary</em> or <em>associative array</em>).  ' + 
+'A <dfn id="concept-collection">collection</dfn> is an entity that has internal structure.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-accountEntity">   ' + 
-'A <dfn id="concept-accountEntity">accountEntity</dfn> is an entity that is contains a bundle of provenance assertions.  ' + 
+'An <dfn id="concept-accountEntity">accountEntity</dfn> is an entity that is contains a bundle of provenance assertions.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance">   ' + 
 '<dfn>Provenance</dfn> is  a record that describes the people, ' + 
 'institutions, entities, and activities, involved in producing, ' + 
 'influencing, or delivering a piece of data or a thing in the world. ' + 
+'</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-responsibilityChain">   ' + 
+'A <dfn title="concept-responsibilityChain">responsibility chain</dfn> is a relation between two agents, ' + 
+'indicating that a "subordinate" agent acted on behalf of a "responsible" agent, in the context of an activity.  ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-activityAssociation">   ' + 
+'An <dfn title="concept-activityAssociation">activity association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had an active role in the activity. It further allows for a plan to be specified, which is the plan ' + 
+'intended by the agent to achieve some goals in the context of this activity. ' + 
 '</span> ' + 
 ' ' + 
 '</html> ' + 
