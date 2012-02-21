@@ -6,12 +6,12 @@ IN.HTML=glossary.html
 
 make.glossary.js: glossary.html Makefile
 	@$(MAKE) OUT.JS=$(OUT.JS) documentation
-	@$(MAKE) OUT.JS=$(OUT.JS) hgid
+	@$(MAKE) OUT.JS=$(OUT.JS) hgGlossaryId
 	@echo "glossary_string= " >> $(OUT.JS)
 	cat $(IN.HTML) | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
 	echo "' ' ;" >> $(OUT.JS)
 
-hgid:
+hgGlossaryId:
 	@echo "glossary_hg='http://dvcs.w3.org/hg/prov/file/$(HGID)/model/working-copy/glossary.html';"  >> $(OUT.JS)
 
 documentation:
@@ -34,9 +34,23 @@ xsl:
 	echo "<html>" > all-divs.html
 	xpath out01 .//div[@class] >> all-divs.html
 	echo "</html>" >> all-divs.html
+	cat all-divs.html | sed -e "s/\'/\\\'/g" > all-divs2.html
+	$(MAKE) make.all-divs.js
 
-make.all-divs.js: all-divs.html Makefile
-	$(MAKE) OUT.JS=all-divs.js IN.HTML=all-divs.html make.glossary.js
+make.all-divs.js: all-divs2.html Makefile
+	$(MAKE) OUT.JS=all-divs.js IN.HTML=all-divs2.html make.divs.js
+
+hgDivsId:
+	@echo "divs_hg='http://dvcs.w3.org/hg/prov/file/$(HGID)/model/working-copy/towards-wd4.html';"  >> $(OUT.JS)
+
+make.divs.js: 
+	@$(MAKE) OUT.JS=$(OUT.JS) documentation
+	@$(MAKE) OUT.JS=$(OUT.JS) hgDivsId
+	@echo "divs_string= " >> $(OUT.JS)
+	cat $(IN.HTML) | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
+	echo "' ' ;" >> $(OUT.JS)
+
+
 
 
 
