@@ -36,6 +36,7 @@ xsl:
 	xpath out01 .//div[@class] >> all-divs.html
 	csplit -f out prov-dm-constraints-2.xhtml /body/
 	xpath out01 .//div[@class] >> all-divs.html
+	xpath out01 .//span[@class] >> all-divs.html
 	echo "</html>" >> all-divs.html
 	cat all-divs.html | sed -e "s/\'/\\\'/g" > all-divs2.html
 	$(MAKE) make.all-divs.js
