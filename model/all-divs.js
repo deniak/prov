@@ -3,7 +3,7 @@
 //  with <script src="all-divs.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-divs_hg='http://dvcs.w3.org/hg/prov/file/728b2ac1398d/model/prov-dm.html';
+divs_hg='http://dvcs.w3.org/hg/prov/file/baac41bffc1f/model/prov-dm.html';
 divs_string= 
 '<html> \n' + 
 '<div class="note"> \n' + 
@@ -134,11 +134,13 @@ divs_string=
 '      attr1=val1, ...])</span> in PROV-ASN, </span> contains: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an identifier identifying an entity; \n' + 
+'          <span class="attribute">id</span>: an identifier identifying an \n' + 
+'          entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs \n' + 
-'          representing this entity\'s situation in the world. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs representing this entity\'s situation in the \n' + 
+'          world. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -180,17 +182,20 @@ divs_string=
 '      st, et, [ attr1=val1, ...])</span> in PROV-ASN,</span> contains: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an identifier identifying an activity; \n' + 
+'          <span class="attribute">id</span>: an identifier identifying an \n' + 
+'          activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>startTime</em>: an OPTIONAL time for the start of the activity; \n' + 
+'          <span class="attribute">startTime</span>: an OPTIONAL time for the \n' + 
+'          start of the activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>endTime</em>: an OPTIONAL time for the end of the activity; \n' + 
+'          <span class="attribute">endTime</span>: an OPTIONAL time for the end \n' + 
+'          of the activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs for this \n' + 
-'          activity. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs for this activity. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -215,11 +220,11 @@ divs_string=
 '      attr1=val1, ...])</span> in PROV-ASN,</span> contains: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an identifier identifying an agent; \n' + 
+'          <span class="attribute">id</span>: an identifier identifying an agent; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: a set of attribute-value pairs representing this \n' + 
-'          agent\'s situation in the world. \n' + 
+'          <span class="attribute">attributes</span>: a set of attribute-value \n' + 
+'          pairs representing this agent\'s situation in the world. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -242,11 +247,11 @@ divs_string=
 '      contains: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an identifier identifying the note; \n' + 
+'          <span class="attribute">id</span>: an identifier identifying the note; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: a set of attribute-value pairs, whose meaning is \n' + 
-'          application specific. \n' + 
+'          <span class="attribute">attributes</span>: a set of attribute-value \n' + 
+'          pairs, whose meaning is application specific. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample" id="anexample-note1"> \n' + 
@@ -287,23 +292,25 @@ divs_string=
 '      PROV-ASN,</span> has the following components: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier identifying a generation; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier identifying \n' + 
+'          a generation; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>entity</em>: an identifier identifying a created entity; \n' + 
+'          <span class="attribute">entity</span>: an identifier identifying a \n' + 
+'          created entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>activity</em>: an OPTIONAL identifier identifying the activity \n' + 
-'          that creates the entity; \n' + 
+'          <span class="attribute">activity</span>: an OPTIONAL identifier \n' + 
+'          identifying the activity that creates the entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>time</em>: an OPTIONAL "generation time", the time at which the \n' + 
-'          entity was completely created; \n' + 
+'          <span class="attribute">time</span>: an OPTIONAL "generation time", \n' + 
+'          the time at which the entity was completely created; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs that \n' + 
-'          describes the modalities of generation of this entity by this \n' + 
-'          activity. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs that describes the modalities of generation of \n' + 
+'          this entity by this activity. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -339,21 +346,25 @@ divs_string=
 '      following constituents: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier identifying a usage; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier identifying \n' + 
+'          a usage; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>activity</em>: an identifier for the consuming activity; \n' + 
+'          <span class="attribute">activity</span>: an identifier for the \n' + 
+'          consuming activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>entity</em>: an identifier for the consumed entity; \n' + 
+'          <span class="attribute">entity</span>: an identifier for the consumed \n' + 
+'          entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>time</em>: an OPTIONAL "usage time", the time at which the entity \n' + 
-'          started to be used; \n' + 
+'          <span class="attribute">time</span>: an OPTIONAL "usage time", the \n' + 
+'          time at which the entity started to be used; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs that \n' + 
-'          describe the modalities of usage of this entity by this activity. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs that describe the modalities of usage of this \n' + 
+'          entity by this activity. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -385,24 +396,25 @@ divs_string=
 '      in PROV-ASN,</span> has the following constituents: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier for the association between an \n' + 
-'          activity and an agent; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier for the \n' + 
+'          association between an activity and an agent; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>activity</em>: an identifier for the activity; \n' + 
-'        </li> \n' + 
-'        <li> \n' + 
-'          <em>agent</em>: an identifier for the agent associated with the \n' + 
+'          <span class="attribute">activity</span>: an identifier for the \n' + 
 '          activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>plan</em>: an OPTIONAL identifier for the plan adopted by the \n' + 
-'          agent in the context of this activity; \n' + 
+'          <span class="attribute">agent</span>: an identifier for the agent \n' + 
+'          associated with the activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs that \n' + 
-'          describe the modalities of association of this activity with this \n' + 
-'          agent. \n' + 
+'          <span class="attribute">plan</span>: an OPTIONAL identifier for the \n' + 
+'          plan adopted by the agent in the context of this activity; \n' + 
+'        </li> \n' + 
+'        <li> \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs that describe the modalities of association of \n' + 
+'          this activity with this agent. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -451,24 +463,25 @@ divs_string=
 '      in PROV-ASN,</span> has the following constituents: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier identifying the responsibility \n' + 
-'          chain; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier identifying \n' + 
+'          the responsibility chain; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>subordinate</em>: an identifier for the agent associated with an \n' + 
-'          activity, acting on behalf of the responsible agent; \n' + 
+'          <span class="attribute">subordinate</span>: an identifier for the \n' + 
+'          agent associated with an activity, acting on behalf of the responsible \n' + 
+'          agent; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>responsible</em>: an identifier for the agent, on behalf of which \n' + 
-'          the subordinate agent acted; \n' + 
+'          <span class="attribute">responsible</span>: an identifier for the \n' + 
+'          agent, on behalf of which the subordinate agent acted; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>activity</em>: an OPTIONAL identifier of an activity for which the \n' + 
-'          responsibility chain holds; \n' + 
+'          <span class="attribute">activity</span>: an OPTIONAL identifier of an \n' + 
+'          activity for which the responsibility chain holds; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs that \n' + 
-'          describe the modalities of this relation. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs that describe the modalities of this relation. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -498,30 +511,33 @@ divs_string=
 '      PROV-ASN,</span> contains: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier identifying the derivation; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier identifying \n' + 
+'          the derivation; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>generatedEntity</em>: the identifier of the generation entity; \n' + 
+'          <span class="attribute">generatedEntity</span>: the identifier of the \n' + 
+'          generation entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>usedEntity</em>: the identifier of the used entity; \n' + 
+'          <span class="attribute">usedEntity</span>: the identifier of the used \n' + 
+'          entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>activity</em>: the identifier of the activity using and generating \n' + 
-'          the above entities; \n' + 
+'          <span class="attribute">activity</span>: the identifier of the \n' + 
+'          activity using and generating the above entities; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>generation</em>: the identifier the generation for the generated \n' + 
-'          entity and activity; \n' + 
+'          <span class="attribute">generation</span>: the identifier the \n' + 
+'          generation for the generated entity and activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>usage</em>: the identifier of the usage for the used entity and \n' + 
-'          activity; \n' + 
+'          <span class="attribute">usage</span>: the identifier of the usage for \n' + 
+'          the used entity and activity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs that \n' + 
-'          describe the modalities of this derivation, optionally including the \n' + 
-'          attribute-value pair <span class="name">prov:steps="single"</span>. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs that describe the modalities of this derivation, \n' + 
+'          optionally including the attribute-value pair <span class="name">prov:steps="single"</span>. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample"> \n' + 
@@ -570,20 +586,20 @@ divs_string=
 '      PROV-ASN,</span> addresses case (1). It has the following constituents: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier for the association between the \n' + 
-'          two alternates; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier for the \n' + 
+'          association between the two alternates; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>firstAlternate</em>: an identifier of the first of the two \n' + 
-'          entities; \n' + 
+'          <span class="attribute">firstAlternate</span>: an identifier of the \n' + 
+'          first of the two entities; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>secondAlternate</em>: an identifier of the second of the two \n' + 
-'          entities; \n' + 
+'          <span class="attribute">secondAlternate</span>: an identifier of the \n' + 
+'          second of the two entities; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs to \n' + 
-'          further describe this relation. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs to further describe this relation. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample" id="anexample-alternate"> \n' + 
@@ -602,19 +618,20 @@ divs_string=
 '      following constituents: \n' + 
 '      <ul> \n' + 
 '        <li> \n' + 
-'          <em>id</em>: an OPTIONAL identifier for the association between the \n' + 
-'          two entities; \n' + 
+'          <span class="attribute">id</span>: an OPTIONAL identifier for the \n' + 
+'          association between the two entities; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>specializedEntity</em>: an identifier of the specialized entity; \n' + 
+'          <span class="attribute">specializedEntity</span>: an identifier of the \n' + 
+'          specialized entity; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>generalEntity</em>: an identifier of the entity that is being \n' + 
-'          specialized; \n' + 
+'          <span class="attribute">generalEntity</span>: an identifier of the \n' + 
+'          entity that is being specialized; \n' + 
 '        </li> \n' + 
 '        <li> \n' + 
-'          <em>attributes</em>: an OPTIONAL set of attribute-value pairs to \n' + 
-'          further describe this relation. \n' + 
+'          <span class="attribute">attributes</span>: an OPTIONAL set of \n' + 
+'          attribute-value pairs to further describe this relation. \n' + 
 '        </li> \n' + 
 '      </ul> \n' + 
 '    </div><div class="anexample" id="anexample-specialization"> \n' + 
