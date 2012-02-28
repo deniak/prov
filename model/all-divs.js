@@ -3,7 +3,7 @@
 //  with <script src="all-divs.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-divs_hg='http://dvcs.w3.org/hg/prov/file/c80fd5b07cd58c480cc2ea4f/model/prov-dm.html';
+divs_hg='http://dvcs.w3.org/hg/prov/file/8b2302508d86/model/prov-dm.html';
 divs_string= 
 '<html> ' + 
 '<div class="note"> ' + 
@@ -237,7 +237,19 @@ divs_string=
 '    </div><div class="issue"> ' + 
 '      Shouldn\'t we allow for entities (not agent) to be associated with an ' + 
 '      activity? Should we drop the inference association-agent? <a href="http://www.w3.org/2011/prov/track/issues/203">ISSUE-203</a>. ' + 
-'    </div><div class="anexample"> ' + 
+'    </div><div class="attributes" id="attributes-note"> ' + 
+'      A <dfn title="dfn-note">note</dfn><span class="withAsn">, noted <span class="name">note(id, [ attr1=val1, ...])</span> in PROV-ASN,</span> ' + 
+'      contains: ' + 
+'      <ul> ' + 
+'        <li> ' + 
+'          <em>id</em>: an identifier identifying the note; ' + 
+'        </li> ' + 
+'        <li> ' + 
+'          <em>attributes</em>: a set of attribute-value pairs, whose meaning is ' + 
+'          application specific. ' + 
+'        </li> ' + 
+'      </ul> ' + 
+'    </div><div class="anexample" id="anexample-note1"> ' + 
 '      <p> ' + 
 '        The following note consists of a set of application-specific ' + 
 '        attribute-value pairs, intended to help the rendering of what it is ' + 
@@ -254,6 +266,7 @@ divs_string=
 '        note\'s identifier and attributes are declares in a separate namespace ' + 
 '        denoted by prefix <span class="name">ex2</span>. ' + 
 '      </p> ' + 
+'    </div><div class="anexample" id="anexample-note2"> ' + 
 '      <p> ' + 
 '        Alternatively, a reputation service may enrich a provenance record with ' + 
 '        notes providing reputation ratings about agents. In the following ' + 
