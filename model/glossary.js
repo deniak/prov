@@ -40,7 +40,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-plan">   ' + 
-'A <dfn id="concept-plan">plan</dfn> is an entity that represent a set of ' + 
+'A <dfn id="concept-plan">plan</dfn> is an entity that represents a set of ' + 
 'actions or steps intended by one or more agents to achieve some goals.  ' + 
 '</span> ' + 
 ' ' + 
