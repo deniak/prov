@@ -25,13 +25,13 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
-'<dfn id="concept-generation">Generation</dfn> is the completed production of a new entity by activity. ' + 
+'<dfn id="concept-generation">Generation</dfn> is the completed production of a new entity by an activity. ' + 
 ' This entity become available for usage after this generation. This entity did not exist before generation. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-usage">   ' + 
 '<dfn id="concept-usage">Usage</dfn> is the beginning on  an entity being consumed by an activity. ' + 
-'Before usage, the activity had not begun to consume or use to this entity (and could not have been affected by the entity). ' + 
+'Before usage, the activity had not begun to consume or use this entity and could not have been affected by the entity. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-derivation">   ' + 
@@ -45,7 +45,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-collection">   ' + 
-'A <dfn id="concept-collection">collection</dfn> is an entity that has internal structure.  ' + 
+'A <dfn id="concept-collection">collection</dfn> is an entity that provides  structure to some constituents, which are themselves entities.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-accountEntity">   ' + 
@@ -70,7 +70,7 @@ glossary_string=
 '--> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activityAssociation">   ' + 
-'An <dfn title="concept-activityAssociation">activity association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had an active role in the activity. It further allows for a plan to be specified, which is the plan ' + 
+'An <dfn title="concept-activityAssociation">activity association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
 'intended by the agent to achieve some goals in the context of this activity. ' + 
 '</span> ' + 
 ' ' + 
