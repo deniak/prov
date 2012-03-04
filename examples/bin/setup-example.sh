@@ -17,8 +17,13 @@ if [ "$1" == "-n" ]; then
    shift
 fi
 
-count=`find . -maxdepth 1 -name "eg-*" | wc -l`
-let "count=count+1"
+if [ "$1" == "--id" ]; then # Hidden feature
+   count="$2"
+   shift 2
+else
+   count=`find . -maxdepth 1 -name "eg-*" | wc -l`
+   let "count=count+1"
+fi
 
 title="$1"
 shift
