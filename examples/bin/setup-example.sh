@@ -5,7 +5,8 @@
 # Run without arguments for usage.
 
 if [[ $# -eq 0 || "$1" == "--help" ]]; then
-   echo "usage: `basename $0` [-n] title-using-dashes {asn, rdf, xml, json}+"
+   echo "usage: bin/`basename $0` [-n] title-using-dashes {asn, rdf, xml, json}+"
+   echo "  invoke from http://dvcs.w3.org/hg/prov/file/tip/examples"
    echo "  -n : dry run; do not make the directory"
    exit 1
 fi
