@@ -29,8 +29,8 @@ echo $eg
 echo "   $eg/document/homepage"
 if [ $dryRun == "no" ]; then
    mkdir -p $eg/document
-   echo "http://www.w3.org/2011/prov/wiki/E${eg#e}"          > $eg/document/homepage
-   echo "http://dvcs.w3.org/hg/prov/file/tip/examples/$eg}" >> $eg/document/homepage
+   echo "http://www.w3.org/2011/prov/wiki/E${eg#e}"         > $eg/document/homepage
+   echo "http://dvcs.w3.org/hg/prov/file/tip/examples/$eg" >> $eg/document/homepage
 fi
 
 while [ $# -gt 0 ]; do
