@@ -35,7 +35,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-derivation">   ' + 
-'A <dfn id="concept-derivation">derivation</dfn>  is anything that transforms an entity into another, that constructs an entity from another, or that updates an entity, resulting in a new one.</span> ' + 
+'A <dfn id="concept-derivation">derivation</dfn>  is a transformation of an entity into another, a construction of an entity from another, or an update of an entity, resulting in a new one.</span> ' + 
 ' ' + 
 ' ' + 
 ' ' + 
