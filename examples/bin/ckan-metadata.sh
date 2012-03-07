@@ -33,10 +33,15 @@ done
 
 for example in `find . -type d -name rdf`; do
    example="${example#./}"
+   num="${example#eg-}"
+   num="${num/-*/}"
    echo
    echo "# $example"
    echo "<$DATAHUB>"
-   echo "   dcterms:hasPart <$BASE/$example> ."
+   echo "   dcterms:hasPart <$BASE/$example>;"
+   echo "   dcterms:title \"$example\";"
+   echo "   prov:hadLocation $num;"
+   echo "."
    echo
    echo "<$BASE/$example>"
    echo "   a dcat:Dataset, void:Dataset;"
