@@ -39,12 +39,12 @@ for example in `find . -type d -name rdf`; do
    echo "# $example"
    echo "<$DATAHUB>"
    echo "   dcterms:hasPart <$BASE/$example>;"
-   echo "   dcterms:title \"$example\";"
-   echo "   prov:hadLocation $num;"
    echo "."
    echo
    echo "<$BASE/$example>"
    echo "   a dcat:Dataset, void:Dataset;"
+   echo "   dcterms:title \"$example\";"
+   echo "   prov:hadLocation $num;"
    for dump in `find $example -name "*.rdf" -or -name "*.ttl" -or -name "*.nt" -or -name "*.trig"`; do
       dump="${dump#./}"
       echo "   void:dataDump <$RAW/$dump>;"
