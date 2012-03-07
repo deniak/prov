@@ -50,4 +50,5 @@ for example in `find . -type d -name rdf`; do
       echo "   void:dataDump <$RAW/$dump>;"
    done
    echo "."
+   echo "<$RAW/$dump> dcterms:isPartOf <$DATAHUB> ."
 done
