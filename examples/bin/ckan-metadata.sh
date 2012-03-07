@@ -1,6 +1,7 @@
 #!/bin/bash
 
 BASE="http://dvcs.w3.org/hg/prov/file/tip/examples"
+RAW="http://dvcs.w3.org/hg/prov/raw-file/tip/examples"
 
 echo "@prefix void:    <http://rdfs.org/ns/void#> ."
 echo "@prefix dcterms: <http://purl.org/dc/terms/> ."
@@ -33,7 +34,7 @@ for example in `find . -type d -name rdf`; do
    echo "   a dcat:Dataset, void:Dataset;"
    for dump in `find $example -name "*.rdf" -or -name "*.ttl" -or -name "*.nt" -or -name "*.trig"`; do
       dump="${dump#./}"
-      echo "   void:dataDump <$BASE/$dump>;"
+      echo "   void:dataDump <$RAW/$dump>;"
    done
    echo "."
 done
