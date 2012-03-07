@@ -2,6 +2,7 @@
 
 BASE="http://dvcs.w3.org/hg/prov/file/tip/examples"
 RAW="http://dvcs.w3.org/hg/prov/raw-file/tip/examples"
+DATAHUB="http://thedatahub.org/dataset/w3c-provenance-working-group-prov-examples"
 
 echo "@prefix void:    <http://rdfs.org/ns/void#> ."
 echo "@prefix dcterms: <http://purl.org/dc/terms/> ."
@@ -14,6 +15,10 @@ for example in `find . -type d -name "eg-*"`; do
    example="${example#./}"
    echo
    echo "# $example"
+   echo "<$DATAHUB>"
+   echo "   a dcat:Dataset;"
+   echo "   dcterms:hasPart <$BASE/$example> ."
+   echo
    echo "<$BASE/$example> a dcat:Dataset;"
    echo "   dcterms:title \"$example\";"
    if [ -e $example/document/homepage ]; then
@@ -30,6 +35,9 @@ for example in `find . -type d -name rdf`; do
    example="${example#./}"
    echo
    echo "# $example"
+   echo "<$DATAHUB>"
+   echo "   dcterms:hasPart <$BASE/$example> ."
+   echo
    echo "<$BASE/$example>"
    echo "   a dcat:Dataset, void:Dataset;"
    for dump in `find $example -name "*.rdf" -or -name "*.ttl" -or -name "*.nt" -or -name "*.trig"`; do
