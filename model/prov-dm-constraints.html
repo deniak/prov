@@ -681,7 +681,7 @@ event</a>. This entity did not exist before creation.
 
 
 <p>
-A generation's id is OPTIONAL. It MUST be used when annotating generations (see Section <a href="#term-annotation">Annotation</a>) or when defining precise-1
+A generation's id is OPTIONAL. It MUST be used when annotating generations (see Section <a href="#term-annotation">Annotation</a>) or when defining precise
 derivations (see <a href="#Derivation-Relation">Derivation</a>).
 </p>
 
@@ -715,7 +715,7 @@ Before this event, the activity had not begun to consume or use to this entity.
 
 
 <p>
-A usage id is OPTIONAL. It MUST be present when annotating usages (see Section <a href="#term-annotation">Annotation</a>) or when defining precise-1 derivations (see
+A usage id is OPTIONAL. It MUST be present when annotating usages (see Section <a href="#term-annotation">Annotation</a>) or when defining precise derivations (see
 <a href="#Derivation-Relation">Derivation</a>).</p>
 
 <p>
@@ -784,46 +784,19 @@ Nothing here.
 <section id="Derivation-Relation">
 <h4>Derivation</h4>
 
-
-
-<p>A precise-1  derivation is richer  than an imprecise-1 derivation, itself, being more informative that an imprecise-n derivation Hence, the following implications
-hold.</p>
-<div class='inference' id='derivation-implications'>
+<p>A derivation is more informative if it contains a reference to an activity, generation, and usage. Hence, the following implication
+holds.</p>
+<div class='inference' id='derivation-implication'>
 Given two entities denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the assertion  <span class="name">wasDerivedFrom(e2,
 e1, a, g2, u1, attrs)</span>
- holds for some generation identified by <span class="name">g2</span>, and usage identified by <span class="name">u1</span>, then <span
-class="name">wasDerivedFrom(e2,e1,[prov:steps="single"] &cup; attrs)</span> also holds.<br>
-
-Given two entities denoted by <span class="name">e1</span> and <span class="name">e2</span>, <span class='conditional'>if</span> the assertion  <span class="name">wasDerivedFrom(e2,
-e1, [prov:steps="single"] &cup; attrs)</span>
- holds, then <span class="name">wasDerivedFrom(e2,e1,attrs)</span> also holds.<br>
+ holds for some generation <span class="name">g2</span>,  usage <span class="name">u1</span>,  and set of attribute-value pairs <span class="name">attrs</span>, then <span
+class="name">wasDerivedFrom(e2,e1, attrs)</span> also holds.<br>
  </div>
 
 <div class="interpretation-forward">
 For the interpretation of a derivation, see <a href="#derivation-usage-generation-ordering">derivation-usage-generation-ordering</a> and <a
 href="#derivation-generation-generation-ordering">derivation-generation-generation-ordering</a>
 </div>
-
-
-<p>The imprecise-1 derivation has the same meaning as the  precise-1
- derivation, except that an activity  
- is known to exist, though it does not need to be 
-asserted.  This is formalized by the following inference rule,
-referred to as <em>activity introduction</em>:</p>
-<div class='inference' id="activity-introduction">
-<span class='conditional'>If</span> <span class="name">wasDerivedFrom(e2,e1)</span> holds, <span class='conditional'>then</span> there exist an activity, with identifier <span
-class="name">a</span>, a usage identified by <span class="name">u</span>, and a generation identified by <span class="name">g</span>
-such that:
-<pre class="codeexample">
-activity(a,aAttrs)
-wasGeneratedBy(g,e2,a,gAttrs)
-used(u,a,e1,uAttrs)
-</pre>
-for sets of attribute-value pairs <span class="name">gAttrs</span>, <span class="name">uAttrs</span>, and <span class="name">aAttrs</span>.
-</div>
-
-
-
 
 
 <p>
@@ -839,14 +812,6 @@ of <span class="name">e1</span>.
 </p>
 
 
-<p>The effective placeholder for an entity generation time is  <a>generation</a>. The presence of 
-time information in imprecise derivations is merely a convenience notation for a timeless derivation and a generation with this generation time information. </p>
-
-<div class='inference' id="derivation-time-elimination">
-<span class='conditional'>If</span> <span class="name">wasDerivedFrom(e2,e1,t,attrs)</span> holds, <span class='conditional'>then</span> the following expressions also hold:
-<span class="name">wasDerivedFrom(e2,e1,attrs)</span> and <span class="name">wasGeneratedBy(e2,t)</span>.
-</div>
-
 <p></p>
 <div class="structural-forward">
 See <a href="#derivation-use">derivation-use</a> for a structural constraint on derivations.
@@ -856,13 +821,14 @@ See <a href="#derivation-use">derivation-use</a> for a structural constraint on 
 
 
 
-<div class='issue'>Several points were raised about the attribute steps.
+<div class='pending'>Several points were raised about the attribute steps.
 Its name, its default value   <a href="http://www.w3.org/2011/prov/track/issues/180">ISSUE-180</a>.
  <a href="http://www.w3.org/2011/prov/track/issues/179">ISSUE-179</a>.</div>
 
 <div class='issue'> Emphasize the notion of 'affected by'   <a href="http://www.w3.org/2011/prov/track/issues/133">ISSUE-133</a>.</div>
 
-<div class='issue'> Simplify derivation   <a href="http://www.w3.org/2011/prov/track/issues/249">ISSUE-249</a>.</div>
+<div class='pending'> Simplify derivation   <a href="http://www.w3.org/2011/prov/track/issues/249">ISSUE-249</a>.</div>
+
 
 
 </section>
@@ -1498,18 +1464,20 @@ account,
 
 
 
-<p>A further inference is permitted from the imprecise-1 derivations: </p>
+
+
+
+<p>A further inference is permitted from derivations with an explicit activity and no usage: </p>
 <div class='inference' id='derivation-use'>
-<p>Given an activity with identifier <span class="name">a</span>, entities  denoted by <span class="name">e1</span> and <span class="name">e2</span>, and a set of attribute-value
-pairs <span class="name">attrs2</span>,
-<span class='conditional'>if</span> <span class="name">wasDerivedFrom(e2,e1, [prov:steps="single"])</span> and <span class="name">wasGeneratedBy(e2,a,attrs2)</span> hold, <span
-class='conditional'>then</span> <span class="name">used(a,e1,attrs1)</span> also holds
-for some set of attribute-value pairs <span class="name">attrs1</span>.
+<p>Given an activity <span class="name">a</span>, entities  denoted by <span class="name">e1</span> and <span class="name">e2</span>, and  sets of attribute-value
+pairs <span class="name">dAttrs</span>, <span class="name">gAttrs</span>,
+<span class='conditional'>if</span> <span class="name">wasDerivedFrom(e2,e1, a, dAttrs)</span> and <span class="name">wasGeneratedBy(e2,a,gAttrs)</span> hold, <span
+class='conditional'>then</span> <span class="name">used(a,e1,uAttrs)</span> also holds
+for some set of attribute-value pairs <span class="name">uAttrs</span>.
 </div>
 <p>This inference is justified by the fact that the entity denoted by <span class="name">e2</span> is generated by at most one activity in a given account
 (see <a href="#generation-uniqueness">generation-uniqueness</a>). Hence,  this activity is also the one referred to by the usage of <span class="name">e1</span>. 
 </p>
-
 
 
 <p>We note that the converse inference, does not hold.
