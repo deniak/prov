@@ -102,6 +102,9 @@ glossary_string=
 'activities and in its entities.   ' + 
 '</span> ' + 
 ' ' + 
+'<span class="glossary" id="glossary-annotation">  ' +
+'An <dfn title="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span>   ' +
+' ' + 
 ' ' + 
 '</html> ' + 
 ' ' + 
