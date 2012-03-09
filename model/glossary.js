@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/3f21f68c5afa/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/b13a1116a6d3/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -17,11 +17,11 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
 'An <dfn id="concept-activity">activity</dfn> is anything that acts upon or with entities.  ' + 
-'This action can take multiple forms: consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities. ' + 
+'This action can take multiple forms: consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-agent">   ' + 
-'An <dfn id="concept-agent">agent</dfn> is a type of entity that bears some form of responsibility for an activity taking place.' + 
+'An <dfn id="concept-agent">agent</dfn> is a type of entity that bears some form of responsibility for an activity taking place. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
@@ -30,12 +30,12 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-usage">   ' + 
-'<dfn id="concept-usage">Usage</dfn> is the beginning on  an entity being consumed by an activity. ' + 
+'<dfn id="concept-usage">Usage</dfn> is the beginning of an entity being consumed by an activity. ' + 
 'Before usage, the activity had not begun to consume or use this entity and could not have been affected by the entity. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-derivation">   ' + 
-'A <dfn id="concept-derivation">derivation</dfn>  is a transformation of an entity into another, a construction of an entity from another, or an update of an entity, resulting in a new one.</span> ' + 
+'A <dfn id="concept-derivation">derivation</dfn>  is a transformation of an entity into another, a construction of an entity into another, or an update of an entity, resulting in a new one.</span> ' + 
 ' ' + 
 ' ' + 
 ' ' + 
@@ -49,7 +49,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-accountEntity">   ' + 
-'An <dfn id="concept-accountEntity">accountEntity</dfn> is an entity that is contains a bundle of provenance assertions.  ' + 
+'An <dfn id="concept-accountEntity">accountEntity</dfn> is an entity that contains a bundle of provenance assertions.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance">   ' + 
@@ -102,9 +102,8 @@ glossary_string=
 'activities and in its entities.   ' + 
 '</span> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-annotation">  ' +
-'An <dfn title="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span>   ' +
-' ' + 
+'<span class="glossary" id="glossary-annotation"> ' + 
+'An <dfn title="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span> ' + 
 ' ' + 
 '</html> ' + 
 ' ' + 
