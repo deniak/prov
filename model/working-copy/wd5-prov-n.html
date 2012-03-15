@@ -487,15 +487,16 @@ activity(ex:a0, 2011-11-16T16:00:00, 2011-11-16T16:00:01, [prov:type="createFile
 <span class="nonterminal">generationExpression</span>&nbsp;::=  
 <span class="name">wasGeneratedBy</span>
 <span class="name">(</span>
-<span class="optional"> <span class="nonterminal">identifier</span>
-<span class="name">,</span> </span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span>
-<span class="optional"><span class="nonterminal">aIdentifier</span></span>
-<span class="optional"><span class="name">,</span>
-<span class="nonterminal">time</span></span>
+(<span class="nonterminal">aIdentifier</span> | <span class="name">-</span>)
+<span class="nonterminal">optional-time</span>
 <span class="nonterminal">optional-attribute-values</span>
 <span class="name">)</span><br/>
+<span class="nonterminal">optional-identifier</span>&nbsp;::=  <span class="optional"><span class="nonterminal">identifier</span><span class="name">,</span> </span><br/>
+<span class="nonterminal">optional-time</span>&nbsp;::= <span class="optional"><span class="name">,</span>
+<span class="nonterminal">time</span></span>
 </div>
 </div>
 
@@ -505,6 +506,8 @@ wasGeneratedBy(tr:WD-prov-dm-20111215, ex:edit1)
 wasGeneratedBy(tr:WD-prov-dm-20111215, ex:edit1, 2011-11-16T16:00:00)
 wasGeneratedBy(ex:g1, tr:WD-prov-dm-20111215, ex:edit1)
 wasGeneratedBy(e2, a1, [ex:fct="save"])     
+wasGeneratedBy(e2, -)     
+wasGeneratedBy(e2, -, [ex:fct="save"])     
 </pre>
 </div>
 
@@ -520,17 +523,11 @@ wasGeneratedBy(e2, a1, [ex:fct="save"])
 <span class="nonterminal">usageExpression</span>&nbsp;::=  
 <span class="name">used</span>
 <span class="name">(</span>
-<span class="optional">
-<span class="nonterminal">identifier</span>
-<span class="name">,</span>
-</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">aIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">eIdentifier</span>
-<span class="optional">
-<span class="name">,</span>
- <span class="nonterminal">time</span>
-</span>
+<span class="nonterminal">optional-time</span>
 <span class="nonterminal">optional-attribute-values</span>
 <span class="name">)</span><br/>
 </div>
@@ -538,9 +535,9 @@ wasGeneratedBy(e2, a1, [ex:fct="save"])
 
 <div class="anexample">
 <pre class="codeexample">
-used(ex:pub2, ar3:0111)
-used(ex:pub2, ar3:0111, 2011-11-16T16:00:00)
-used(ex:u1, ex:pub2, ar3:0111)
+used(ex:act2, ar3:0111)
+used(ex:act2, ar3:0111, 2011-11-16T16:00:00)
+used(ex:u1, ex:act2, ar3:0111)
 used(a1,e1,[ex:fct="load"])
 </pre>
 </div>
@@ -558,13 +555,23 @@ used(a1,e1,[ex:fct="load"])
 <span class="nonterminal">startExpression</span>&nbsp;::= 
 <span class="name">wasStartedBy</span>
 <span class="name">(</span>
-<span class="optional"> <span class="nonterminal">identifier</span>,</span>
-<span class="nonterminal">aIdentifier</span>,
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">aIdentifier</span>
+<span class="name">,</span>
+<span class="nonterminal">eIdentifier</span>
+<span class="nonterminal">optional-time</span>
 <span class="nonterminal">optional-attribute-values</span>
 <span class="name">)</span>
 </div>
 
+<div class="anexample">
+<pre class="codeexample">
+wasStartedBy(ex:act2, ar3:0111)
+wasStartedBy(ex:act2, ar3:0111, 2011-11-16T16:00:00)
+wasStartedBy(ex:act2, -, 2011-11-16T16:00:00)
+wasStartedBy(ex:act2, -)
+</pre>
+</div>
 
 </section>
 
@@ -579,16 +586,21 @@ used(a1,e1,[ex:fct="load"])
 <span class="nonterminal">endExpression</span>&nbsp;::= 
 <span class="name">wasEndedBy</span>
 <span class="name">(</span>
-<span class="optional"> <span class="nonterminal">identifier</span>,</span>
-<span class="nonterminal">aIdentifier</span>,
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">aIdentifier</span>
+<span class="name">,</span>
+<span class="nonterminal">eIdentifier</span>
+<span class="nonterminal">optional-time</span>
 <span class="nonterminal">optional-attribute-values</span>
 <span class="name">)</span>
 </div>
 
 <div class="anexample">
 <pre class="codeexample">
-TODO
+wasEndedBy(ex:act2, ex:trigger)
+wasEndedBy(ex:act2, ex:trigger, 2011-11-16T16:00:00)
+wasEndedBy(ex:act2, -, 2011-11-16T16:00:00)
+wasEndedBy(e,ex:act2, -)
 </pre>
 </div>
 
@@ -602,9 +614,7 @@ TODO
 <span class="nonterminal">informationFlowOrderingExpression</span> &nbsp;::= 
 <span class="name">wasInformedBy</span>
 <span class="name">(</span>
-<span class="optional"><span class="nonterminal">identifier</span>
-<span class="name">,</span>
-</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">aIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">aIdentifier</span>
@@ -626,9 +636,7 @@ TODO
 <span class="nonterminal">controlOrderingExpression</span> &nbsp;::= 
 <span class="name">wasStartedBy</span>
 <span class="name">(</span>
-<span class="optional"><span class="nonterminal">identifier</span>
-<span class="name">,</span>
-</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">aIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">aIdentifier</span>
@@ -683,6 +691,7 @@ agent(ag4, [ prov:type="prov:Human" %% xsd:QName, ex:name="David" ])
 <span class="nonterminal">attributionExpression</span>&nbsp;::=  
 <span class="name">wasAttributedTo</span> 
 <span class="name">(</span> 
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span> 
 <span class="nonterminal">agIdentifier</span>
@@ -694,6 +703,7 @@ agent(ag4, [ prov:type="prov:Human" %% xsd:QName, ex:name="David" ])
 <pre class="codeexample">
 wasAttributedTo(e,ag)
 wasAttributedTo(e,ag,[ex:license="cc:attributionURL" %% "xsd:QName"])
+wasAttributedTo(id,e,ag,[ex:license="cc:attributionURL" %% "xsd:QName"])
 </pre>
 </div>
 
@@ -710,7 +720,7 @@ document.</p>
 <span class="nonterminal">activityAssociationExpression</span>&nbsp;::= 
 <span class="name">wasAssociatedWith</span>
 <span class="name">(</span>
-<span class="optional"><span class="nonterminal">identifier</span>,</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">aIdentifier</span>,
 <span class="nonterminal">agIdentifier</span>
 <span class="optional">,<span class="nonterminal">eIdentifier</span></span>
@@ -736,7 +746,7 @@ wasAssociatedWith(ex:pub2, w3:Consortium  @ pr:rec-advance, [prov:role="funder"]
 <span class="nonterminal">responsibilityExpression</span>&nbsp;::= 
 <span class="name">actedOnBehalfOf</span>
 <span class="name">(</span>
-<span class="optional"> <span class="nonterminal">identifier</span>,</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">agIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">agIdentifier</span>
@@ -769,7 +779,7 @@ actedOnBehalfOf(ag2,ag3,a,[prov:type="contract"])
 <span class="nonterminal">derivationExpression</span>&nbsp;::= 
 <span class="name">wasDerivedFrom</span>
 <span class="name">(</span>
-<span class="optional"> <span class="nonterminal">identifier</span>,</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">eIdentifier</span>
@@ -799,11 +809,12 @@ wasDerivedFrom(e2, e1, a, g2, u1)
 <span class="nonterminal">revisionExpression</span>&nbsp;::= 
 <span class="name">wasRevisionOf</span>
 <span class="name">(</span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="optional"><span class="name">,</span>
-<span class="nonterminal">agIdentifier</span></span>
+( <span class="nonterminal">agIdentifier</span> | '-' )</span>
 <span class="nonterminal">optional-attribute-values</span>
 <span class="name">)</span>
 </div>
@@ -814,6 +825,8 @@ wasDerivedFrom(e2, e1, a, g2, u1)
 wasRevisionOf(tr:WD-prov-dm-20111215, tr:WD-prov-dm-20111018)
 wasRevisionOf(tr:WD-prov-dm-20111215, tr:WD-prov-dm-20111018, w3:Consortium)
 wasRevisionOf(id,tr:WD-prov-dm-20111215, tr:WD-prov-dm-20111018, w3:Consortium)
+wasRevisionOf(tr:WD-prov-dm-20111215, tr:WD-prov-dm-20111018, -)
+wasRevisionOf(id,tr:WD-prov-dm-20111215, tr:WD-prov-dm-20111018, -)
 </pre>
 </div>
 
@@ -828,6 +841,7 @@ wasRevisionOf(id,tr:WD-prov-dm-20111215, tr:WD-prov-dm-20111018, w3:Consortium)
 <span class="nonterminal">quotationExpression</span>&nbsp;::=  
 <span class="name">wasQuotedFrom</span> 
 <span class="name">(</span> 
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span> 
 <span class="nonterminal">eIdentifier</span>
@@ -861,6 +875,7 @@ wasQuotedFrom(id,ex:blockQuote,ex:blog,ex:Luc,ex:Paul)
 <span class="nonterminal">originalSourceExpression</span>&nbsp;::=  
 <span class="name">hadOriginalSource</span> 
 <span class="name">(</span> 
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span> 
 <span class="nonterminal">eIdentifier</span>
@@ -887,8 +902,7 @@ hadOriginalSource(dm:term-original-source,go:credit-where-credit-is-due.html,[..
 <span class="nonterminal">traceabilityExpression</span>&nbsp;::= 
 <span class="name">tracedTo</span>
 <span class="name">(</span>
-<span class="optional"><span class="nonterminal">identifier</span>
-<span class="name">,</span></span>
+<span class="nonterminal">optional-identifier</span>
 <span class="nonterminal">eIdentifier</span>
 <span class="name">,</span>
 <span class="nonterminal">eIdentifier</span>
