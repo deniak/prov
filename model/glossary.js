@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/b13a1116a6d3/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/7be0fed58c14/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -104,6 +104,35 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-annotation"> ' + 
 'An <dfn title="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-quotation">   ' + 
+'A <dfn>quotation</dfn> ' + 
+' is the repeat of (some or all of) an entity, such as text or image, by ' + 
+'someone other than its original author.  ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-original-source">   ' + 
+'An <dfn>original source</dfn> refers to the ' + 
+'source material that is closest to the person, information, period, or idea being studied. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-revision">   ' + 
+'A <dfn title="dfn-Revision">revision</dfn> is the result of revising an entity into a revised version. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-start">   ' + 
+'<dfn id="concept-start">Start</dfn> is when an activity is deemed to have started. ' + 
+' The activity did not exist before its start. Any usage or generation involving an activity follows its start. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-end">   ' + 
+'<dfn id="concept-end">End</dfn> is when an activity is deemed to have ended. ' + 
+' The activity no longer exists after its end. Any usage, generation, or invalidation involving an activity precedes its end. ' + 
+'</span> ' + 
+' ' + 
+' ' + 
+' ' + 
 ' ' + 
 '</html> ' + 
 ' ' + 
