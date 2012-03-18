@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/7be0fed58c14/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/7cdea0df91fd/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -60,7 +60,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-responsibility">   ' + 
-'For an agent, <dfn title="concept-responsibility">responsibility</dfn> is the fact of being accountable ' + 
+'For an agent, <dfn id="concept-responsibility">responsibility</dfn> is the fact of being accountable ' + 
 'for the actions of a "subordinate" agent, in the context of an activity.  ' + 
 '</span> ' + 
 ' ' + 
@@ -98,7 +98,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-event">   ' + 
-'An <em>instantaneous event</em>, or <dfn id="dfn-event">event</dfn> for short, happens in the world and marks a change in the world, in its ' + 
+'An <em>instantaneous event</em>, or <dfn id="concept-event">event</dfn> for short, happens in the world and marks a change in the world, in its ' + 
 'activities and in its entities.   ' + 
 '</span> ' + 
 ' ' + 
@@ -131,7 +131,9 @@ glossary_string=
 ' The activity no longer exists after its end. Any usage, generation, or invalidation involving an activity precedes its end. ' + 
 '</span> ' + 
 ' ' + 
-' ' + 
+'<span class="glossary" id="glossary-attribution">   ' + 
+'<dfn id="concept-attribution">Attribution</dfn> is the ascribing of an entity to an agent. ' + 
+'</span> ' + 
 ' ' + 
 ' ' + 
 '</html> ' + 
