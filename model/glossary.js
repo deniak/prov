@@ -9,7 +9,7 @@ glossary_string=
 '<html> ' + 
 ' ' + 
 '<div class="glossary" id="glossary-entity">   ' + 
-'<dfn title="concept-entity">Entities</dfn> are things in the world one   ' + 
+'<dfn id="concept-entity" title="entity">Entities</dfn> are things in the world one   ' + 
 ' wants to provide provenance for.  For the purpose of this   ' + 
 ' specification, things can be physical, digital, conceptual, or   ' + 
 ' otherwise; the world may be real or imaginary.   ' + 
@@ -70,7 +70,7 @@ glossary_string=
 '--> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activityAssociation">   ' + 
-'An <dfn title="concept-activityAssociation">activity association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
+'An activity <dfn id="concept-activityAssociation">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
 'intended by the agent to achieve some goals in the context of this activity. ' + 
 '</span> ' + 
 ' ' + 
@@ -103,11 +103,11 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-annotation"> ' + 
-'An <dfn title="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span> ' + 
+'An <dfn id="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-quotation">   ' + 
-'A <dfn>quotation</dfn> ' + 
+'A <dfn id="concept-quotation">quotation</dfn> ' + 
 ' is the repeat of (some or all of) an entity, such as text or image, by ' + 
 'someone other than its original author.  ' + 
 '</span> ' + 
@@ -118,7 +118,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-revision">   ' + 
-'A <dfn title="dfn-Revision">revision</dfn> is the result of revising an entity into a revised version. ' + 
+'A <dfn id="concept-revision">revision</dfn> is the result of revising an entity into a revised version. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-start">   ' + 
