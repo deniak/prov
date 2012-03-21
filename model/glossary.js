@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/966bb518d2b9/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/b3f7be492a4b/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -60,7 +60,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-responsibility">   ' + 
-'For an agent, <dfn id="concept-responsibility">responsibility</dfn> is the fact of being accountable ' + 
+' <dfn id="concept-responsibility">Responsibility</dfn> is the fact that an agent is accountable ' + 
 'for the actions of a "subordinate" agent, in the context of an activity.  ' + 
 '</span> ' + 
 ' ' + 
@@ -144,5 +144,10 @@ glossary_string=
 '<dfn id="concept-startByActivity">Start by Activity</dfn> is when an activity is deemed to have started, triggered by another activity. ' + 
 '</span> ' + 
 '</html> ' + 
+' ' + 
+'<span class="glossary" id="glossary-traceability">   ' + 
+'<dfn id="concept-traceability">Traceability</dfn> is the ability to link back an entity to another by means of derivation or responsibility relations, possibly repeatedly traversed. ' + 
+'</span> ' + 
+' ' + 
 ' ' + 
 ' ' ;
