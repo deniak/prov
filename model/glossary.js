@@ -9,14 +9,14 @@ glossary_string=
 '<html> ' + 
 ' ' + 
 '<div class="glossary" id="glossary-entity">   ' + 
-'<dfn id="concept-entity" title="entity">Entities</dfn> are things in the world one   ' + 
+'<dfn id="concept-entity" title="entity">Entities</dfn> are things one   ' + 
 ' wants to provide provenance for.  For the purpose of this   ' + 
 ' specification, things can be physical, digital, conceptual, or   ' + 
-' otherwise; the world may be real or imaginary.   ' + 
+' otherwise; things may be real or imaginary.   ' + 
 '</div>   ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
-'An <dfn id="concept-activity">activity</dfn> is anything that acts upon or with entities.  ' + 
+'An <dfn id="concept-activity">activity</dfn> is something that occurs and acts upon or with entities.   ' + 
 'This action can take multiple forms: consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities.  ' + 
 '</span> ' + 
 ' ' + 
@@ -25,12 +25,12 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
-'<dfn id="concept-generation">Generation</dfn> is the completed production of a new entity by an activity. ' + 
+'<dfn id="concept-generation">Generation</dfn> is the completion of production of a new entity by an activity. ' + 
 ' This entity become available for usage after this generation. This entity did not exist before generation. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-usage">   ' + 
-'<dfn id="concept-usage">Usage</dfn> is the beginning of an entity being consumed by an activity. ' + 
+'<dfn id="concept-usage">Usage</dfn> is the beginning of consumption of an entity by an activity. ' + 
 'Before usage, the activity had not begun to consume or use this entity and could not have been affected by the entity. ' + 
 '</span> ' + 
 ' ' + 
@@ -55,7 +55,7 @@ glossary_string=
 '<span class="glossary" id="glossary-provenance">   ' + 
 '<dfn>Provenance</dfn> is  a record that describes the people, ' + 
 'institutions, entities, and activities, involved in producing, ' + 
-'influencing, or delivering a piece of data or a thing in the world. ' + 
+'influencing, or delivering a piece of data or a thing. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
