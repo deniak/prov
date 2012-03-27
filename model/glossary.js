@@ -9,14 +9,14 @@ glossary_string=
 '<html> ' + 
 ' ' + 
 '<div class="glossary" id="glossary-entity">   ' + 
-'<dfn id="concept-entity" title="entity">Entities</dfn> are things one   ' + 
+'An <dfn id="concept-entity">entity</dfn> is a thing one   ' + 
 ' wants to provide provenance for.  For the purpose of this   ' + 
 ' specification, things can be physical, digital, conceptual, or   ' + 
 ' otherwise; things may be real or imaginary.   ' + 
 '</div>   ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
-'An <dfn id="concept-activity">activity</dfn> is something that occurs and acts upon or with entities.   ' + 
+'An <dfn id="concept-activity">activity</dfn> is something that occurs over a period of time and acts upon or with entities.   ' + 
 'This action can take multiple forms: consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities.  ' + 
 '</span> ' + 
 ' ' + 
@@ -26,7 +26,7 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
 '<dfn id="concept-generation">Generation</dfn> is the completion of production of a new entity by an activity. ' + 
-' This entity become available for usage after this generation. This entity did not exist before generation. ' + 
+' This entity becomes available for usage after this generation. This entity did not exist before generation. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-usage">   ' + 
@@ -48,8 +48,8 @@ glossary_string=
 'A <dfn id="concept-collection">collection</dfn> is an entity that provides  structure to some constituents, which are themselves entities.  ' + 
 '</span> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-accountEntity">   ' + 
-'An <dfn id="concept-accountEntity">accountEntity</dfn> is an entity that contains a bundle of provenance assertions.  ' + 
+'<span class="glossary" id="glossary-account">   ' + 
+'An <dfn id="concept-account">account</dfn> is an entity that contains a bundle of provenance assertions.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance">   ' + 
