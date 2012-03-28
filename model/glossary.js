@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/b3f7be492a4b/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/b447d4e1d40d/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -16,7 +16,8 @@ glossary_string=
 '</div>   ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
-'An <dfn id="concept-activity">activity</dfn> is something that occurs over a period of time and acts upon or with entities.   ' + 
+'An <dfn id="concept-activity">activity</dfn> ' + 
+' is something that occurs over a period of time and acts upon or with entities.  ' + 
 'This action can take multiple forms: consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities.  ' + 
 '</span> ' + 
 ' ' + 
@@ -98,7 +99,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-event">   ' + 
-'An <em>instantaneous event</em>, or <dfn id="concept-event">event</dfn> for short, happens in the world and marks a change in the world, in its ' + 
+'oAn <em>instantaneous event</em>, or <dfn id="concept-event">event</dfn> for short, happens in the world and marks a change in the world, in its ' + 
 'activities and in its entities.   ' + 
 '</span> ' + 
 ' ' + 
@@ -118,17 +119,19 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-revision">   ' + 
-'A <dfn id="concept-revision">revision</dfn> is the result of revising an entity into a revised version. ' + 
+'A <dfn id="concept-revision">revision</dfn> is a derivation that revises an entity into a revised version. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-start">   ' + 
 '<dfn id="concept-start">Start</dfn> is when an activity is deemed to have started. ' + 
 ' The activity did not exist before its start. Any usage or generation involving an activity follows its start. ' + 
+'A start may refer to an entity, known as <dfn id="concept-start-trigger">trigger</dfn>, that initiated the activity. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-end">   ' + 
 '<dfn id="concept-end">End</dfn> is when an activity is deemed to have ended. ' + 
 ' The activity no longer exists after its end. Any usage, generation, or invalidation involving an activity precedes its end. ' + 
+'An end may refer to an entity, known as <dfn id="concept-end-trigger">trigger</dfn>, that terminated the activity. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-attribution">   ' + 
@@ -150,4 +153,25 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 ' ' + 
+'<span class="glossary" id="glossary-insertion"> ' + 
+' <dfn id="concept-insertion">Insertion</dfn> is a derivation that transforms a collection into another, by insertion of one or more key-value pairs. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-removal"> ' + 
+' <dfn id="concept-removal">Removal</dfn> is a derivation that transforms a collection into another, by removing one or more key-value pairs. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-membership"> ' + 
+'<dfn id="concept-membership">Membership</dfn> is the belonging of a key-value pair to collection. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-alternate">   ' + 
+'An entity is <dfn id="concept-alternate">alternate</dfn> of another if they are both a specialization of some common entity. ' + 
+'The common entity does not need to be identified. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-specialization">   ' + 
+'An entity is a <dfn id="concept-specialization">specialization</dfn> of another if they both refer to some common thing ' + 
+'but the former is a more constrained entity than the former. The common entity does not need to be identified. ' + 
+'</span>  ' + 
 ' ' ;
