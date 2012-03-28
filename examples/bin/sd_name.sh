@@ -1,4 +1,10 @@
 #!/bin/bash
+# 
+# Creates a .sd_name file corresponding to any RDF file in this examples directory.
+# The .sd_name files used by https://github.com/timrdf/DataFAQs/blob/master/bin/df-load-triple-store.sh 
+# to load each file into a different named graph.
+#
+# Tim Lebo
 
 BASE="http://dvcs.w3.org/hg/prov/file/tip/examples"
 RAW="http://dvcs.w3.org/hg/prov/raw-file/tip/examples"
