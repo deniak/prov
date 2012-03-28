@@ -46,7 +46,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-collection">   ' + 
-'A <dfn id="concept-collection">collection</dfn> is an entity that provides  structure to some constituents, which are themselves entities.  ' + 
+'A <dfn id="concept-collection">collection</dfn> is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be <dfn>part of</dfn> the collections.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-account">   ' + 
