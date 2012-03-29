@@ -30,14 +30,20 @@
         "FABIO" : "D. Shotton; S. Peroni. <a href=\"http://speroni.web.cs.unibo.it/cgi-bin/lode/req.py?req=http:/purl.org/spar/fabio#namespacedeclarations\"><cite>FaBiO, the FRBR-aligned Bibliographic Ontology.</cite></a> June 2011. URL: <a href=\"http://speroni.web.cs.unibo.it/cgi-bin/lode/req.py?req=http:/purl.org/spar/fabio#namespacedeclarations\">http://speroni.web.cs.unibo.it/cgi-bin/lode/req.py?req=http:/purl.org/spar/fabio#namespacedeclarations</a>",
 
         "URI-template": 
-          "J. Gregorio; R. Fielding, ed.; M. Hadley; M. Nottingham. "+
-          "<a href=\"https://datatracker.ietf.org/doc/draft-gregorio-uritemplate/\"><cite>URI Template</cite></a>. "+
-          "September 2011, Work in progress. "+
-          "URL: <a href=\"https://datatracker.ietf.org/doc/draft-gregorio-uritemplate/\"><cite>https://datatracker.ietf.org/doc/draft-gregorio-uritemplate/</cite></a>",
+          "J. Gregorio; R. Fielding; M. Hadley; M. Nottingham; D. Orchard. "+
+          "<a href=\"http://tools.ietf.org/html/rfc6570\"><cite>URI Template</cite></a>. "+
+          "March 2012, Internet RFC 6570. "+
+          "URL: <a href=\"http://tools.ietf.org/html/rfc6570/\"><cite>http://tools.ietf.org/html/rfc6570</cite></a>",
+
+        "REST":
+          "R. Fielding. "+
+          "<a href=\"http://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm\"><cite>Representational State Transfer (REST)</cite></a>. "+
+          "2000, Ph.D. dissertation. "+
+          "URL: <a href=\"http://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm\"http://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm>http://www.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm</a>",
 
         "REST-APIs": 
           "R. Fielding. "+
-          "<a href=\"http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven\">REST APIs must be hypertext driven</a>. "+
+          "<a href=\"http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven\"><cite>REST APIs must be hypertext driven</cite></a>. "+
           "October 2008 (blog post), "+
           "URL: <a href=\"http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven\">http://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven</a>",
 
@@ -270,7 +276,7 @@ part of the larger W3C Prov provenance framework.
     <section>
       <h2>Locating provenance information</h2>
       <p>
-        When <a class="internalDFN">provenance information</a> is a resource that can be accessed using web retrieval, one needs to know a <a class="internalDFN">provenance-URI</a> to dereference.  If this is known in advance, there is nothing more to specify.  If a provenance-URI is not known then a mechanism to discover one must be based on information that is available to the would-be accessor. Likewise, provenance information may be exposed by a service. In this case, the <a class="internalDFN">Service-URI</a> needs to be known. 
+        When <a class="internalDFN">provenance information</a> is a resource that can be accessed using web retrieval, one needs to know a <a class="internalDFN">provenance-URI</a> to dereference.  If this is known in advance, there is nothing more to specify.  If a provenance-URI is not known then a mechanism to discover one must be based on information that is available to the would-be accessor. Likewise, provenance information may be exposed by a service. In this case, the <a class="internalDFN">service-URI</a> needs to be known. 
       </p>
       <p>Provenance information about a resource may be provided by several parties other than the provider of that resource, each using different locations, and each with different concerns.  (It is possible that these different parties may provide contradictory provenance information.)
       </p>
@@ -455,45 +461,33 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
 <!-- == Sect 4 =================================================================================== -->
 
     <section>
-      <h2>Provenance Services</h2>
+      <h2>Provenance services</h2>
       <p>
-        This section describes a REST based protocol [[REST-APIs]] for provenance services with facilities for the retrieval of provenance information. The protocol specifies the semantics of HTTP operations for retrival of provenance information from a provenance service. This protocol follows the approach of the SPARQl Graph Store HTTP Protocol. 
-        
-        The introduction of this protocol is motivated by the following reasons:
+        This section describes a REST-based protocol [[REST]] for provenance services with facilities for the retrieval of provenance information. The protocol specifies HTTP operations for retrieval of provenance information from a provenance service. It follows the approach of the SPARQL Graph Store HTTP Protocol [[SPARQL-HTTP]].
+      </p>
+      <p>The introduction of this protocol is motivated by the following possible considerations:
         <ul>
-        <li>the naming authority associated with the entity-uri is not the same as the server managing provenance information</li>
-        <li> other services may have provenance information about the same entity</li>
-        <li> the naming authority for the entity-uri is not available <li.
-        <li> there is no dereferencable provenance-uri containing provenance information for a particular entity</li>
-        <li> provenance services may provide additional extensibility points for allowing the control over returned provenance information.
+        <li>the naming authority associated with the <a class="internalDFN">entity-uri</a> is not the same as the service offering provenance information</li>
+        <li>multiple services have <a class="internalDFN">provenance information</a> about the same entity</li>
+        <li>the service associated with the entity-uri is not accessible for adding additional information when handling retrieval requests</li>
+        <li>there is no dereferencable <a class="internalDFN">provenance-uri</a> containing provenance information for a particular entity</li>
+        <li>provenance services may provide additional extensibility points for control over returned provenance information.</li>
         </ul>
-        
+      </p>
+
      <section>
         <h2>HTTP GET</h2>
-        <p class="TODO">
-          @@ TODO needs revisiting.  There's discussion in SPARQL WG about how appropriate the pattern copied may be.  In any case, I don't think URI-escaping is needed here.  Cf. http://lists.w3.org/Archives/Public/public-rdf-dawg-comments/2011Nov/0051.html et seq.  Esp. http://lists.w3.org/Archives/Public/public-rdf-dawg-comments/2011Dec/0032.html
+        <p>This protocol combines the <a class="internalDFN">entity-URI</a> with the <a class="internalDFN">service-URI</a> to formulate an HTTP GET request, according to the following convention:
+          <pre class="pattern">
+  GET /provenance/service?<b>provenance-element</b>=http://www.example.com/entity HTTP/1.1
+  Host: example.com
+          </pre>
         </p>
-        <blockquote>As discussed in [[RFC3986]], query components are often used to carry identifying information in the form of key / value pairs where the value is another URI. -- [[SPARQL-HTTP]]</blockquote>
-        
-        This protocol leverages this convention and provides a specific interface whereby a entity-uri can be embedded within the query component of the request URI:
-        <p>
-        <code>
-        <pre>
-        GET /provenance/service?<b>provenance-element</b>=http%3A//www.example.com/entity HTTP/1.1
-        Host: example.com
-        </pre>
-        </code>
-        The embedded entity-uri (http://www.example.com/entity) is precent-encoded and identifies the entity for which provenance information is to be returned. Any server that implements this protocol and receives a request URI in this form SHOULD return provenance information for the URI embedded in the query component where the URI is the result of percent-decoding the value associated with the provenance-element key. The embedded URI MUST be an absolute URI and the server MUST respond with a 400 Bad Request if it is not.
-        <p>
-        If the provenance information identified in the request does not exist in the server, a 404 Not Found response code SHOULD be provided in the response. 
+        <p>The embedded entity-uri (<code>http://www.example.com/entity</code>) identifies the entity for which provenance information is to be returned. Any server that implements this protocol and receives a request URI in this form SHOULD return provenance information for the entity-URI embedded in the query component where that URI is the result of percent-decoding the value associated with the provenance-element key. The embedded URI MUST be an absolute URI and the server MUST respond with a 400 Bad Request if it is not.  If the supplied entity-URI includes a fragment identifier, the '#' MUST be %-encoded as <code>%23</code> when constructing the provenance-URI value; similarly, any '&amp;' character in the entity-URI must be %-encoded as <code>%26</code>.
         </p>
-        <p>Provenance information about a resource or resources may be returned in any format. It is recommended that the format be one defined by the Provenance Model specification [[PROV-DM]] and its associated serializations. Services must identity the <code>Content-Type</code> of the information returned. Furthermore, services SHOULD respect the <code>Content-Type</code> specified by the client.
+        <p>If the provenance information identified in the request does not exist in the server, a 404 Not Found response code SHOULD be returned.
         </p>
-            
-        <p class="TODO">
-        @@TODO:Should we allow more than one provenance element?<br/>
-        @@TODO: It would be helpful to have content types for PROV-O, PROV-XML and so on. How? This would help with interoprability.<br/>
-        @@TODO: Should we rename to protocol?
+        <p>The format of returned provenance information is not defined here, but may be established through content type negotiation using <code>Accept:</code> header fields in the HTTP request. A provenance service SHOULD be capable of returning RDF using the vocabulary defined by [[PROV-O]], in any standard RDF serialization (e.g. RDF/XML), or any other standard serialization of the Provenance Model specification [[PROV-DM]]. Services MUST identity the <code>Content-Type</code> of the information returned.
         </p>
       </section>
 
@@ -505,20 +499,27 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
         </p>
         <p>
           To facilitate service discovery, we recommend that RDF publication of service descriptions uses the provenance service type <code><provns/>ProvenanceService</code>, defined by the <a href="http://dvcs.w3.org/hg/prov/file/0abd4c442b42/ontology/components/ProvenanceService.ttl">provenance ontology</a> [[PROV-O]].
-          The RDF examples in <a href="#provenance-service-format-examples" class="sectionRef"></a> show this use.
+          The RDF service description example below in <a href="#provenance-service-description" class="sectionRef"></a> shows this use.
         </p>
         <p class="TODO">
           @@TODO: Fix up URI used in the "provenance ontology" link above, when finalized. <br/>
-          @@TODO: Do we need this discussion? <br/>
-          @@TODO What are the "provenance service format examples" supposed to provide?
         </p>
       </section>
 
       <!-- <section class="informative"> -->
       <section>
         <h2>Provenance service description</h2>
-        <p class="TODO">
-          @@TODO: Do we want anything for this?  It's referenced by sections 3.1.1, 3.2.1, and is IMO an essential part of a true REST i/f
+        <p>The provenance service interface as described above violates REST constraints by requiring the client to know about the structure of URIs offered by the service (see [[REST-APIs]], 4th bullet point).  The provenance service description mitigates this coupling by providing a mechanism for discovering the URI format to be used, knowing just the service URI.
+        </p>
+        <p>Dereferencing a provenance service URI should yield a provenance service description.  The provenance service description should be available as RDF (in any of its common serializations, and determined through HTTP content negotiation), and it should contain an RDF statement of the form:
+        </p>
+        <pre class="pattern">
+  &lt;<cite>service-URI</cite>&gt; a prov:ProvenanceService ;
+    prov:provenance-uri-template "<cite>service-URI</cite>?provenance-element={+entity_uri}" .
+        </pre>
+        <p>where <cite><code>service-URI</code></cite> is the URI of the provenance service.  Note that the object of this RDF statement is a literal text value., not a resource URI.
+        </p>
+        <p>A client may retrieve this service description and extract the associated value for <code>prov:provenance-uri-template</code>.  This value is a string containing a URI template [[URI-template]] (level 2). A URI for the desired provenance information is obtained by expanding the URI template with the variable <code>entity_uri</code> set to the entity-URI for which provenance is required.  If entity-URI contains '#'or '&amp;' these  must be %-escaped as <code>%23</code> or <code>%26</code> respectively before template expansion.
         </p>
       </section>
 
@@ -527,10 +528,10 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
 <!-- == Sect 5 =================================================================================== -->
 
     <section>
-    <h2> Best Practice </h2> 
+    <h2>Best practice</h2> 
 
       <section id="querying-provenance-information">
-        <h2>Using SPARQL for Provenance Queries</h2>
+        <h2>Using SPARQL for provenance queries</h2>
         <p>
           Simply identifying and retrieving provenance information as a web resource may not always meet the requirements of a particular application or service, e.g.:
           <ul>
@@ -541,7 +542,7 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
           </ul>
         </p>
         <p>
-          A provenance query service provides an alternative way to access provenance information and/or Provenance-URIs.  An application will need a provenance query service URI, and some relevant information about the entity whose provenance is to be accessed.
+          A provenance query service provides an alternative way to access provenance information and/or provenance-URIs.  An application will need a provenance query service URI, and some relevant information about the entity whose provenance is to be accessed.
         </p>
         <p>
           The details of a provenance query service is an implementation choice, but for interoperability between different providers and users we recommend use of SPARQL [[RDF-SPARQL-PROTOCOL]] [[RDF-SPARQL-QUERY]].  The query service URI would then be the URI of a SPARQL endpoint  (or, to use the SPARQL specification language, a <a href="http://www.w3.org/TR/rdf-sparql-protocol/#conformant-sparql-protocol-service">SPARQL protocol service</a>).  The following subsections provide examples for what are considered to be some plausible common scenarios for using SPARQL, and are not intended to cover all possibilities.
@@ -551,18 +552,16 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
         </p>
 
         <section>
-          <h2>Find provenance-URI given entity-URI of resource</h2>
+          <h2>Find a provenance-URI given the entity-URI of a resource</h2>
           <p>
-            If the requester has an <a class="internalDFN">entity-URI</a>, a simple SPARQL query may be used to return the corresponding <a class="internalDFN">provenance-URI</a>. E.g., if the original resource has a entity-URI <code>http://example.org/resource</code>, 
-            <code>
-              <pre class="example code">
-    @prefix prov: &lt;<provns/>&gt;
-    SELECT ?provenance_uri WHERE
-    {
-      &lt;http://example.org/resource&gt; prov:hasProvenance ?provenance_uri
-    }
-              </pre>
-            </code>
+            If the requester has an <a class="internalDFN">entity-URI</a>, a simple SPARQL query may be used to return the corresponding <a class="internalDFN">provenance-URI</a>. E.g., if the original resource has a entity-URI <code>http://example.org/resource</code>:
+            <pre class="example code">
+  @prefix prov: &lt;<provns/>&gt;
+  SELECT ?provenance_uri WHERE
+  {
+    &lt;http://example.org/resource&gt; prov:hasProvenance ?provenance_uri
+  }
+            </pre>
           </p>
         </section>
 
@@ -571,12 +570,12 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
           <p>
             If the requester has identifying information that is not the URI of the original resource, then they will need to construct a more elaborate query to locate an entity description and obtain its provenance-URI(s).  The nature of identifying information that can be used in this way will depend upon the third party service used, further definition of which is out of scope for this specification.  For example, a query for a document identified by a DOI, say <code>1234.5678</code>, using the PRISM vocabulary [[PRISM]] recommended by FaBio [[FABIO]], might look like this:
             <pre class="example code">
-    @prefix prov: &lt;<provns/>&gt;
-    @prefix prism: &lt;http://prismstandard.org/namespaces/basic/2.0/&gt;
-    SELECT ?provenance_uri WHERE
-    {
-      [ prism:doi "1234.5678" ] prov:hasProvenance ?provenance_uri
-    }
+  @prefix prov: &lt;<provns/>&gt;
+  @prefix prism: &lt;http://prismstandard.org/namespaces/basic/2.0/&gt;
+  SELECT ?provenance_uri WHERE
+  {
+    [ prism:doi "1234.5678" ] prov:hasProvenance ?provenance_uri
+  }
             </pre>
           </p>
         </section>
@@ -589,16 +588,18 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
           <p>
             If the original resource has an entity-URI <code>http://example.org/resource</code>, a SPARQL query for provenance information might look like this: 
             <pre class="example code">
-    @prefix prov: &lt;<provns/>&gt;
-    CONSTRUCT
-    {
-      &lt;http://example.org/resource&gt; ?p ?v
-    }
-    WHERE
-    {
-      &lt;http://example.org/resource&gt; ?p ?v
-    }
+  @prefix prov: &lt;<provns/>&gt;
+  CONSTRUCT
+  {
+    &lt;http://example.org/resource&gt; ?p ?v
+  }
+  WHERE
+  {
+    &lt;http://example.org/resource&gt; ?p ?v
+  }
             </pre>
+          </p>
+          <p>
             This query essentially extracts all available properties and values available from the query service used that are directly about the specified entity, and returns them as an RDF graph.  This may be fine if the service contains <em>only</em> provenance information about the indicated resource, or if the non-provenance information is also of interest.  A more complex query using specific provenance vocabulary terms may be needed to selectively retrieve just provenance information when other kinds of information are also available.
           </p>
           <p class="TODO">
@@ -908,54 +909,6 @@ Link: <cite>provenance-service-URI</cite>; anchor="<cite>entity-URI</cite>"; rel
  -->
 
 <!-- ===================================================================================== -->
-
-<!--
-    <section class="appendix">
-      <h2>Motivating scenario</h2>
-      <p class="pending">
-        I propose to replace this appendix with text based on Yogesh's walk-through of the scenario, renaming to be something like "Motivating scenario and examples"
-      </p>
-      <p><a href="http://www.w3.org/2011/prov/wiki/ProvenanceAccessScenario">This scenario</a> was selected by the provenance working group as a touchstone for evaluating any provenance access proposal.  This appendix evaluates the foregoing proposals against the requirements implied by that scenario.</p>
-      <p>
-        <ul>
-          <li>Obtaining the document D: for the purpose of this analysis, it is assumed that the access to the document is either from a known Web URI, or the document is available as HTML or RDF (the primary web standards for documents and data).  The mechanisms here are in principle applicable to other document forms of a per-format basis.
-            <ul>
-              <li>D1, D2: use the HTTP <code>Link:</code> header.  Any server providing the document may provide this information. Different servers might offer links to different provenance sources.</li>
-              <li>D3: information provided as an image with a known URI, but from a non-provenance-aware source.  The image URI can be used as a key to access a third party provenance discovery service.
-              <li>D4, D6, D7, D8: information provided as an image, without a known web location.  At the very least, some mechanism, not specified here, is needed to identify the image provided.  In the case of an email attachment, it is possible (but not guaranteed) that the email message MIME wrapper specifies a URI for the image, which can be used as a key.  Some image formats support embedded metadata which might be used for this purpose.  <em>(Arbitrary data files could be wrapped in a package, say MIME multipart/related [[RFC2387]], that could include additional metadata.  Image files could be wrapped in a minimal HTML document.  It is not clear to me at this stage that a single mechanism is appropriate for all situations)</em>.</li>
-              <li>D5: HTML email.  Depending on how the HTML is constructed, the HTML header could include <code>&lt;link&gt;</code> elements.</li>
-            </ul>
-          </li>
-          <li>Lacking identification or in-band metadata, some independent identification of the thing represented by an available mechanism is required.  <em>I think this is unavoidable</em></li>
-          <li>Enacting the "Oh yeah?" feature
-            <ul>
-              <li>W: once a URI for provenance information has been determined, accessing it using a web browser or other web client software should be straightforward.  If the provenance is accessible via a third party query service, that may be less straightforward.</li>
-              <li>E: this scenario seems to envisage a wholesale overhaul of email client software, which seems unlikely.  If a URI for provenance can be provided, the natural way to access it would be via a web client of some kind, which might be a browser or other software.</li>
-              <li>S: this scenario effectively calls for this:  given an arbitrary data resource, implement a general purpose application to discover, retrieve and analyze provenance about that resource.  At the present time, this is a matter for experimental development, which could be based substantially on the mechanisms described for provenance discovery and access via third party services.</li>
-            </ul>
-          </li>
-          <li>I: Accessing the provenance
-            <ul>
-              <li>W: a web client needs one or more URIs for provenance information, and/or URI(s) for a provenance query service and sufficient additional information about the resource to formulate an effective query.  They may also need access information that can be used to assess (or help a user assess) the trustworthiness of provenance of information obtained, (which could be more provenance information)</li>
-              <li>E: an email client is a passive receiver of information, so asking one to retrieve provenance information is a perverse expectation.  There have been some attempts to standardize email protocols that interact with the email sender but such mechanisms have not been significantly deployed in practice. This case can be viewed as a variation on the shell-client case (S) below.  If all provenance information is sent <em>with</em> the original content using standard email mechanisms (MIME multipart, etc.) then the email client may use that (or hand it off to a helper application) as the basis for provenance-based analysis or presentation.</li>
-              <li>S: command shell or other local application.  This is the general case for provenance access.  Given some arbitrary information, what does a provenance-aware application need to access the required provenance information?  It may employ any of the mechanisms described above.</li>
-            </ul>
-          </li>
-        </ul>
-      </p>
-      <section>
-        <h2>Gap analysis</h2>
-        <p>
-          There are clearly a number of capabilities needed for a provenance-aware application that are not covered by the mechanisms described above.  But most of these amount to implementation details and decisions for a particular application, and as such are beyond the scope of this document to specify.
-        </p>
-        <p>
-          One feature not covered above that might be a candidate for specification is a common format for a data package that combines original content along with provenance-related metadata or data.  At this stage, it is not clear what format that might take, but some possible candidates are discussed in <a href="#arbitrary-data" class="sectionRef"></a>.
-          In any case, it seems to me that a specification that is specific for provenance to the exclusion of other metadata is unlikely to obtain traction, as provenance is just part of a wider landscape of information quality, trust, preservation and more.
-        </p>
-      </section>
-    </section>
-
--->
 
   </body>
 </html>
