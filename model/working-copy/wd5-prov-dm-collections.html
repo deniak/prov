@@ -207,8 +207,86 @@
 <h3>Collections</h3>
 
 <section id="collection-constraints">
-<h3>PROV-DM Collection Constraints  [to go in part II]</h3>
+<h3>PROV-DM Collection Constraints and further considerations  [to go in part II]</h3>
 
+<div class='constraint' id='collection-unique-derivation'/>
+
+
+  <p>One cannot have multiple assertions that define the state of a collection by means of insertions and removal relations. Thus:</p>
+<pre class="codeexample">
+entity(c1, [prov:type="Collection"])
+entity(c2, [prov:type="Collection"])
+entity(c, [prov:type="Collection"])
+
+derivedByInsertionFrom(c, c1, {(k1, v1), (k2, v2)})
+derivedByInsertionFrom(c, c2, {(k3, v3)})
+</pre>
+is not allowed (unless the two sets were identical, in which case one of the two statements would be redundant)<p/>
+
+ In particular, one cannot derive the state of a collection from another using multiple statements. Thus: <p/>
+<pre class="codeexample">
+derivedByInsertionFrom(id1, c, c1, {(k1, v1), (k2, v2)})
+derivedByInsertionFrom(id2, c, c1, {(k3, v3), (k4, v4)})
+</pre>
+  is not allowed.<p/>
+
+The same applies to removal and combinations of insertions and removals, for example:
+
+<pre class="codeexample">
+derivedByInsertionFrom(c, c1, {(k1, v1)})
+derivedByRemovalFrom(c, c2, {k2})
+</pre>
+  is not allowed.
+</div>
+
+
+<div class='constraint' id='collection-unique-value-for-key'>
+  Keys are unique within a collection. Thus:
+<pre class="codeexample">
+entity(c, [prov:type="Collection"])
+entity(c1, [prov:type="Collection"])
+
+derivedByInsertionFrom(c1, c, {(k, v1), ...})
+derivedByInsertionFrom(c1, c, {(k, v2)}, ...)
+</pre>
+implies  <span class="name">v1==v2</span>.
+</div>
+
+</section>
+
+<section id="further-considerations">
+<h3>Further considerations.</h3>
+
+
+<section id="Collection-branching">
+<h3>Collection branching.</h3>
+
+It is possible to have multiple derivations from a single root collection, as long as the resulting entities are distinct, as shown in the following example.
+
+<div class="anexample">
+<pre class="codeexample">
+  entity(c, [prov:type="EmptyCollection"])    // e is an empty collection
+  entity(v1)
+  entity(v2)
+  entity(v3)
+  entity(c1, [prov:type="Collection"])
+  entity(c2, [prov:type="Collection"])
+  entity(c3, [prov:type="Collection"])
+  
+  derivedByInsertionFrom(c1, c, {(k1, v1)})      
+  derivedByInsertionFrom(c2, c, {(k2, v2)})       
+  derivedByInsertionFrom(c3, c1, {(k3,v3)})       
+</pre>
+    From this set of assertions, we conclude:
+  <pre class="codeexample">
+  c1 = { (k1,v1) }
+  c2 = { (k2 v2) }
+  c3 = { (k1,v1),  (k3,v3) }
+  </pre>
+
+</section>
+
+<section id="collections-derivation">
 
 <h3>State of collections and use of weaker <a href="#Derivation-Relation">derivation</a> relation</h3>
 
@@ -216,12 +294,12 @@
 
 <div class="anexample">
 <pre class="codeexample">
-  entity(c, [prov:type="collection"])    // c is a collection, possibly not empty
+  entity(c, [prov:type="Collection"])    // c is a collection, possibly not empty
   entity(v1)
-  entity(v2, [prov:type="collection"])    // v2 is a collection
+  entity(v2, [prov:type="Collection"])    // v2 is a collection
 
- derivedByInsertionFrom(c1, c, {(k1, v1)})       
-   derivedByInsertionFrom(c2, c1, {(k2, v2)})    
+  derivedByInsertionFrom(c1, c, {(k1, v1)})       
+  derivedByInsertionFrom(c2, c1, {(k2, v2)})    
  </pre>
      From this set of assertions, we conclude:
    <pre class="codeexample">
@@ -234,12 +312,12 @@
  
  <div class="anexample">
  <pre class="codeexample">
-   entity(c, [prov:type="emptyCollection"])    // c is an empty collection
+   entity(c, [prov:type="EmptyCollection"])    // c is an empty collection
    entity(v1)
    entity(v2)
-   entity(c1, [prov:type="collection"])    
-   entity(c2, [prov:type="collection"])    
-   entity(c3, [prov:type="collection"])    
+   entity(c1, [prov:type="Collection"])    
+   entity(c2, [prov:type="Collection"])    
+   entity(c3, [prov:type="Collection"])    
  
    derivedByInsertionFrom(c1, c, {(k1, v1)})       
    wasDerivedFrom(c2, c1)                       
@@ -253,92 +331,8 @@
    </pre>
  </div>
 
-
-<div class='constraint' id='collection-unique-insertion'>
-<p>One cannot have multiple assertions regarding the state of a collection. Thus:</p>
-<pre class="codeexample">
-derivedByInsertionFrom(id1, c2, c1, k1, v1)
-derivedByInsertionFrom(id2, c2, c1, k2, v2)
-</pre>
-implies <span class="name">k1 = v1, k2 = v2, id1 = id2</span>. <p/>
-
-  Similarly for removal:
-<pre class="codeexample">
-derivedByRemovalFrom(c2, c1, k1)
-derivedByRemovalFrom(c2, c1, k2)
-</pre>
-implies <span class="name">k1 = k2</span>. <p/>
-  
-</div>
-
-<div class='constraint' id='collection-branching-derivations'>
-It is possible to have multiple derivations from a single root collection, as long as the resuting entities are distinct, as shown in the following example.
-
-<div class="anexample">
-<pre class="codeexample">
-  entity(c, [prov:type="EmptyCollection"])    // e is an empty collection
-  entity(v1)
-  entity(v2)
-  entity(v3)
-  entity(c1, [prov:type="Collection"])
-  entity(c2, [prov:type="Collection"])
-  entity(c3, [prov:type="Collection"])
-  
-  derivedByInsertionFrom(c1, c, k1, v1)      
-  derivedByInsertionFrom(c2, c, k2, v2)       
-  derivedByInsertionFrom(c3, c1, k3,v3)       
-</pre>
-    From this set of assertions, we conclude:
-  <pre class="codeexample">
-  c1 = { (k1,v1) }
-  c2 = { (k2 v2) }
-  c3 = { (k1,v1),  (k3,v3) }
-  </pre>
-
-</div>
-</div>
-
-
-<div class='constraint' id='collection-unique-ancestor'>
-A collection can only be derived from a single prior collection. Thus:
-<pre class="codeexample">
-entity(c1, [prov:type="Collection"])
-entity(c2, [prov:type="Collection"])
-entity(c, [prov:type="Collection"])
-
-derivedByInsertionFrom(c, c1, k1, v1)
-derivedByInsertionFrom(c, c2, k2, v2)
-</pre>
-implies  <span class="name">c1==c2</span>. <p/>
-
-<pre class="codeexample">
-derivedByRemovalFrom(c, c1, k1)
-derivedByRemovalFrom(c, c2, k2)
-</pre>
-implies <span class="name">c1 = c2, k1 = k2</span>. <p/>
-
-  This also applies to any combination of insertions and removals, for example:
-
-  <pre class="codeexample">
-derivedByInsertionFrom(c, c1, k1, v1)
-derivedByRemovalFrom(c, c2, k2)
-</pre>
-  implies  <span class="name">c1 = c2, k1 = k2</span>.
-  
-</div>
-
-<div class='constraint' id='collection-unique-value-for-key'>
-  Keys are unique within a collection. Thus:
-<pre class="codeexample">
-entity(c, [prov:type="Collection"])
-entity(c1, [prov:type="Collection"])
-
-derivedByInsertionFrom(c1, c, k, v1)
-derivedByInsertionFrom(c1, c, k, v2)
-</pre>
-implies  <span class="name">v1==v2</span>.
-</div>
-
+</section>
+ 
 
 </section>  <!-- end of collections -->
 
