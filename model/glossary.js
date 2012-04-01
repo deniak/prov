@@ -172,7 +172,7 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-specialization">   ' + 
 'An entity is a <dfn id="concept-specialization">specialization</dfn> of another if they both refer to some common thing ' + 
-'but the former is a more constrained entity than the former. The common entity does not need to be identified. ' + 
+'but the former is a more constrained entity than the latter. The common entity does not need to be identified. ' + 
 '</span>  ' + 
 ' ' + 
 '<span class="glossary" id="glossary-qualifiedName">   ' + 
