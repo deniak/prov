@@ -577,7 +577,7 @@ Further considerations:
 
 
 <div class="interpretation-forward">
-For the interpretation of an entity, see <a href="#generation-precedes-invalidation">generation-precedes-invalidation</a>.
+For the interpretation of an entity, see <a href="#usage-precedes-invalidation">usage-precedes-invalidation</a>.
 </div>
 
 
@@ -1145,7 +1145,7 @@ entity(tr:WD-prov-dm-20111215, [ prov:type="document", ex:version="2" ])
 	</div>
 
 
-<p>In some cases, there may be a requirement  for two different descriptions of a same entity to be included in a same account. To satisfy the constraint <a href="#unique-description-in-account">unique-description-in-account</a>, we can adopt a different identifier for one of them, and relate the two descriptions with the <span class="name">alternateOf</span> relation. </p>
+<p>In some cases, there may be a requirement  for two different descriptions of a same entity to be included in a same account. To satisfy the constraint <a href="#unique-description-in-account">unique-description-in-account</a>, we can adopt a different identifier for one of them, and relate the two descriptions with the <span class="name">alternateOf</span> relation. </p>0
 
 <div class="anexample" id="merge-with-rename">
 <p>We now reconsider the same two descriptions of a same entity, but we change the identifier for one of them:</p>
@@ -1177,7 +1177,7 @@ though the actual mapping is not in scope of this specification.</p>
 
 <p>Given that provenance consists of a description of past entities
 and activities, to be meaningful provenance descriptions MUST
-satisfy <em>instantaneous event ordering constraints</em>, which we introduce in
+satisfy <em>ordering constraints</em> between instantaneous events, which we introduce in
 this section.  For instance, an entity can only be used after it was
 generated; hence, we say that an entity's <a title="entity generation
 event">generation event</a> precedes any of this
@@ -1189,14 +1189,14 @@ set of instantaneous event ordering constraints. </p>
 
 
 <p>PROV-DM also allows for time observations to be inserted in
-specific provenance descriptions, for each of the four kinds
+specific provenance descriptions, for each of the five kinds
 of <a title="event">instantaneous events</a> introduced in this specification.  The
 presence of a time observation for a given <a>instantaneous event</a> fixes the
 mapping of this <a>instantaneous event</a> to the timeline. The presence of time
 information in a provenance description instantiates the ordering constraint with
 that time information. It is expected that such instantiated
 constraint can help corroborate provenance information. We anticipate
-that verification algorithms could be developedm, though this
+that verification algorithms could be developed, though this
 verification is outside the scope of this specification.
 </p>
 
@@ -1219,21 +1219,15 @@ line precedes the event denoted by the right line.</p>
 </div>
 
 
-<div class="note">THis is new</div>
 
-<div class='interpretation' id='generation-precedes-invalidation'>For any entity, the following ordering constraint holds: the <a title="entity generation event">generation</a> of an entity always
-<a>precedes</a> any of its <a title="entity invalidation event">invalidation</a>.
-</div>
-
-
-<p>The mere existence of an activity entails some <a>event</a> ordering in the world, since an <a>activity start event</a> always <a>precedes</a> the corresponding <a>activity end
+<p>The mere existence of an activity entails some <a>event</a> ordering, since an <a>activity start event</a> always <a>precedes</a> the corresponding <a>activity end
 event</a>.  This is
 illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (a) and  expressed by constraint <a href="#start-precedes-end">start-precedes-end</a>.</p> 
 
 <div class='interpretation' id='start-precedes-end'> The following ordering constraint holds for any activity: the
 <a title="activity start event">start event</a> <a>precedes</a> the <a title="activity end event">end event</a>.</div> 
 
-<p> A usage and a generation for a given entity implies ordering of <a title="event">events</a> in the world, since the <a title="entity generation
+<p> A usage and a generation for a given entity implies ordering of <a title="event">events</a>, since the <a title="entity generation
 event">generation event</a> had to precede the <a title="entity usage event">usage event</a>. This is
 illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (b) and  expressed by constraint <a href="#generation-precedes-usage">generation-precedes-usage</a>.</p>
 
@@ -1241,7 +1235,18 @@ illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (b
 <a>precedes</a> any of its <a title="entity usage event">usages</a>.
 </div>
 
-<p>A usage implies ordering of <a title="event">events</a> in the world, since the <a title="entity usage event">usage event</a> had to occur during the associated activity. This is
+
+<p>Invalidation is defined at the event at which an entity ceases to exist as such.   All usages of an entity precede its invalidation, which is captured by constraint <a href="#usage-precedes-invalidation">usage-precedes-invalidation</a> (without any explicit graphical representation).</p> 
+
+<div class='interpretation' id='usage-precedes-invalidation'>For any entity, the following ordering constraint holds: any <a title="entity usage event">usage</a> of an entity always
+<a>precedes</a> its <a title="entity invalidation event">invalidation</a>.
+</div>
+
+<p>By transitivity with <a href="#generation-precedes-usage">generation-precedes-usage</a>, generation of an entity precedes its invalidation. </p>
+
+
+
+<p>A usage implies ordering of <a title="event">events</a>, since the <a title="entity usage event">usage event</a> had to occur during the associated activity. This is
 illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (c) and  expressed by constraint <a href="#usage-within-activity">usage-within-activity</a>.</p>
 
 <div class='interpretation' id='usage-within-activity'>Given an activity with identifier <span class="name">a</span>, an entity with identifier <span class="name">e</span>, a set
@@ -1253,7 +1258,7 @@ activity denoted by <span class="name">a</span> and <a>follows</a> its <a title=
 
 
 
-<p>A generation implies ordering of <a title="event">events</a> in the world, since the <a title="entity generation event">generation event</a> had to occur during the associated activity. This is
+<p>A generation implies ordering of <a title="event">events</a>, since the <a title="entity generation event">generation event</a> had to occur during the associated activity. This is
 illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (d) and  expressed by constraint <a href="#generation-within-activity">generation-within-activity</a>.</p> 
 
 <div class='interpretation' id='generation-within-activity'>Given an activity with identifier <span class="name">a</span>, an entity with identifier <span class="name">e</span>, a set
@@ -1304,8 +1309,8 @@ and <span class="name">e2</span>, as opposed to derivation where usage is known,
 which implies ordering ordering between the usage of <span class="name">e1</span> and
 generation of <span class="name">e2</span>.  </p>
 
-<p> Information flow ordering between two activities <span class="name">a1</span> and <span class="name">a2</span> also implies ordering of <a
-title="event">events</a> in the world, since some entity must have been generated by the former and used by the later, which implies that the start event of  <span class="name">a1</span>
+<p>Communication between two activities <span class="name">a1</span> and <span class="name">a2</span> also implies ordering of <a
+title="event">events</a>, since some entity must have been generated by the former and used by the latter, which implies that the start event of  <span class="name">a1</span>
 cannot follow the end event of  <span class="name">a2</span>. This is
 illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (g) and  expressed by constraint <a href="#wasInformedBy-ordering">wasInformedBy-ordering</a>.</p>
 
@@ -1317,8 +1322,8 @@ the <a title="activity start event">start event</a> of the activity denoted by <
 the activity denoted by <span class="name">a2</span>.
 </div>
 
-<p>Control flow ordering  between two activities <span class="name">a1</span> and <span class="name">a2</span> also implies ordering of <a
-title="event">events</a> in the world, since  <span class="name">a1</span> must have been active before   <span class="name">a2</span> started. This is
+<p>Start of <span class="name">a2</span> by activity <span class="name">a1</span> also implies ordering of <a
+title="event">events</a>, since  <span class="name">a1</span> must have been active before   <span class="name">a2</span> started. This is
 illustrated by Subfigure <a href="#constraint-summary">constraint-summary</a> (h) and  expressed by constraint <a href="#wasStartedBy-ordering">wasStartedBy-ordering</a>.</p>
 
 
@@ -1328,10 +1333,6 @@ class="name">wasStartedBy(a2,a1)</span>
  holds, <span class='conditional'>then</span> the following ordering constraint holds: the
 <a title="activity start event">start</a> event of the activity denoted by <span class="name">a1</span> <a>precedes</a> the <a title="activity start event">start event</a> of
 the activity denoted by <span class="name">a2</span>.
-</div>
-
-<div class='issue'>In the following, we assume that we can talk about the end of an entity (or agent)
-For this, we use the term 'invalidation' This is <a href="http://www.w3.org/2011/prov/track/issues/204">ISSUE-204</a>.
 </div>
 
 
@@ -1345,24 +1346,36 @@ For this, we use the term 'invalidation' This is <a href="http://www.w3.org/2011
 </div>
 
 
-<p>An agent that started an activity must exist when the activity starts.
+<p>A trigger of an activity must exist when the activity starts.
 This is
 illustrated by Subfigure <a href="#constraint-summary2">constraint-summary2</a> (a) and  expressed by constraint <a href="#wasStartedByAgent-ordering">wasStartedByAgent-ordering</a>.</p>
 
 
 <div class='interpretation' id='wasStartedByAgent-ordering'>
-Given an activity denoted by <span class="name">a</span> and an agent denoted by   <span class="name">ag</span>, <span class='conditional'>if</span>  <span
-class="name">wasStartedBy(a,ag)</span>
+Given an activity denoted by <span class="name">a</span> and an entity denoted by   <span class="name">e</span>, <span class='conditional'>if</span>  <span
+class="name">wasStartedBy(a,e)</span>
  holds, <span class='conditional'>then</span> the following ordering constraints hold: the
-<a title="activity start event">start</a> event of the activity  denoted by <span class="name">a</span> <a>follows</a> the <a title="entity generation event">generation event</a> for agent denoted by <span class="name">ag</span>, and
+<a title="activity start event">start</a> event of the activity  denoted by <span class="name">a</span> <a>follows</a> the <a title="entity generation event">generation event</a> for entity <span class="name">e</span>, and
 <a>precedes</a> the invalidation event of 
-the same agent.
+the same entity.
+</div>
+
+<p> A similar constraints exists for the trigger of activity end, illustrated by Subfigure <a href="#constraint-summary2">constraint-summary2</a> (b).</p>
+
+
+<div class='interpretation' id='wasEndedByAgent-ordering'>
+Given an activity denoted by <span class="name">a</span> and an entity denoted by   <span class="name">e</span>, <span class='conditional'>if</span>  <span
+class="name">wasEndedBy(a,e)</span>
+ holds, <span class='conditional'>then</span> the following ordering constraints hold: the
+<a title="activity end event">end</a> event of the activity  denoted by <span class="name">a</span> <a>follows</a> the <a title="entity generation event">generation event</a> for entity <span class="name">e</span>, and
+<a>precedes</a> the invalidation event of 
+the same entity.
 </div>
 
 
-<p>An activity that was associated with an agent must have some overlap with the agent. The agent may be generated, or may only become associated with the activity, after its start: so, the agent is required to exist before the activity end. Likewise, the agent may be destructed, or may terminate its association with the activity, before the activity end: hence, the agent invalidation is required to happen after the activity start.
+<p>An activity that was associated with an agent must have some overlap with the agent. The agent may be generated, or may only become associated with the activity, after the activity start: so, the agent is required to exist before the activity end. Likewise, the agent may be destructed, or may terminate its association with the activity, before the activity end: hence, the agent invalidation is required to happen after the activity start.
 This is
-illustrated by Subfigure <a href="#constraint-summary2">constraint-summary2</a> (b) and  expressed by constraint <a href="#wasAssociatedWith-ordering">wasAssociatedWith-ordering</a>.</p>
+illustrated by Subfigure <a href="#constraint-summary2">constraint-summary2</a> (c) and  expressed by constraint <a href="#wasAssociatedWith-ordering">wasAssociatedWith-ordering</a>.</p>
 
 
 <div class='interpretation' id='wasAssociatedWith-ordering'>
@@ -1376,21 +1389,37 @@ the agent denoted by <span class="name">ag</span>, and
 <a>precedes</a> the activity <a title="activity end event">end</a> event.
 </div>
 
+
+<p>An entity that was attributed to an agent must have some overlap with the agent. The agent may be generated, or may only become attributed with the activity, after its generation: so, the agent is required to exist before the entity invalidation. Likewise, the agent may be destructed, or the entity may no longer be attributed to the agent, before the entity invalidation: hence, the agent invalidation is required to happen after the entity generation.
+This is
+illustrated by Subfigure <a href="#constraint-summary2">constraint-summary2</a> (d) and  expressed by constraint <a href="#wasAttributedWith-ordering">wasAttributedWith-ordering</a>.</p>
+
+
+
+ 
+<div class='interpretation' id='wasAttributedWith-ordering'>
+Given an entity denoted by <span class="name">e</span> and an agent denoted by   <span class="name">ag</span>, <span class='conditional'>if</span> <span
+class="name">wasAttributedWith(e,ag)</span>
+ holds, <span class='conditional'>then</span> the following ordering constraints hold: the
+<a title="entity generation event">generation</a> event of the entity  denoted by <span class="name">e</span>
+precedes the invalidation event of 
+the agent denoted by <span class="name">ag</span>, and 
+ the <a title="entity generation event">generation event</a> for agent denoted by <span class="name">ag</span>
+<a>precedes</a> the entity <a title="entity invalidation event">invalidation</a> event.
+</div>
+
+<p>Finally, for responsibility, two agents need to have some overlap.</p>
+
+
 <div class='interpretation' id='actedOnBehalfOf-ordering'>
-TODO
-</div>
-
-
-<div class="issue">
-For completeness, we should define ordering constraint for wasAssociatedWith and actedOnBehalfOf.
-For wasAssociatedWith(a,ag), it feels that ag must have some overlap with a. 
-For actedOnBehalfOf(ag1,ag2,a), it seem that ag2 should have existed before the overlap between ag1 and a. This is <a href="http://www.w3.org/2011/prov/track/issues/221">ISSUE-221</a>.
-</div>
-
-
-<div class="issue">
-It is suggested that a stronger name for wasAssociatedWith should be adopted.
-This is <a href="http://www.w3.org/2011/prov/track/issues/182">ISSUE-182</a>.
+Given two agents <span class="name">ag1</span> and <span class="name">ag2</span>, <span class='conditional'>if</span> <span
+class="name">actedOnBehalfOf(ag2,ag1)</span>
+ holds, <span class='conditional'>then</span> the following ordering constraints hold: the
+<a title="entity generation event">generation</a> event of the agent  denoted by <span class="name">ag2</span>
+precedes the invalidation event of 
+agent <span class="name">ag1</span>, and 
+ the <a title="entity generation event">generation event</a> for agent denoted by <span class="name">ag1</span>
+<a>precedes</a>  <a title="entity invalidation event">invalidation</a> event for <span class="name">ag2</span>.
 </div>
 
 </section>
