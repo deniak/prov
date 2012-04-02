@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/ba195f6fa1bb/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/92848adfb4f0/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -171,8 +171,8 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-specialization">   ' + 
-'An entity is a <dfn id="concept-specialization">specialization</dfn> of another if they both refer to some common thing ' + 
-'but the former is a more constrained entity than the latter. The common thing does not need to be identified. ' + 
+'An entity is a <dfn id="concept-specialization">specialization</dfn> of another if they are both interpreted as some common thing ' + 
+'but the former is a more constrained entity than the latter. The common thing and the interpretation do not need to be identified. ' + 
 '</span>  ' + 
 ' ' + 
 '<span class="glossary" id="glossary-qualifiedName">   ' + 
