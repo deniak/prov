@@ -154,15 +154,15 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-insertion"> ' + 
-' <dfn id="concept-insertion">Insertion</dfn> is a derivation that transforms a collection into another, by insertion of one or more key-value pairs. ' + 
+' <dfn id="concept-insertion">Insertion</dfn> is a derivation that transforms a collection into another, by insertion of one or more key-entity pairs. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-removal"> ' + 
-' <dfn id="concept-removal">Removal</dfn> is a derivation that transforms a collection into another, by removing one or more key-value pairs. ' + 
+' <dfn id="concept-removal">Removal</dfn> is a derivation that transforms a collection into another, by removing one or more key-entity pairs. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-membership"> ' + 
-'<dfn id="concept-membership">Membership</dfn> is the belonging of a key-value pair to collection. ' + 
+'<dfn id="concept-membership">Membership</dfn> is the belonging of a key-entity pair to collection. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-alternate">   ' + 
