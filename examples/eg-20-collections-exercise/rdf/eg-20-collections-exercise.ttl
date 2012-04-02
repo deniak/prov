@@ -8,6 +8,7 @@
 @prefix void:    <http://rdfs.org/ns/void#> .
 @prefix foaf:    <http://xmlns.com/foaf/0.1/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix ex:      <http://example.com/>
 @prefix :        <http://dvcs.w3.org/hg/prov/raw-file/tip/examples/eg-20-collections-exercise/rdf/eg-20-collections-exercise.ttl#> .
 
 ### already in prov, added to test OWL profile ###
@@ -52,12 +53,16 @@ prov:inserted a owl:ObjectProperty ;
     rdfs:domain prov:Insertion ;
     rdfs:range prov:KeyValuePair .
 
-prov:value a owl:ObjectProperty ;
+prov:value a owl:ObjectProperty, owl:FunctionalProperty ;
     rdfs:domain prov:KeyValuePair ;
     rdfs:range prov:Entity .
 
-prov:knownMember a owl:ObjectProperty ;
+prov:knownMembership a owl:ObjectProperty ;
 	rdfs:domain prov:Collection ;
+	rdfs:range prov:Membership .
+
+prov:member a owl:ObjectProperty ;
+	rdfs:domain prov:Membership ;
 	rdfs:range prov:KeyValuePair .
 
 prov:derivedByInsertionFrom a owl:ObjectProperty ;
@@ -82,10 +87,10 @@ prov:qualifiedRemoval a owl:ObjectProperty ;
 
 ### datatype properties ###
 
-prov:key a owl:DatatypeProperty ;
+prov:key a owl:DatatypeProperty, owl:FunctionalProperty ;
    rdfs:domain prov:KeyValuePair . 
 
-prov:removed a owl:DatatypeProperty ;
+prov:removedKey a owl:DatatypeProperty ;
     rdfs:domain prov:Removal .
 
 ### examples ###
@@ -150,7 +155,7 @@ prov:removed a owl:DatatypeProperty ;
     prov:qualifiedRemoval 
    [ a prov:Removal ;
      prov:collection :c2 ;
-     prov:removed "k1"^^xsd:string, "k3"^^xsd:string 
+     prov:removedKey "k1"^^xsd:string, "k3"^^xsd:string 
    ] .  
 
 
@@ -158,13 +163,13 @@ prov:removed a owl:DatatypeProperty ;
 
 
 # memberOf(c1, {("k1", e1), ("k2", e2)} )  
-:c1 prov:knownMember
-     [ a prov:KeyValuePair;
-       prov:key "k1"^^xsd:string ;
-       prov:value :e1
-     ] ,
-     [ a prov:KeyValuePair;
+:c1 prov:knownMembership [ a prov:Membership ;
+    prov:member [ a prov:KeyValuePair;
+        prov:key "k1"^^xsd:string ;
+        prov:value :e1
+      ] , [ a prov:KeyValuePair;
         prov:key "k2"^^xsd:string ;
         prov:value :e2
-     ] .
+      ] .
+
 
