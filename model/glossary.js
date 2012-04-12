@@ -3,22 +3,19 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/6f7293364b17/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/4e1dede485bc/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
 ' ' + 
 '<div class="glossary" id="glossary-entity">   ' + 
-'An <dfn id="concept-entity">entity</dfn> is a thing one   ' + 
-' wants to provide provenance for.  For the purpose of this   ' + 
-' specification, things can be physical, digital, conceptual, or   ' + 
-' otherwise; things may be real or imaginary.   ' + 
+'An <dfn id="concept-entity">entity</dfn> is a physical, digital, conceptual, or other kind of thing; entities may be real or imaginary. ' + 
 '</div>   ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
 'An <dfn id="concept-activity">activity</dfn> ' + 
-' is something that occurs over a period of time and acts upon or with entities.  ' + 
-'This action can take multiple forms: consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities.  ' + 
+' is something that occurs over a period of time and acts upon or with entities;  ' + 
+'it may include consuming, processing, transforming, modifying, relocating, using, generating, or being associated with entities.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-agent">   ' + 
@@ -105,6 +102,9 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-annotation"> ' + 
 'An <dfn id="concept-annotation">annotation</dfn> is a link between something that is identifiable and a note referred to by its identifier.</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-note"> ' + 
+'A <dfn id="concept-note">note</dfn> is an identified set of application-specific attribute-value pairs.</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-quotation">   ' + 
