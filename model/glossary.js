@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/4e1dede485bc/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/ac1c7030a736/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -24,7 +24,7 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
 '<dfn id="concept-generation">Generation</dfn> is the completion of production of a new entity by an activity. ' + 
-' This entity becomes available for usage after this generation. This entity did not exist before generation. ' + 
+'This entity did not exist before generation and becomes available for usage after this generation. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-usage">   ' + 
