@@ -19,7 +19,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-agent">   ' + 
-'An <dfn id="concept-agent">agent</dfn> is a type of entity that bears some form of responsibility for an activity taking place. ' + 
+'An <dfn id="concept-agent">agent</dfn> is something that bears some form of responsibility for an activity taking place. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
