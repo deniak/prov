@@ -28,8 +28,8 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-usage">   ' + 
-'<dfn id="concept-usage">Usage</dfn> is the beginning of consumption of an entity by an activity. ' + 
-'Before usage, the activity had not begun to consume or use this entity and could not have been affected by the entity. ' + 
+'<dfn id="concept-usage">Usage</dfn> is the beginning of utilizing an entity by an activity. ' + 
+'Before usage, the activity had not begun to utilize this entity and could not have been affected by the entity. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-derivation">   ' + 
