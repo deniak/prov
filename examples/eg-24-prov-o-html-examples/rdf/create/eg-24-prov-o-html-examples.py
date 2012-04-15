@@ -31,10 +31,10 @@ defaultExample = '''@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 # TODO
 '''
 
-def handle(term):
+def handle(term,pre):
    qname = term.split('#')
    if qname[0] == 'http://www.w3.org/ns/prov':
-      fileName = 'rdf/'+qname[1]+'.ttl'
+      fileName = 'rdf/'+pre+qname[1]+'.ttl'
       if os.path.exists(fileName):
          print fileName + ': exists. Not modifying.'
       else:
@@ -44,8 +44,8 @@ def handle(term):
          example.close()
    
 for owlClass in Classes.all():
-   handle(owlClass.subject)
+   handle(owlClass.subject,'class_')
 for owlProperty in DatatypeProperties.all():
-   handle(owlProperty.subject)
+   handle(owlProperty.subject,'property_')
 for owlProperty in ObjectProperties.all():
-   handle(owlProperty.subject)
+   handle(owlProperty.subject,'property_')
