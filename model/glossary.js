@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/31816209cab0/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/22e94d82afe8/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -197,4 +197,10 @@ glossary_string=
 '<span class="glossary" id="glossary-organization">   ' + 
 'Agents of type <dfn id="concept-organization" title="organization">Organization</dfn>  are social or legal institutions such as companies, societies, etc. ' + 
 '</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-invalidation">   ' + 
+'<dfn id="concept-invalidation">Invalidation</dfn> ' + 
+'is the start of the destruction, cessation, or expiry of an existing entity by an activity. ' + 
+'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation</span> ' + 
 ' ' ;
