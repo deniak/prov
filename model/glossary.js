@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/31816209cab0/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/22e94d82afe8/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -49,6 +49,10 @@ glossary_string=
 '<span class="glossary" id="glossary-empty-collection">   ' + 
 'An <dfn id="concept-empty-collection">empty collection</dfn> is a collection without member.  ' + 
 '</span> ' + 
+' ' +
+'<span class="glossary" id="glossary-dictionary">  ' +
+'A <dfn id="concept-dictionary">dictionary</dfn> is a collection whose members are indexed by a key. '+
+'</span>' +
 ' ' + 
 '<span class="glossary" id="glossary-account">   ' + 
 'An <dfn id="concept-account">account</dfn> is an entity that contains a bundle of provenance descriptions.  ' + 
@@ -152,8 +156,8 @@ glossary_string=
 '</span> ' + 
 '</html> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-traceability">   ' + 
-'<dfn id="concept-traceability">Traceability</dfn> is the ability to link back an entity to another by means of derivation or responsibility relations, possibly repeatedly traversed. ' + 
+'<span class="glossary" id="glossary-trace">   ' + 
+'<dfn id="concept-trace">Trace</dfn> is the ability to link back an entity to another by means of derivation or responsibility relations, possibly repeatedly traversed. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
@@ -197,4 +201,10 @@ glossary_string=
 '<span class="glossary" id="glossary-organization">   ' + 
 'Agents of type <dfn id="concept-organization" title="organization">Organization</dfn>  are social or legal institutions such as companies, societies, etc. ' + 
 '</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-invalidation">   ' + 
+'<dfn id="concept-invalidation">Invalidation</dfn> ' + 
+'is the start of the destruction, cessation, or expiry of an existing entity by an activity. ' + 
+'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation</span> ' + 
 ' ' ;
