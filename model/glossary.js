@@ -49,6 +49,10 @@ glossary_string=
 '<span class="glossary" id="glossary-empty-collection">   ' + 
 'An <dfn id="concept-empty-collection">empty collection</dfn> is a collection without member.  ' + 
 '</span> ' + 
+' ' +
+'<span class="glossary" id="glossary-dictionary">  ' +
+'A <dfn id="concept-dictionary">dictionary</dfn> is a collection whose members are indexed by a key. '+
+'</span>' +
 ' ' + 
 '<span class="glossary" id="glossary-account">   ' + 
 'An <dfn id="concept-account">account</dfn> is an entity that contains a bundle of provenance descriptions.  ' + 
