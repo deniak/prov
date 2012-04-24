@@ -206,5 +206,5 @@ glossary_string=
 '<span class="glossary" id="glossary-invalidation">   ' + 
 '<dfn id="concept-invalidation">Invalidation</dfn> ' + 
 'is the start of the destruction, cessation, or expiry of an existing entity by an activity. ' + 
-'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation</span> ' + 
+'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
 ' ' ;
