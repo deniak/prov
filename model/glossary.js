@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/22e94d82afe8/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/ab4cf511cae8/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -46,14 +46,17 @@ glossary_string=
 'A <dfn id="concept-collection">collection</dfn> is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be <dfn>member of</dfn> the collections.  ' + 
 '</span> ' + 
 ' ' + 
+' ' + 
 '<span class="glossary" id="glossary-empty-collection">   ' + 
 'An <dfn id="concept-empty-collection">empty collection</dfn> is a collection without member.  ' + 
 '</span> ' + 
-' ' +
-'<span class="glossary" id="glossary-dictionary">  ' +
-'A <dfn id="concept-dictionary">dictionary</dfn> is a collection whose members are indexed by keys. '+
-'</span>' +
 ' ' + 
+'<span class="glossary" id="glossary-dictionary">   ' + 
+'A <dfn id="concept-dictionary">dictionary</dfn> is a collection whose members are indexed by keys.  ' + 
+'</span> ' + 
+' ' + 
+' ' + 
+'<!-- to disappear ??? ---> ' + 
 '<span class="glossary" id="glossary-account">   ' + 
 'An <dfn id="concept-account">account</dfn> is an entity that contains a bundle of provenance descriptions.  ' + 
 '</span> ' + 
@@ -207,4 +210,9 @@ glossary_string=
 '<dfn id="concept-invalidation">Invalidation</dfn> ' + 
 'is the start of the destruction, cessation, or expiry of an existing entity by an activity. ' + 
 'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-bundle">   ' + 
+'A <dfn id="concept-bundle">bundle</dfn> is a set of provenance descriptions. A named bundle has an identifier that identifies a unique set of descriptions.    ' + 
+'</span> ' + 
 ' ' ;
