@@ -215,4 +215,8 @@ glossary_string=
 '<span class="glossary" id="glossary-bundle">   ' + 
 'A <dfn id="concept-bundle">bundle</dfn> is a set of provenance descriptions. A named bundle has an identifier that identifies a unique set of descriptions.    ' + 
 '</span> ' + 
+' ' +
+'<span class="glossary" id="glossary-provenance-locator">  ' +
+'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or a URI where provenance can be found. It can further identify a bundle within provenance descriptions can be found.   ' +
+'</span>' +
 ' ' ;
