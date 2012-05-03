@@ -217,6 +217,6 @@ glossary_string=
 '</span> ' + 
 ' ' +
 '<span class="glossary" id="glossary-provenance-locator">  ' +
-'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or a URI where provenance can be found. It can further identify a bundle within provenance descriptions can be found.   ' +
+'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or may consist of a URI where provenance can be found. It can further identify a bundle within which provenance descriptions can be found.   ' +
 '</span>' +
 ' ' ;
