@@ -121,7 +121,7 @@ glossary_string=
 '<span class="glossary" id="glossary-quotation">   ' + 
 'A <dfn id="concept-quotation">quotation</dfn> ' + 
 ' is the repeat of (some or all of) an entity, such as text or image, by ' + 
-'someone other than its original author.  ' + 
+'someone who may or may not be its original author.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-original-source">   ' + 
