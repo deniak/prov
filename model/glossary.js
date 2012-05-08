@@ -3,13 +3,13 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/ab4cf511cae8/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/0edfb676dec8/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
 ' ' + 
 '<div class="glossary" id="glossary-entity">   ' + 
-'An <dfn id="concept-entity">entity</dfn> is a physical, digital, conceptual, or other kind of thing; entities may be real or imaginary. ' + 
+'An <dfn id="concept-entity">entity</dfn> is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. ' + 
 '</div>   ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
@@ -121,7 +121,7 @@ glossary_string=
 '<span class="glossary" id="glossary-quotation">   ' + 
 'A <dfn id="concept-quotation">quotation</dfn> ' + 
 ' is the repeat of (some or all of) an entity, such as text or image, by ' + 
-'someone who may or may not be its original author.  ' + 
+'someone who may or may not be its original author. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-original-source">   ' + 
@@ -177,13 +177,11 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-alternate">   ' + 
-'An entity is <dfn id="concept-alternate">alternate</dfn> of another if they are both a specialization of some common entity. ' + 
-'The common entity does not need to be identified. ' + 
+'Two <dfn id="concept-alternate">alternate</dfn> entities present aspects of the same thing. These aspects may be the same or different, and the alternate entities may or may not overlap in time.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-specialization">   ' + 
-'An entity is a <dfn id="concept-specialization">specialization</dfn> of another if they refer to some common thing ' + 
-'but the former is a more constrained entity than the latter. The common thing does not need to be identified. ' + 
+'An entity that is a <dfn id="concept-specialization">specialization</dfn> of another shares all aspects of the latter, and additionally presents more specific aspects of the same thing as the latter. In particular, the lifetime of the specialized entity contains that of any specialization.  ' + 
 '</span>  ' + 
 ' ' + 
 '<span class="glossary" id="glossary-qualifiedName">   ' + 
@@ -215,8 +213,8 @@ glossary_string=
 '<span class="glossary" id="glossary-bundle">   ' + 
 'A <dfn id="concept-bundle">bundle</dfn> is a set of provenance descriptions. A named bundle has an identifier that identifies a unique set of descriptions.    ' + 
 '</span> ' + 
-' ' +
-'<span class="glossary" id="glossary-provenance-locator">  ' +
-'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or may consist of a URI where provenance can be found. It can further identify a bundle within which provenance descriptions can be found.   ' +
-'</span>' +
+' ' + 
+'<span class="glossary" id="glossary-provenance-locator">   ' + 
+'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or may consist of a URI where provenance descriptions can be found. It can further identify a bundle within which provenance descriptions can be found.    ' + 
+'</span> ' + 
 ' ' ;
