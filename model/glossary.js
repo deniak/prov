@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/0edfb676dec8/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/62b51f0d8a50/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -210,8 +210,12 @@ glossary_string=
 'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
 ' ' + 
 ' ' + 
-'<span class="glossary" id="glossary-bundle">   ' + 
-'A <dfn id="concept-bundle">bundle</dfn> is a set of provenance descriptions. A named bundle has an identifier that identifies a unique set of descriptions.    ' + 
+'<span class="glossary" id="glossary-bundle"> ' + 
+'A <dfn id="concept-bundle">bundle</dfn> is a set of provenance ' + 
+'descriptions and an entity to allow provenance of provenance to be ' + 
+'expressed. In contrast to an anonymous bundle, a named bundle has an ' + 
+'identifier that is intended to identify a set of descriptions ' + 
+'uniquely. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance-locator">   ' + 
