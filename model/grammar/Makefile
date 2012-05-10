@@ -21,6 +21,12 @@ html:
 	export QUERY_STRING="uploads/prov_n_LL/lang=perl&markup=html"; cd yack; PERL5LIB=perl/modules perl/modules/W3C/Grammar/bin/yacker DEBUG 10
 
 
+do.ll.html:
+	echo "<!DOCTYPE table [<!ENTITY nbsp   \"&#160;\">]> " > ll.html
+	cat yack/prov-n-LL.bnf.html >> ll.html
+	xpath ll.html .//a[@id]/../../..
+	xpath ll.html .//a/@id
+	xpath ll.html .//a[@id \<\> "term-prov_n_LL-PASSED_TOKENS"]/@id
 
 
 run1:
