@@ -1,6 +1,10 @@
 
-go.provn:
+lr.provn:
 	cd yack; PERL5LIB=perl/modules perl/modules/W3C/Grammar/bin/yacker -stubs -short -lang perl -o prov_n prov-n.bnf 
+	cd yack; $(MAKE)
+
+ll.provn:
+	cd yack; PERL5LIB=perl/modules perl/modules/W3C/Grammar/bin/yacker -stubs -short -lang perl -o prov_n_LL prov-n-LL.bnf 
 	cd yack; $(MAKE)
 
 man.provn:
