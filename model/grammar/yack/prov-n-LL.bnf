@@ -1,0 +1,196 @@
+ 
+[2] bundle ::= "bundle" namespaceDeclarations? expression* (namedBundle namedBundle*)? "endBundle"
+
+[3] namedBundle ::= "bundle" identifier (namespaceDeclarations)? (expression)* "endBundle"
+
+[4] namespaceDeclarations ::=  (defaultNamespaceDeclaration | namespaceDeclaration) namespaceDeclaration*
+
+[5] namespaceDeclaration ::= "prefix" QNAME namespace
+
+[6] namespace ::= IRI_REF
+
+[7] defaultNamespaceDeclaration ::=     "default" IRI_REF
+
+[10] expression::=
+        (   
+
+           entityExpression | activityExpression | generationExpression  | usageExpression
+         | startExpression | endExpression | invalidationExpression | communicationExpression | startByActivityExpression
+        | agentExpression |  associationExpression | attributionExpression | responsibilityExpression
+        | derivationExpression | tracedToExpression | hadOriginalSourceExpression | quotationExpression | revisionExpression
+        | alternateExpression | specializationExpression
+        )
+
+
+[11] entityExpression::=	"entity" "(" identifier optionalAttributeValuePairs ")"
+
+[12] activityExpression::=	"activity" "(" identifier ("," timeOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
+
+generationExpression::=	"wasGeneratedBy" "(" optionalIdentifier identifier ("," identifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
+
+
+timeOrMarker::=(timeZZ | "-")
+
+identifierOrMarker::=(identifier | "-")
+
+optionalIdentifier::=(identifierOrMarker ";")?
+
+usageExpression::=	"used" "(" optionalIdentifier  identifier "," identifier ("," timeOrMarker)? optionalAttributeValuePairs ")"
+
+startExpression::=	"wasStartedBy" "(" optionalIdentifier identifier ("," identifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
+
+
+
+
+endExpression::=	"wasEndedBy" "(" optionalIdentifier identifier ("," identifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
+
+
+invalidationExpression::=	"wasInvalidatedBy" "(" optionalIdentifier identifier ("," identifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
+
+
+
+communicationExpression::=	"wasInformedBy" "(" optionalIdentifier identifier "," identifier optionalAttributeValuePairs ")"
+
+
+startByActivityExpression::=	"wasStartedByActivity" "(" optionalIdentifier identifier "," identifier optionalAttributeValuePairs ")"
+
+
+agentExpression::=	"agent" "(" identifier optionalAttributeValuePairs	")" 
+
+attributionExpression::=	"wasAttributedTo" "("  optionalIdentifier identifier "," identifier optionalAttributeValuePairs ")"
+
+associationExpression::=	"wasAssociatedWith" "("  optionalIdentifier identifier "," identifierOrMarker ("," identifierOrMarker)? optionalAttributeValuePairs ")"
+
+
+responsibilityExpression::=	"actedOnBehalfOf" "("   optionalIdentifier identifier "," identifier (","  identifierOrMarker)? optionalAttributeValuePairs ")"
+
+
+
+derivationExpression::=	"wasDerivedFrom" "(" optionalIdentifier identifier "," identifier ("," identifierOrMarker "," identifierOrMarker "," identifierOrMarker )?	optionalAttributeValuePairs ")"
+
+
+
+revisionExpression::=	"wasRevisionOf" "("  optionalIdentifier identifier "," identifier ("," identifierOrMarker "," identifierOrMarker "," identifierOrMarker )?	optionalAttributeValuePairs ")"
+
+
+
+quotationExpression::=	"wasQuotedFrom" "("  optionalIdentifier identifier "," identifier ("," identifierOrMarker "," identifierOrMarker "," identifierOrMarker )?	optionalAttributeValuePairs ")"
+
+
+hadOriginalSourceExpression::=	"hadOriginalSource" "("  optionalIdentifier identifier "," identifier ("," identifierOrMarker "," identifierOrMarker "," identifierOrMarker )?	optionalAttributeValuePairs ")"
+
+
+tracedToExpression::=	"tracedTo" "("  optionalIdentifier identifier "," identifier optionalAttributeValuePairs ')'
+
+alternateExpression::=	"alternateOf" "("  identifier "," identifier ")"
+
+specializationExpression::=	"specializationOf" "("  identifier "," identifier ")"
+
+
+optionalAttributeValuePairs::= ("," "[" attributeValuePairs "]")?
+
+identifier ::=QNAME
+attribute ::=QNAME
+attributeValuePairs::=      (  | attributeValuePair ( "," attributeValuePair )* )
+
+attributeValuePair::= attribute '='  literal
+
+
+timeZZ::= ISODATETIME
+
+
+
+
+
+
+
+
+
+
+
+
+
+[13] literal ::= StringLiteral | INTLITERAL | StringLiteral "%%" datatype
+
+datatype::= IRI_REF | QNAME
+
+ 
+[66s] StringLiteral ::= STRING_LITERAL
+
+
+
+
+@terminals
+QNAME::= (PN_PREFIX ":")? PN_LOCAL | PN_PREFIX ":"
+
+PREFX::=  PN_PREFIX
+DIGIT::=[0-9]
+ISODATETIME::=  DIGIT DIGIT DIGIT DIGIT "-" DIGIT DIGIT "-" DIGIT DIGIT "T" DIGIT DIGIT ":" DIGIT DIGIT ":" DIGIT DIGIT ("." DIGIT (DIGIT DIGIT?)?)? ("Z" | TIMEZONEOFFSET)?
+
+TIMEZONEOFFSET::= ("+" | "-") DIGIT DIGIT ":" DIGIT DIGIT;
+
+
+
+ 
+[18] PREFIX ::= "@prefix" 
+
+[70s] IRI_REF ::= "<" ( [^<>\"{}|^`\\] - [#x00-#x20] | UCHAR )* ">" 
+ 
+ 
+INTLITERAL::= '-'? DIGIT+
+
+ 
+ 
+[149s] STRING_LITERAL ::= '"' ( ( [^#x22#x5C#xA#xD]) | ECHAR | UCHAR )* '"' 
+
+
+ 
+[19] UCHAR ::= ( "\\u" HEX HEX HEX HEX ) 
+ | ( "\\U" HEX HEX HEX HEX HEX HEX HEX HEX ) 
+
+[91s] ECHAR ::= "\\" [tbnrf\\\"'] 
+ 
+[92s] NIL ::= "(" (WS)* ")" 
+ 
+[93s] WS ::= " " 
+ | "\t" 
+ | "\r" 
+ | "\n" 
+[94s] ANON ::= "[" (WS)* "]" 
+ 
+[95s] PN_CHARS_BASE ::= [A-Z] 
+ | [a-z] 
+ | [#00C0-#00D6] 
+ | [#00D8-#00F6] 
+ | [#00F8-#02FF] 
+ | [#0370-#037D] 
+ | [#037F-#1FFF] 
+ | [#200C-#200D] 
+ | [#2070-#218F] 
+ | [#2C00-#2FEF] 
+ | [#3001-#D7FF] 
+ | [#F900-#FDCF] 
+ | [#FDF0-#FFFD] 
+ | [#10000-#EFFFF] 
+[96s] PN_CHARS_U ::= PN_CHARS_BASE 
+ | "_" 
+[98s] PN_CHARS ::= PN_CHARS_U 
+ | "-" 
+ | [0-9] 
+ | #00B7 
+ | [#0300-#036F] 
+ | [#203F-#2040] 
+[99s] PN_PREFIX ::= PN_CHARS_BASE ( ( PN_CHARS | "." )* PN_CHARS )? 
+ 
+[100s] PN_LOCAL ::= ( PN_CHARS_U | [0-9] | PLX ) ( ( PN_CHARS | '.' | PLX )*  ( PN_CHARS | PLX ) ) ?
+
+[160s] PLX ::= PERCENT | PN_LOCAL_ESC
+
+[161s] PERCENT ::= '%' HEX HEX
+
+[162s] HEX ::= [0-9] | [A-F] | [a-f]
+
+[163s] PN_LOCAL_ESC ::= '\\' ( '_' | '~' | '.' | '-' | '!' | '$' | '&' | "'" | '(' | ')' | '*' | '+' | ',' | ';' | '=' | ':' | '/' | '?' | '#' | '@' | '%' )
+ 
+@pass ::= [ \t\r\n]+ 
+ | "#" [^\r\n]* 

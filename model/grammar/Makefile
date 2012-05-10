@@ -20,4 +20,8 @@ run1:
 	cd yack; perl -Mprov_n -e test < sample2.in 3> sample2.trace
 
 
+run2:
+	cd yack; perl -Mprov_n -e test < sample3.in 3> sample3.trace
+
+
 
