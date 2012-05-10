@@ -1,4 +1,4 @@
-PARSERS = prov_n.pm
+PARSERS = prov_n_LL.pm
 
 parsers: $(PARSERS)
 
