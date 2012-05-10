@@ -24,7 +24,8 @@
 
 [11] entityExpression::=	"entity" "(" identifier optionalAttributeValuePairs ")"
 
-[12] activityExpression::=	"activity" "(" identifier ("," timeOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
+[12] activityExpression::=	"activity" "(" identifier activityTimes optionalAttributeValuePairs ")"
+activityTimes::= ("," timeOrMarker "," timeOrMarker)?
 
 generationExpression::=	"wasGeneratedBy" "(" optionalIdentifier identifier ("," identifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
 
@@ -110,20 +111,14 @@ timeZZ::= ISODATETIME
 
 
 
-[13] literal ::= RDFLiteral 
- | BooleanLiteral 
+[13] literal ::= StringLiteral | INTLITERAL | StringLiteral "%%" datatype
+
+datatype::= IRI_REF | QNAME
 
  
- 
-[60s] RDFLiteral ::= String (  ( "^^" IRIref ) )? 
- 
-[65s] BooleanLiteral ::= "true" 
- | "false" 
-[66s] String ::= STRING_LITERAL
-[67s] IRIref ::= IRI_REF 
- | PrefixedName 
-[68s] PrefixedName ::= PNAME_LN 
- | PNAME_NS 
+[66s] StringLiteral ::= STRING_LITERAL
+
+
 
 
 @terminals
@@ -142,13 +137,14 @@ TIMEZONEOFFSET::= ("+" | "-") DIGIT DIGIT ":" DIGIT DIGIT;
 
 [70s] IRI_REF ::= "<" ( [^<>\"{}|^`\\] - [#x00-#x20] | UCHAR )* ">" 
  
-[71s] PNAME_NS ::= (PN_PREFIX)? ":" 
  
-[72s] PNAME_LN ::= PNAME_NS PN_LOCAL 
- 
+INTLITERAL::= '-'? DIGIT+
+
  
  
 [149s] STRING_LITERAL ::= '"' ( ( [^#x22#x5C#xA#xD]) | ECHAR | UCHAR )* '"' 
+
+
  
 [19] UCHAR ::= ( "\\u" HEX HEX HEX HEX ) 
  | ( "\\U" HEX HEX HEX HEX HEX HEX HEX HEX ) 

@@ -16,4 +16,8 @@ go.turtle:
 
 
 
+run1:
+	cd yack; perl -Mprov_n -e test < sample2.in 3> sample2.trace
+
+
 
