@@ -26,7 +26,7 @@ do.ll.html:
 	cat yack/prov-n-LL.bnf.html >> ll.html
 	xpath ll.html .//a[@id]/../../..
 	xpath ll.html .//a/@id
-	xpath ll.html .//a[@id \<\> "term-prov_n_LL-PASSED_TOKENS"]/@id
+	xpath ll.html .//a[@id == "term-prov_n_LL-PASSED_TOKENS"]/@id
 
 
 run1:
