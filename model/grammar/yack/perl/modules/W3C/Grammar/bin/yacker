@@ -36,8 +36,10 @@ my $man = 0;
 my $help = 0;
 
 if (exists $ENV{QUERY_STRING}) {
+print STDOUT "cgi";
     &cgiMode($ARGV[0] eq 'DEBUG' ? defined $ARGV[1] ? $ARGV[1] : -1 : undef);
 } else {
+print STDOUT "cli $ENV{QUERY_STRING}";
     &cliMode();
 }
 
@@ -612,6 +614,13 @@ sub cliMode {
 			my $errsStr = &W3C::Grammar::YaccParser::getMessages($errs);
 			&throw(new W3C::Util::Exception(-message => "rejected because of the following errors:\n$errsStr"));
 		    }
+
+		      print STDOUT "LUC LUC\n";
+		    my $html = &_getHtmlGrammar($g, 'html', $name);
+		    open(HTML, '>', "$file.html") || die "unable to create HTML file \"$file.html\"";
+
+		      print HTML "$html\n";
+
 	      if ($solve) {
 		  my ($random, $reference) = (0, 0);
 		  my $solution = &generateText($g, $random, $seed, $limit, $asciiWeight, $reference);
@@ -637,11 +646,6 @@ sub cliMode {
 		      print STDOUT "$list\n";
 		  }
 
-		      print STDOUT "LUC LUC\n";
-		    my $html = &_getHtmlGrammar($g, 'html', $name);
-		    open(HTML, '>', "prov_n.html") || die "unable to create HTML file \"prov_n.html\"";
-
-		      print HTML "$html\n";
 
 
 
