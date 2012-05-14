@@ -1,15 +1,4 @@
  
-[2] bundle ::= "bundle" namespaceDeclarations? expression* (namedBundle namedBundle*)? "endBundle"
-
-[3] namedBundle ::= "bundle" identifier (namespaceDeclarations)? (expression)* "endBundle"
-
-[4] namespaceDeclarations ::=  (defaultNamespaceDeclaration | namespaceDeclaration) namespaceDeclaration*
-
-[5] namespaceDeclaration ::= "prefix" QUALNAME namespace
-
-[6] namespace ::= IRI_REF
-
-[7] defaultNamespaceDeclaration ::=     "default" IRI_REF
 
 [10] expression::=
         (   
@@ -24,21 +13,22 @@
 
 [11] entityExpression::=	"entity" "(" identifier optionalAttributeValuePairs ")"
 
+optionalAttributeValuePairs::= ("," "[" attributeValuePairs "]")?
+attributeValuePairs::=      (  | attributeValuePair ( "," attributeValuePair )* )
+attributeValuePair::= attribute '='  literal
+
+
 [12] activityExpression::=	"activity" "(" identifier ("," timeOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
-
-generationExpression::=	"wasGeneratedBy" "(" optionalIdentifier eIdentifier ("," aIdentifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
-
 
 timeOrMarker::=(timeZZ | "-")
 
-identifierOrMarker::=(identifier | "-")
-eIdentifierOrMarker::=(eIdentifier | "-")
-agIdentifierOrMarker::=(agIdentifier | "-")
-aIdentifierOrMarker::=(aIdentifier | "-")
-gIdentifierOrMarker::=(gIdentifier | "-")
-uIdentifierOrMarker::=(uIdentifier | "-")
+
+generationExpression::=	"wasGeneratedBy" "(" optionalIdentifier eIdentifier ("," aIdentifierOrMarker "," timeOrMarker)? optionalAttributeValuePairs ")"
 
 optionalIdentifier::=(identifierOrMarker ";")?
+
+identifierOrMarker::=(identifier | "-")
+
 
 usageExpression::=	"used" "(" optionalIdentifier  aIdentifier "," eIdentifier ("," timeOrMarker)? optionalAttributeValuePairs ")"
 
@@ -59,7 +49,7 @@ communicationExpression::=	"wasInformedBy" "(" optionalIdentifier aIdentifier ",
 
 agentExpression::=	"agent" "(" identifier optionalAttributeValuePairs	")" 
 
-attributionExpression::=	"wasAttributedTo" "("  optionalIdentifier aIdentifier "," agIdentifier optionalAttributeValuePairs ")"
+attributionExpression::=	"wasAttributedTo" "("  optionalIdentifier eIdentifier "," agIdentifier optionalAttributeValuePairs ")"
 
 associationExpression::=	"wasAssociatedWith" "("  optionalIdentifier aIdentifier "," agIdentifierOrMarker ("," eIdentifierOrMarker)? optionalAttributeValuePairs ")"
 
@@ -89,8 +79,6 @@ alternateExpression::=	"alternateOf" "("  eIdentifier "," eIdentifier ")"
 specializationExpression::=	"specializationOf" "("  eIdentifier "," eIdentifier ")"
 
 
-optionalAttributeValuePairs::= ("," "[" attributeValuePairs "]")?
-
 eIdentifier ::=identifier
 aIdentifier ::=identifier
 agIdentifier ::=identifier
@@ -99,11 +87,18 @@ uIdentifier ::=identifier
 cIdentifier ::=identifier
 
 
-identifier ::=QUALNAME
-attribute ::=QUALNAME
-attributeValuePairs::=      (  | attributeValuePair ( "," attributeValuePair )* )
+eIdentifierOrMarker::=(eIdentifier | "-")
+aIdentifierOrMarker::=(aIdentifier | "-")
+agIdentifierOrMarker::=(agIdentifier | "-")
+gIdentifierOrMarker::=(gIdentifier | "-")
+uIdentifierOrMarker::=(uIdentifier | "-")
 
-attributeValuePair::= attribute '='  literal
+identifier ::=QUALNAME
+
+attribute ::=QUALNAME
+
+
+
 
 
 timeZZ::= ISODATETIME
@@ -120,13 +115,13 @@ timeZZ::= ISODATETIME
 
 
 
-[13] literal ::= StringLiteral | QUALNAME_LITERAL | INTLITERAL | StringLiteral "%%" datatype
+[13] literal ::=  StringLiteral "%%" datatype | StringLiteral | INTLITERAL | QUALNAME_LITERAL
 
+[66s] StringLiteral ::= STRING_LITERAL
 
 datatype::= IRI_REF | QUALNAME
 
  
-[66s] StringLiteral ::= STRING_LITERAL
 
 
 
@@ -201,7 +196,24 @@ INTLITERAL::= '-'? DIGIT+
 
 [162s] HEX ::= [0-9] | [A-F] | [a-f]
 
-[163s] PN_LOCAL_ESC ::= '\\' ( '_' | '~' | '.' | '-' | '!' | '$' | '&' | "'" | '(' | ')' | '*' | '+' | ',' | ';' | '=' | ':' | '/' | '?' | '#' | '@' | '%' )
+
+
+
+
+
+[2] bundle ::= "bundle" namespaceDeclarations? expression* (namedBundle namedBundle*)? "endBundle"
+
+[3] namedBundle ::= "bundle" identifier (namespaceDeclarations)? (expression)* "endBundle"
+[4] namespaceDeclarations ::=  (defaultNamespaceDeclaration | namespaceDeclaration) namespaceDeclaration*
+
+[5] namespaceDeclaration ::= "prefix" QUALNAME namespace
+
+[6] namespace ::= IRI_REF
+
+[7] defaultNamespaceDeclaration ::=     "default" IRI_REF
+
+
+
  
 @pass ::= [ \t\r\n]+ 
  | "#" [^\r\n]* 
