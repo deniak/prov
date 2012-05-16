@@ -8,7 +8,7 @@ make.glossary.js: glossary.html Makefile
 	@$(MAKE) OUT.JS=$(OUT.JS) documentation
 	@$(MAKE) OUT.JS=$(OUT.JS) hgGlossaryId
 	@echo "glossary_string= " >> $(OUT.JS)
-	cat $(IN.HTML) | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
+	cat $(IN.HTML) | sed -e "s/\d039/\\\'/g" | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
 	echo "' ' ;" >> $(OUT.JS)
 
 hgGlossaryId:

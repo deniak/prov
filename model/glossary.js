@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/94b161764c32/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/643d9c691afa/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -133,11 +133,11 @@ glossary_string=
 'A <dfn id="concept-revision">revision</dfn> is a derivation that revises an entity into a revised version. ' + 
 '</span> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-start">   ' + 
 '<dfn id="concept-start">Start</dfn> is when an activity is deemed to have started. ' + 
 ' The activity did not exist before its start. Any usage or generation involving an activity follows the activity\'s start. ' + 
-'A start may refer to an entity, known as <dfn id="concept-start-trigger">trigger</dfn>, that initiated the activity, or to an activity, known as <dfn id="concept-start-starter">starter</dfn>, that generated the trigger. ' +
-'</span> ' + 
+'A start may refer to an entity, known as <dfn id="concept-start-trigger">trigger</dfn>, that initiated the activity, or to an activity, known as <dfn id="concept-start-starter">starter</dfn>, that generated the trigger. ' + 
+' ' + 
+' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-end">   ' + 
 '<dfn id="concept-end">End</dfn> is when an activity is deemed to have ended. ' + 
@@ -212,9 +212,10 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-bundle"> ' + 
 'A <dfn id="concept-bundle">bundle</dfn> is a named set of provenance ' + 
-'descriptions and an entity to allow provenance of provenance to be ' + 
+'descriptions, and is itself an entity, so allowing provenance of provenance to be ' + 
 'expressed.  ' + 
 '</span> ' + 
+' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance-locator">   ' + 
 'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or may consist of a URI where provenance descriptions can be found. It can further identify a bundle within which provenance descriptions can be found.    ' + 
