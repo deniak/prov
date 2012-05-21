@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/643d9c691afa/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/850bd03c3161/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -81,6 +81,10 @@ glossary_string=
 '<span class="glossary" id="glossary-activityAssociation">   ' + 
 'An activity <dfn id="concept-activityAssociation">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
 'intended by the agent to achieve some goals in the context of this activity. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-core-association">   ' + 
+'An activity <dfn id="concept-association-core">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity.  ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
