@@ -79,7 +79,11 @@ Abstract accounts that are independent of location may be modeled using:
     rdfs:comment "prov:ActivityInvolvement provides descriptions of any binary involvement between any instance and an prov:Activity."@en ;
     rdfs:label "ActivityInvolvement" ;
     rdfs:seeAlso :activity ;
-    rdfs:subClassOf :Involvement ;
+    rdfs:subClassOf :Involvement, [
+        a owl:Restriction ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
+        owl:onProperty :hadActivity
+    ] ;
     owl:disjointWith :EntityInvolvement ;
     :category "qualified" .
 
@@ -219,7 +223,11 @@ Abstract accounts that are independent of location may be modeled using:
     rdfs:comment "prov:EntityInvolvement provides descriptions of any binary involvement between any instance and an prov:Entity."@en ;
     rdfs:label "EntityInvolvement" ;
     rdfs:seeAlso :entity ;
-    rdfs:subClassOf :Involvement ;
+    rdfs:subClassOf :Involvement, [
+        a owl:Restriction ;
+        owl:maxCardinality "0"^^xsd:nonNegativeInteger ;
+        owl:onProperty :activity
+    ] ;
     :category "qualified" .
 
 :Generation
@@ -625,11 +633,10 @@ Abstract accounts that are independent of location may be modeled using:
 
 :hadActivity
     a owl:FunctionalProperty, owl:ObjectProperty ;
-    rdfs:comment "Optional: The Activity that is part of the Involvement, which used, generated, invalidated, or was the responsibility of some Entity."@en ;
+    rdfs:comment "The _optional_ Activity of an Involvement, which used, generated, invalidated, or was the responsibility of some Entity. This property is _not_ used by ActivityInvolvement (use prov:activity instead)."@en ;
     rdfs:domain :Involvement, [
         a owl:Class ;
         owl:unionOf (:Derivation
-            :Invalidation
             :Responsibility
             :Start
         )
@@ -642,7 +649,7 @@ Abstract accounts that are independent of location may be modeled using:
 
 :hadGeneration
     a owl:FunctionalProperty, owl:ObjectProperty ;
-    rdfs:comment "The generation involving the generated entity and activity."@en ;
+    rdfs:comment "The _optional_ Generation involved in an Entity's Derivation."@en ;
     rdfs:domain :Derivation ;
     rdfs:range :Generation ;
     :category "qualified" ;
@@ -665,7 +672,7 @@ Abstract accounts that are independent of location may be modeled using:
 
 :hadPlan
     a owl:AsymmetricProperty, owl:FunctionalProperty, owl:IrreflexiveProperty, owl:ObjectProperty ;
-    rdfs:comment "The Activity performed was described by the given plan resource. Activity specifications, as referred to by plan links, are out of scope of this specification"@en ;
+    rdfs:comment "The _optional_ Plan adopted by an Agent in Association with some Activity. Plan specifications are out of the scope of this specification."@en ;
     rdfs:domain :Association ;
     rdfs:range :Plan ;
     :category "qualified" ;
@@ -674,7 +681,7 @@ Abstract accounts that are independent of location may be modeled using:
 
 :hadRole
     a owl:IrreflexiveProperty, owl:ObjectProperty ;
-    rdfs:comment "When an instance of prov:Involvement uses the prov:hadRole property to cite a prov:Role, it is providing a role for the instance referenced by the prov:entity or the prov:activity properties. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ]."@en ;
+    rdfs:comment "The _optional_ Role that an Entity assumes in the context of an Activity. For example, :baking prov:used :spoon; prov:qualified [ a prov:Usage; prov:entity :spoon; prov:hadRole roles:mixing_implement ]."@en ;
     rdfs:domain :Involvement, [
         a owl:Class ;
         owl:unionOf (:Association
@@ -692,7 +699,7 @@ Abstract accounts that are independent of location may be modeled using:
 
 :hadUsage
     a owl:FunctionalProperty, owl:ObjectProperty ;
-    rdfs:comment "The usage involving the used entity and activity."@en ;
+    rdfs:comment "The _optional_ Usage involved in an Entity's Derivation."@en ;
     rdfs:domain :Derivation ;
     rdfs:range :Usage ;
     :category "qualified" ;
