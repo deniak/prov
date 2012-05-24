@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/2828a5af0017/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/326c8c7cf6ef/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -74,8 +74,9 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-delegation">   ' + 
-'<dfn id="concept-delegation">Delegation</dfn> is the assignment of authority and responsibility to another person (normally from a manager to a subordinate) to carry out specific activities. However the person who delegated the work remains accountable for the outcome of the delegated work. ' + 
-' @luc, @zednick, I think we should also cover the case where an agent "just does it without asking" for another agent. (altruism) ' + 
+'<dfn id="concept-delegation">Delegation</dfn> is the assignment of authority to an agent ' + 
+'(by itself or by another agent) ' + 
+' to carry out a specific activity as a delegate or representative, while the agent that it represents remains accountable for the outcome of the delegated work. ' + 
 '</span> ' + 
 ' ' + 
 '<!--A <dfn title="concept-responsibility">responsibility chain</dfn> is a relation between two agents, ' + 
