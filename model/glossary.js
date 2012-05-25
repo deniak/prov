@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/45a595d80e4c/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/ddd6e33c8459/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -228,6 +228,8 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance-locator">   ' + 
-'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or may consist of a URI where provenance descriptions can be found. It can further identify a bundle within which provenance descriptions can be found.    ' + 
+'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions. ' + 
+' It can identify a bundle within which provenance descriptions can be found.    ' + 
+'  It may further identify a service, or may offer a IRI where provenance descriptions can be found. ' + 
 '</span> ' + 
 ' ' ;
