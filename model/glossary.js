@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/5900bd8af80d/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/45a595d80e4c/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -217,7 +217,7 @@ glossary_string=
 '<span class="glossary" id="glossary-invalidation">   ' + 
 '<dfn id="concept-invalidation">Invalidation</dfn> ' + 
 'is the start of the destruction, cessation, or expiry of an existing entity by an activity. ' + 
-'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
+'The entity is no longer available for use (or further invalidation) after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-bundle"> ' + 
