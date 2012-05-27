@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/5900bd8af80d/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/5b904381f4af/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -90,7 +90,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-core-association">   ' + 
-'An activity <dfn id="concept-association-core">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity.  ' + 
+'An activity <dfn id="concept-association-core" title="association-core">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity.  ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
@@ -143,10 +143,11 @@ glossary_string=
 'A <dfn id="concept-revision">revision</dfn> is a derivation that revises an entity into a revised version. ' + 
 '</span> ' + 
 ' ' + 
+'<span class="glossary" id="glossary-start">   ' + 
 '<dfn id="concept-start">Start</dfn> is when an activity is deemed to have started. ' + 
 ' The activity did not exist before its start. Any usage or generation involving an activity follows the activity\'s start. ' + 
 'A start may refer to an entity, known as <dfn id="concept-start-trigger">trigger</dfn>, that initiated the activity, or to an activity, known as <dfn id="concept-start-starter">starter</dfn>, that generated the trigger. ' + 
-' ' + 
+'</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-end">   ' + 
@@ -217,7 +218,7 @@ glossary_string=
 '<span class="glossary" id="glossary-invalidation">   ' + 
 '<dfn id="concept-invalidation">Invalidation</dfn> ' + 
 'is the start of the destruction, cessation, or expiry of an existing entity by an activity. ' + 
-'The entity is no longer available for use after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
+'The entity is no longer available for use (or further invalidation) after invalidation. Any generation or usage of an entity precedes its invalidation.</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-bundle"> ' + 
@@ -228,6 +229,8 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance-locator">   ' + 
-'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions.  It may identify a service, or may consist of a URI where provenance descriptions can be found. It can further identify a bundle within which provenance descriptions can be found.    ' + 
+'A <dfn id="concept-provenance-locator">provenance locator</dfn> is information that helps locate provenance descriptions. ' + 
+' It can identify a bundle within which provenance descriptions can be found.    ' + 
+'  It may further identify a service, or may offer a IRI where provenance descriptions can be found. ' + 
 '</span> ' + 
 ' ' ;
