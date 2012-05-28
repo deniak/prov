@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/f633498932b6/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/3cc96f394c1c/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
