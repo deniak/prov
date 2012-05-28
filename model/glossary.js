@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/585d347c1c81/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/f633498932b6/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -246,8 +246,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-role">   ' + 
-'The attribute <dfn id="concept-role" title="role"><span class="name">prov:role</span></dfn>  denotes the function of an entity with respect to an activity, in the context of a <a>usage</a>, <a>generation</a>, ' + 
-' <a>association</a>,  <a>start</a>, and  <a>end</a>. ' + 
+'A <dfn id="concept-role">role</dfn> is the function of an entity with respect to an activity, in the context of a <a>usage</a>, <a>generation</a>, <a>association</a>,  <a>start</a>, and  <a>end</a>. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
