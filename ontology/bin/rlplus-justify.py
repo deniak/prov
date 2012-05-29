@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 
-# usage: java -jar bin/profilechecker.jar ProvenanceOntology.owl OWL2RLProfile | bin/rlplus-justify.py
+# usage: java -jar bin/profilechecker.jar ProvenanceOntology.owl OWL2RLProfile 2>&1 | python bin/rlplus-justify.py
 
 import sys
 
