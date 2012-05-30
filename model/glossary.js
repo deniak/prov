@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/6bd795ec57b0/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/2c6168523386/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -74,7 +74,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-delegation">   ' + 
-'<dfn id="concept-delegation">Delegation</dfn> is the assignment of authority to an agent ' + 
+'<dfn id="concept-delegation">Delegation</dfn> is the assignment of authority and responsibility to an agent ' + 
 '(by itself or by another agent) ' + 
 ' to carry out a specific activity as a delegate or representative, while the agent it acts on behalf retains some responsibility for the outcome of the delegated work. ' + 
 '</span> ' + 
