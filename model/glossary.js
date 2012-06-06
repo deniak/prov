@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/51c9b9141a25/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/8526c8e4d8bc/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -134,8 +134,8 @@ glossary_string=
 'someone who may or may not be its original author. ' + 
 '</span> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-original-source">   ' + 
-'An <dfn id="concept-original-source">original source</dfn> refers to the ' + 
+'<span class="glossary" id="glossary-primary-source">   ' + 
+'A <dfn id="concept-primary-source">primary source</dfn> refers to the ' + 
 'source material that is closest to the person, information, period, or idea being studied. ' + 
 '</span> ' + 
 ' ' + 
