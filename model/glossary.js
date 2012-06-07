@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/65e37b32ad81/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/07654b2c1f84/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -282,6 +282,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-contextualization">   ' + 
-'Something that is a <dfn id="concept-contextualiation">contextualization</dfn> of another presents all aspects of the latter in a given context specified by descriptions found in a bundle. ' + 
+'Something that is a <dfn id="concept-contextualiation">contextualization</dfn> of another presents all aspects of the  ' + 
+'latter as per its description in a bundle, and therefore constitutes a <a>specialization</a> of the latter. ' + 
 '</span> ' + 
 ' ' ;
