@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/8526c8e4d8bc/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/65e37b32ad81/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -280,4 +280,8 @@ glossary_string=
 'A <dfn id="concept-provenance-uri">provenance-URI</dfn> is the IRI denoting some provenance information. ' + 
 '</span> ' + 
 ' ' + 
+' ' + 
+'<span class="glossary" id="glossary-contextualization">   ' + 
+'Something that is a <dfn id="concept-contextualiation">contextualization</dfn> of another presents all aspects of the latter in a given context specified by descriptions found in a bundle. ' + 
+'</span> ' + 
 ' ' ;
