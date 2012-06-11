@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/da6b72577c15/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/addd455368f2/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -292,7 +292,7 @@ glossary_string=
 '<span class="glossary" id="glossary-contextualization">   ' + 
 '<!-- Within a bundle (referred to as current bundle),--> ' + 
 'An entity that is a <dfn id="concept-contextualiation">contextualization</dfn> of another entity presents all ' + 
-'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a <a>specialization</a> of the latter entity. ' + 
+'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of <a>specialization</a> of the latter entity. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
