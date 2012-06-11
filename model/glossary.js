@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/addd455368f2/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/445f205fb03e/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -139,6 +139,14 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-primary-source">   ' + 
+'A <dfn id="concept-primary-source">primary source</dfn>  ' + 
+'for a topic refers to something produced by some agent ' + 
+'with direct experience and knowledge about the topic, at the time of ' + 
+'the topic\'s study, without benefit from hindsight. ' + 
+'</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-primary-source-old">   ' + 
 'A <dfn id="concept-primary-source">primary source</dfn> refers to the ' + 
 'source material that is closest to the person, information, period, or idea being studied. ' + 
 '</span> ' + 
