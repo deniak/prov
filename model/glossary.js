@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/63f614d8b265/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/da6b72577c15/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -48,7 +48,11 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-empty-dictionary">   ' + 
-'An <dfn id="concept-empty-dictionary">empty dictionary</dfn> is a dictionary without member.  ' + 
+'An <dfn id="concept-empty-dictionary">empty dictionary</dfn> is a dictionary without members.  ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-empty-collection">   ' + 
+'An <dfn id="concept-empty-collection">empty collection</dfn> is a collection without members.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-dictionary">   ' + 
@@ -185,8 +189,12 @@ glossary_string=
 ' <dfn id="concept-removal">Removal</dfn> is a derivation that transforms a dictionary into another, by removing one or more key-entity pairs. ' + 
 '</span> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-membership"> ' + 
-'<dfn id="concept-membership">Membership</dfn> is the belonging of a key-entity pair to dictionary. ' + 
+'<span class="glossary" id="glossary-dictionary-membership"> ' + 
+'<dfn id="concept-membership">Membership</dfn> is the belonging of a key-entity pair to a dictionary. ' + 
+'</span> ' + 
+' ' + 
+'<span class="glossary" id="glossary-collection-membership"> ' + 
+'<dfn id="concept-membership">Membership</dfn> is the belonging of an entity  to a collection. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-alternate">   ' + 
@@ -282,7 +290,14 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-contextualization">   ' + 
-'Something that is a <dfn id="concept-contextualiation">contextualization</dfn> of another presents all aspects of the  ' + 
+'<!-- Within a bundle (referred to as current bundle),--> ' + 
+'An entity that is a <dfn id="concept-contextualiation">contextualization</dfn> of another entity presents all ' + 
+'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a <a>specialization</a> of the latter entity. ' + 
+'</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-contextualization2">   ' + 
+'Something that is a <dfn id="concept-contextualiation2">contextualization</dfn> of another presents all aspects of the  ' + 
 'latter as per its description in a bundle, and therefore constitutes a <a>specialization</a> of the latter. ' + 
 '</span> ' + 
 ' ' ;
