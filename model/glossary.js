@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/445f205fb03e/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/d6d9af95a9a7/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -275,7 +275,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-value">   ' + 
-'A <dfn id="concept-value" title="value">value</dfn>  is a constant such as a string, number, time, qualified name, and IRI, whose interpretation  is outside the scope of PROV-DM. ' + 
+'A <dfn id="concept-value" title="value">value</dfn>  is a constant such as a string, number, time, qualified name, IRI, and encoded binary data, whose interpretation  is outside the scope of PROV-DM. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
