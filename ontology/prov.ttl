@@ -142,7 +142,9 @@ Abstract accounts that are independent of location may be modeled using:
     rdfs:subClassOf :Entity ;
     :category "collections" ;
     :component "collections" ;
-    :definition "A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections."@en ;
+    :definition """A collection is an entity that provides a structure to some constituents, which are themselves entities. These constituents are said to be member of the collections.
+
+A collection is a multiset of entities (it is a multiset, rather than a set, because it may not be possible to verify that two distinct entity identitifiers do not denote, in fact, the same entity)."""@en ;
     :editorialNote "Note that although prov:Collection is defined, few other constructs in PROV-DM and PROV-O elaborate what it is or how to use it. Instead, they both elaborate one of its specializations, prov:Dictionary. Although some of the term names relating to prov:Dictionary may seem that they should also apply to prov:Collection, they are specific to prov:Dictionary. It is left to extensions of PROV-O to provide the terms relating to the insertion and removal of members of the more general class prov:Collection."@en ;
     :prov-dm "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-dm.html#term-collection" .
 
@@ -158,6 +160,21 @@ Abstract accounts that are independent of location may be modeled using:
     :prov-dm-constraints "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-dm-constraints.html#term-Communication" ;
     :prov-n "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-n.html#expression-wasInformedBy" ;
     :unqualifiedForm :wasInformedBy .
+
+:CompleteCollection
+    a owl:Class ;
+    rdfs:comment "Indicates that no other member belongs to the collection, that is all the prov:member stated for this CompleteMembership constitutes all members of the collection."@en ;
+    rdfs:label "CompleteMembership"@en ;
+    rdfs:subClassOf :Collection ;
+    :category "collections" ;
+    :component "collections"@en .
+
+:ContextualizedEntity
+    a owl:Class ;
+    rdfs:comment "expanded" ;
+    rdfs:subClassOf :Entity ;
+    :definition "An entity that is a contextualization of another entity presents all aspects of the latter as per the latter's description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of specialization of the latter entity."@en ;
+    :prov-dm "http://dvcs.w3.org/hg/prov/raw-file/default/model/releases/ED-prov-dm-20120614/prov-dm.html#term-contextualization" .
 
 :Delegation
     a owl:Class ;
@@ -204,14 +221,14 @@ Abstract accounts that are independent of location may be modeled using:
     :component "collections" ;
     :editorsDefinition "prov:DictionaryInvolvement provides descriptions of any binary involvement between any instance and a prov:Dictionary. The property prov:dictionary is used to reference the object of the triple being described."@en .
 
-:EmptyDictionary
+:EmptyCollection
     a owl:Class ;
     rdfs:comment "An empty dictionary."@en ;
     rdfs:label "Dictionary"@en ;
-    rdfs:subClassOf :Dictionary ;
+    rdfs:subClassOf :Collection ;
     :category "collections" ;
     :component "collections" ;
-    :definition "An empty dictionary is a dictionary without member."@en ;
+    :definition "An empty collection is a collection without members."@en ;
     :prov-dm "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-dm.html#term-dictionary" .
 
 :End
@@ -325,10 +342,11 @@ Abstract accounts that are independent of location may be modeled using:
 
 :Membership
     a owl:Class ;
-    rdfs:comment "Described members of a collection, in the form of key-value pairs. The Membership resource can also be annotated with attributes."@en ;
+    rdfs:comment "The descriptions on this Membership applies to the memberships of all KeyValuePairs cited by prov:pair."@en ;
     rdfs:subClassOf :EntityInvolvement ;
     :category "collections" ;
     :component "collections" ;
+    :editorsDefinition "An optional set of descriptions about the membership of KeyValuePairs in a prov:Dictionary."@en ;
     :unqualifiedForm :hadMember .
 
 :Organization
@@ -522,7 +540,7 @@ Abstract accounts that are independent of location may be modeled using:
     rdfs:subPropertyOf :involvee ;
     :category "qualified" ;
     :component "alternate" ;
-    :editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:involved triple." ;
+    :editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:involved triple."@en ;
     :inverse "agentOfInvolvement" ;
     :sharesDefinitionWith :AgentInvolvement .
 
@@ -568,6 +586,14 @@ Abstract accounts that are independent of location may be modeled using:
     a owl:AnnotationProperty ;
     rdfs:comment "Classify prov-o terms into six components according to prov-dm, including 'agents-responsibility', 'alternate', 'annotations', 'collections', 'derivations', and 'entities-activities'. This classification is used so that readers of prov-o specification can find its correspondence with the prov-dm specification."@en .
 
+:contextualized
+    a owl:ObjectProperty ;
+    rdfs:domain :ContextualizedEntity ;
+    rdfs:subPropertyOf :specializationOf ;
+    :category "expanded" ;
+    :inverse "hasContextualization" ;
+    :sharesDefinitionWith :ContextualizedEntity .
+
 :definition
     a owl:AnnotationProperty ;
     rdfs:comment "A definition quoted from PROV-DM or PROV-CONSTRAINTS that describes the concept expressed with this OWL term."@en .
@@ -608,7 +634,7 @@ Abstract accounts that are independent of location may be modeled using:
     rdfs:subPropertyOf :involvee ;
     :category "collections" ;
     :component "collections" ;
-    :editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:involved triple." ;
+    :editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:involved triple."@en ;
     :inverse "dictionaryOfInvolvement" ;
     :sharesDefinitionWith :DictionaryInvolvement .
 
@@ -698,7 +724,9 @@ Abstract accounts that are independent of location may be modeled using:
     ) ;
     :category "collections" ;
     :component "collections" ;
-    :prov-dm "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-dm.html#term-collection" .
+    :inverse "wasMemberOf" ;
+    :prov-dm "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-dm.html#term-collection" ;
+    :sharesDefinitionWith :Collection .
 
 :hadPlan
     a owl:AsymmetricProperty, owl:FunctionalProperty, owl:IrreflexiveProperty, owl:ObjectProperty ;
@@ -758,19 +786,29 @@ Abstract accounts that are independent of location may be modeled using:
     a owl:ObjectProperty ;
     rdfs:comment "Indicates anchor URI for a potentially dynamic resource instance."@en ;
     :category "access-and-query" ;
+    :inverse "anchorOf" ;
     :prov-aq "http://dvcs.w3.org/hg/prov/raw-file/tip/paq/prov-aq.html#todo" .
 
 :hasProvenance
     a owl:ObjectProperty ;
     rdfs:comment "Relates a resource to its provenance."@en ;
     :category "access-and-query" ;
+    :inverse "provenanceOf" ;
     :prov-aq "http://dvcs.w3.org/hg/prov/raw-file/tip/paq/prov-aq.html#todo" .
 
 :hasProvenanceService
     a owl:ObjectProperty ;
     rdfs:comment "Relates a resource to a provenance service."@en ;
     :category "access-and-query" ;
+    :inverse "provenanceAnchorOf" ;
     :prov-aq "http://dvcs.w3.org/hg/prov/raw-file/tip/paq/prov-aq.html#todo" .
+
+:inContext
+    a owl:ObjectProperty ;
+    rdfs:domain :ContextualizedEntity ;
+    :category "expanded" ;
+    :inverse "contextOf" ;
+    :sharesDefinitionWith :ContextualizedEntity .
 
 :inserted
     a owl:ObjectProperty ;
@@ -819,12 +857,14 @@ prov:involved should not be used without also using one of its subproperties.
 
 :pair
     a owl:ObjectProperty ;
-    rdfs:comment "The key-value pair was part of the membership. A membership can have multiple members."@en ;
+    rdfs:comment "A membership can have multiple members."@en ;
     rdfs:domain :Membership ;
     rdfs:range :KeyValuePair ;
     rdfs:subPropertyOf :involvee ;
     :category "collections" ;
     :component "collections" ;
+    :editorialNote "This property behaves in spirit like rdf:object; it references the object of a prov:involved triple."@en ;
+    :editorsDefinition "The KeyValuePair(s) whose membership is being qualified by this instance of prov:Membership."@en ;
     :inverse "inMembership" .
 
 :pairKey
@@ -833,7 +873,8 @@ prov:involved should not be used without also using one of its subproperties.
     rdfs:domain :KeyValuePair ;
     rdfs:range rdfs:Literal ;
     :category "collections" ;
-    :component "collections" .
+    :component "collections" ;
+    :definition "The key with which an Entity has been inserted into a prov:Dictionary; a key is expected to be unique within each prov:Dictionary."@en .
 
 :pairValue
     a owl:FunctionalProperty, owl:ObjectProperty ;
@@ -842,6 +883,7 @@ prov:involved should not be used without also using one of its subproperties.
     rdfs:range :Entity ;
     :category "collections" ;
     :component "collections" ;
+    :editorsDefinition "The Entity value of a KeyValuePair, which may go into a prov:Dictionary under the key specified by prov:pairKey."@en ;
     :inverse "valueOf" .
 
 :prov-aq
@@ -996,7 +1038,8 @@ Note how the range of the unqualified property is mirrored by the prov:activity 
     :category "collections" ;
     :component "collections" ;
     :editorialNote "This property is NOT inverse functional, since the membership of many distinct KeyValuePairs can be qualified using a single instance of prov:Membership."@en ;
-    :inverse "membershipOf" .
+    :inverse "membershipOf" ;
+    :sharesDefinitionWith :Membership .
 
 :qualifiedQuotation
     a owl:InverseFunctionalProperty, owl:ObjectProperty ;
@@ -1040,7 +1083,7 @@ Note how the range of the unqualified property is mirrored by the prov:activity 
     :component "derivations" ;
     :inverse "qualifiedSourceOf" ;
     :sharesDefinitionWith :Source ;
-    :unqualifiedForm :hadOriginalSource .
+    :unqualifiedForm :hadPrimarySource .
 
 :qualifiedStart
     a owl:InverseFunctionalProperty, owl:ObjectProperty ;
@@ -1077,12 +1120,13 @@ Note how the range of the unqualified property is mirrored by the prov:activity 
 
 :removed
     a owl:DatatypeProperty ;
-    rdfs:comment "The key removed from a prov:Dictionary in a Removal, resulting in a new prov:Dictionary."@en ;
     rdfs:domain :Removal ;
     rdfs:label "removed"@en ;
     rdfs:range rdfs:Literal ;
     :category "collections" ;
     :component "collections" ;
+    :editorialNote "The value of this property refers to the value of a KeyValuePair's prov:pairKey property."@en ;
+    :editorsDefinition "The key removed from a prov:Dictionary in a Removal, resulting in a new prov:Dictionary."@en ;
     :prov-dm "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-dm.html#term-dictionary-removal" .
 
 :sharesDefinitionWith
