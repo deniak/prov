@@ -1865,7 +1865,7 @@ divs_string=
 '<pre class="codeexample" xml:space="preserve"> ' + 
     'specializationOf(ex:bbcNews2012-03-23, bbc:news/) ' ;
 
-divs_string= divs+
+divs_string= divs_string+
 '</pre> ' + 
 '      We have created a new qualified name, <span class="name">ex:bbcNews2012-03-23</span>, ' + 
 '      in the namespace <span class="name">ex</span>, to identify the specific ' + 
