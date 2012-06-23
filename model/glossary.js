@@ -187,6 +187,9 @@ glossary_string=
 '<span class="glossary" id="glossary-trace">   ' + 
 '<dfn id="concept-trace">Trace</dfn> is the ability to link back an entity to another by means of derivation or responsibility relations, possibly repeatedly traversed. ' + 
 '</span> ' + 
+'<span class="glossary" id="glossary-influence">  ' +
+'<dfn id="concept-influence">Influence</dfn> is the capacity an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, derivation, attribution, association, or delegation. ' +
+'</span> ' +
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-insertion"> ' + 
