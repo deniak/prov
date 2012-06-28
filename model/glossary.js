@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/9dc462fee240/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/b6516d7f78f9/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -305,8 +305,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-mention">   ' + 
-'An entity that is a <dfn id="concept-mention">mention</dfn> of another entity presents all ' + 
-'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of <a>specialization</a> of the latter entity. ' + 
+'The <dfn id="concept-mention">mention</dfn> of an entity in a bundle (containing a description of this entity) is another entity that is a specialization of the former and that presents the bundle as a further additional aspect. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
