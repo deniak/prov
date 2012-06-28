@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/a94341fd52b4/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/9dc462fee240/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -185,7 +185,7 @@ glossary_string=
 '</html> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-influence">   ' + 
-'<dfn id="concept-influence">Influence</dfn> is the capacity an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, derivation, attribution, association, or delegation. ' + 
+'<dfn id="concept-influence">Influence</dfn> is the capacity an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, communication, derivation, attribution, association, or delegation. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
@@ -300,6 +300,12 @@ glossary_string=
 '<span class="glossary" id="glossary-contextualization">   ' + 
 '<!-- Within a bundle (referred to as current bundle),--> ' + 
 'An entity that is a <dfn id="concept-contextualiation">contextualization</dfn> of another entity presents all ' + 
+'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of <a>specialization</a> of the latter entity. ' + 
+'</span> ' + 
+' ' + 
+' ' + 
+'<span class="glossary" id="glossary-mention">   ' + 
+'An entity that is a <dfn id="concept-mention">mention</dfn> of another entity presents all ' + 
 'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of <a>specialization</a> of the latter entity. ' + 
 '</span> ' + 
 ' ' + 
