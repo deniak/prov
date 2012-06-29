@@ -130,11 +130,6 @@ attribute ::=QUALIFIED_NAME
 
 
 
-timeZZ::= ISODATETIME
-
-
-
-
 
 
 
@@ -155,14 +150,19 @@ convenienceNotation ::= STRING_LITERAL (LANGTAG)? | INT_LITERAL | QUALIFIED_NAME
 
 
 
+[49] timeZZ::= ISODATETIME
+
+
+
+
  
 
 
 
-[4] namespaceDeclarations ::=  (defaultNamespaceDeclaration | namespaceDeclaration) namespaceDeclaration*
-[5] namespaceDeclaration ::= "prefix" QUALIFIED_NAME namespace
-[7] defaultNamespaceDeclaration ::=     "default" IRI_REF
-[6] namespace ::= IRI_REF
+[50] namespaceDeclarations ::=  (defaultNamespaceDeclaration | namespaceDeclaration) namespaceDeclaration*
+[51] namespaceDeclaration ::= "prefix" QUALIFIED_NAME namespace
+[52] defaultNamespaceDeclaration ::=     "default" IRI_REF
+[53] namespace ::= IRI_REF
 
 
 [31c] dictMembershipExpression::=	"memberOf" "("  optionalIdentifier  dIdentifier "," keyEntitySet complete  optionalAttributeValuePairs ")"
@@ -180,29 +180,40 @@ convenienceNotation ::= STRING_LITERAL (LANGTAG)? | INT_LITERAL | QUALIFIED_NAME
 @terminals
 QUALIFIED_NAME::= (PN_PREFIX ":")? PN_LOCAL | PN_PREFIX ":"
 
-PREFX::=  PN_PREFIX
-DIGIT::=[0-9]
-ISODATETIME::=  DIGIT DIGIT DIGIT DIGIT "-" DIGIT DIGIT "-" DIGIT DIGIT "T" DIGIT DIGIT ":" DIGIT DIGIT ":" DIGIT DIGIT ("." DIGIT (DIGIT DIGIT?)?)? ("Z" | TIMEZONEOFFSET)?
+[100s] PN_LOCAL ::= ( PN_CHARS_U | [0-9] | PN_CHARS_OTHERS ) ( ( PN_CHARS | '.' | PN_CHARS_OTHERS )*  ( PN_CHARS | PN_CHARS_OTHERS ) ) ?
 
-TIMEZONEOFFSET::= ("+" | "-") DIGIT DIGIT ":" DIGIT DIGIT;
+[160s] PN_CHARS_OTHERS ::= PERCENT | '/' | '@' | '~' | '&' | '+' | '?' | '#' | '$'
+
+[161s] PERCENT ::= '%' HEX HEX
+
+[162s] HEX ::= [0-9] | [A-F] | [a-f]
 
 
-
- 
-
-[70s] IRI_REF ::= "<" ( [^<>\"{}|^`\\] - [#x00-#x20] | UCHAR )* ">" 
- 
 [149s] STRING_LITERAL ::= STRING_LITERAL2 | STRING_LITERAL_LONG2
-[149s] STRING_LITERAL2 ::= '"' ( ( [^#x22#x5C#xA#xD]) | ECHAR | UCHAR )* '"' 
-
-[149s] STRING_LITERAL_LONG2 ::= '"' ( ( [^#x22#x5C#xA#xD]) | ECHAR | UCHAR )* '"' 
 
 
+PREFX::=  PN_PREFIX
 
 INT_LITERAL::= '-'? DIGIT+
 
 
 [149s] QUALIFIED_NAME_LITERAL ::= '\'' QUALIFIED_NAME '\'' 
+
+
+DIGIT::=[0-9]
+ISODATETIME::=  DIGIT DIGIT DIGIT DIGIT "-" DIGIT DIGIT "-" DIGIT DIGIT "T" DIGIT DIGIT ":" DIGIT DIGIT ":" DIGIT DIGIT ("." DIGIT (DIGIT DIGIT?)?)? ("Z" | TIMEZONEOFFSET)?
+
+TIMEZONEOFFSET::= ("+" | "-") DIGIT DIGIT ":" DIGIT DIGIT;
+
+ 
+
+[70s] IRI_REF ::= "<" ( [^<>\"{}|^`\\] - [#x00-#x20] | UCHAR )* ">" 
+ 
+
+[149s] STRING_LITERAL2 ::= '"' ( ( [^#x22#x5C#xA#xD]) | ECHAR | UCHAR )* '"' 
+
+[149s] STRING_LITERAL_LONG2 ::= '"' ( ( [^#x22#x5C#xA#xD]) | ECHAR | UCHAR )* '"' 
+
 
 LANGTAG ::= '@' [a-zA-Z]+ ( '-' [a-zA-Z0-9]+ )*
  
@@ -243,14 +254,6 @@ LANGTAG ::= '@' [a-zA-Z]+ ( '-' [a-zA-Z0-9]+ )*
  | [#203F-#2040] 
 [99s] PN_PREFIX ::= PN_CHARS_BASE ( ( PN_CHARS | "." )* PN_CHARS )? 
  
-[100s] PN_LOCAL ::= ( PN_CHARS_U | [0-9] | PN_CHARS_OTHERS ) ( ( PN_CHARS | '.' | PN_CHARS_OTHERS )*  ( PN_CHARS | PN_CHARS_OTHERS ) ) ?
-
-[160s] PN_CHARS_OTHERS ::= PERCENT | '/' | '@' | '~' | '&' | '+' | '?' | '#' | '$'
-
-[161s] PERCENT ::= '%' HEX HEX
-
-[162s] HEX ::= [0-9] | [A-F] | [a-f]
-
 
 
 
