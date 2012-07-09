@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/49acfc0a4219/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/bbe46c9db287/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -185,7 +185,7 @@ glossary_string=
 '</html> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-influence">   ' + 
-'<dfn id="concept-influence">Influence</dfn> is the capacity an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, communication, derivation, attribution, association, or delegation. ' + 
+'<dfn id="concept-influence">Influence</dfn> is the capacity of an entity, activity, or agent to have an effect on the character, development, or behavior of another by means of usage, start, end, generation, invalidation, communication, derivation, attribution, association, or delegation. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
