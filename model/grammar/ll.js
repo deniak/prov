@@ -580,8 +580,7 @@ grammar_string=
 '<td><a id="prod-PN_CHARS_OTHERS" name="prod-PN_CHARS_OTHERS"></a>[<span class="prodNo">64</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td>&lt;<code class="production term">PN_CHARS_OTHERS</code>&gt;</td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
-'<td><code class="content"><span class="prod"><a class="grammarRef" href="#prod-PERCENT">PERCENT</a></span><br/> ' + 
-'| "/"<br/> ' + 
+'<td><code class="content">"/"<br/> ' + 
 '| "@"<br/> ' + 
 '| "~"<br/> ' + 
 '| "&amp;"<br/> ' + 
@@ -591,6 +590,7 @@ grammar_string=
 '| "#"<br/> ' + 
 '| "$"<br/> ' + 
 '| "!"<br/> ' + 
+'| <span class="prod"><a class="grammarRef" href="#prod-PERCENT">PERCENT</a></span><br/> ' + 
 '| <span class="prod"><a class="grammarRef" href="#prod-PN_CHARS_ESC">PN_CHARS_ESC</a></span></code></td> ' + 
 '</tr> ' + 
 '</tbody> ' + 
