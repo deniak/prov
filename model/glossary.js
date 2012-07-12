@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/bbe46c9db287/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/90c3e84c18cd/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -201,8 +201,8 @@ glossary_string=
 '<dfn id="concept-dictionary-membership" title="dictionary membership">Membership</dfn> is the belonging of a key-entity pair to a dictionary. ' + 
 '</span> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-collection-membership"> ' + 
-'<dfn id="concept-collection-membership" title="collection membership">Membership</dfn> is the belonging of an entity  to a collection. ' + 
+'<span class="glossary" id="glossary-membership"> ' + 
+'<dfn id="concept-membership">Membership</dfn> is the belonging of an entity  to a collection. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-alternate">   ' + 
