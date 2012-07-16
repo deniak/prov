@@ -60,5 +60,5 @@ make.divs.js:
 
 
 
-//	xpath prov-dm.xhtml //div[@class='anexample']
+#//	xpath prov-dm.xhtml //div[@class='anexample']
 
