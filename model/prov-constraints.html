@@ -399,14 +399,31 @@
 
     <section id="abstract">
 <p>
-Provenance is information about entities, activities, and people involved in producing a piece of data or thing, which can be used to form assessments about its quality, reliability or trustworthiness. PROV-DM is the conceptual data model that forms a basis for the W3C provenance (PROV) family of specifications. PROV-DM distinguishes core structures, forming the essence of provenance information, from extended structures catering for more specific uses of provenance. PROV-DM is organized in six components, respectively dealing with: (1) entities and activities, and the time at which they were created, used, or ended; (2) derivations of entities from entities; (3) agents bearing responsibility for entities that were generated and activities that happened; (4) a notion of bundle, a mechanism to support provenance of provenance; (5) properties to link entities that refer to the same thing; and, (6) collections forming a logical structure for its members.
+Provenance is information about entities, activities, and people
+involved in producing a piece of data or thing, which can be used to
+form assessments about its quality, reliability or
+trustworthiness. PROV-DM is the conceptual data model that forms a
+basis for the W3C provenance (PROV) family of specifications.
+<!--
+PROV-DM
+distinguishes core structures, forming the essence of provenance
+information, from extended structures catering for more specific uses
+of provenance. PROV-DM is organized in six components, respectively
+dealing with: (1) entities and activities, and the time at which they
+were created, used, or ended; (2) derivations of entities from
+entities; (3) agents bearing responsibility for entities that were
+generated and activities that happened; (4) a notion of bundle, a
+mechanism to support provenance of provenance; (5) properties to link
+entities that refer to the same thing; and, (6) collections forming a
+logical structure for its members.
+-->
 </p>
 
 
-<p> This document introduces <a>inferences</a> and <a>definitions</a>
+<p> This document introduces <a>definitions</a> and <a>inferences</a>
   that are allowed on provenance statements and <a>constraints</a>
   that PROV instances MUST satisfy in order to be considered
-  <a>valid</a>. These inferences and constraints are useful for
+  <a>valid</a>. These definitions, inferences, and constraints are useful for
   readers who develop applications that generate provenance or reason
   over provenance.  They can also be used to <a title="normal form">normalize</a> PROV
   instances to forms that can easily be compared in order to determine
@@ -440,7 +457,13 @@ interchange of provenance information in heterogeneous environments such as the 
 <h4>How to read the PROV Family of Specifications</h4>
 <ul>
 <li>The primer is the entry point to PROV offering an introduction to the provenance model.</li>
-<li>The Linked Data and Semantic Web community should focus on PROV-O defining PROV classes and properties specified in an OWL2 ontology. For further details, PROV-DM and PROV-CONSTRAINTS specify the constraints applicable to the data model, and its interpretation. PROV-SEM provides a mathematical semantics.</li>
+<li>The Linked Data and Semantic Web community should focus on PROV-O
+defining PROV classes and properties specified in an OWL2
+ontology. For further details, PROV-DM and PROV-CONSTRAINTS specify
+the constraints applicable to the data model, and its interpretation.
+<!--PROV-SEM provides a mathematical semantics.
+-->
+</li>
 <li>Developers seeking to retrieve or publish provenance should focus on PROV-AQ.</li>
 <li>Readers seeking to implement other PROV serializations
 should focus on PROV-DM and PROV-CONSTRAINTS.  PROV-O and PROV-N offer examples of mapping to RDF and text, respectively.</li>
@@ -455,9 +478,9 @@ should focus on PROV-DM and PROV-CONSTRAINTS.  PROV-O and PROV-N offer examples 
       <h2>Introduction<br>
 </h2> 
 
-<p> Provenance is a record that describes the people, institutions,
-  entities, and activities, involved in producing, influencing, or
-  delivering a piece of data or a thing.  This document complements
+<p>
+Provenance is a record that describes the people, institutions, entities, and activities involved in producing, influencing, or delivering a piece of data or a thing.
+This document complements
   the PROV-DM specification [[PROV-DM]] that defines a data model for
   provenance on the Web.  </p>
 
@@ -474,7 +497,7 @@ should focus on PROV-DM and PROV-CONSTRAINTS.  PROV-O and PROV-N offer examples 
       [[!RFC2119]].</p>
 
 <p>In this document, logical formulas contain variables written as
-    lower-case identifiers.  Some of these ariables are written
+    lower-case identifiers.  Some of these variables are written
     beginning with the underscore character <span
     class="name">_</span>, by convention, to indicate that they
     (intentionally) appear only once in the formula; thus, the textual
@@ -494,17 +517,20 @@ possibly including <a>bundles</a>, or named sets of statements. For
 example, such a PROV instance could be a .provn document, the result
 of a query, a triple store containing PROV statements in RDF, etc. The
 PROV-DM specification [[PROV-DM]] imposes minimal requirements upon
-PROV instances. A <em>valid</em> PROV instance corresponds to a
+PROV instances. A <a>valid</a> PROV instance corresponds to a
 consistent history of objects and interactions to which logical
 reasoning can be safely applied. By default, PROV instances need not
-be valid.  </p>
+be <a>valid</a>.  </p>
 
 <p> This document specifies <em>inferences</em> over PROV instances
 that applications MAY employ, including <em>definitions</em> of some
 provenance statements in terms of others, and also defines a class of
-<em>valid</em> PROV instances by specifying <em>constraints</em> that
-valid PROV instances must satisfy. Applications SHOULD produce valid
-provenance and MAY reject provenance that is not valid.  Applications
+<a>valid</a> PROV instances by specifying <em>constraints</em> that
+<a>valid</a> PROV instances must satisfy. There are three kinds of
+constraints: <em>uniqueness constraints</em>, <em>event ordering
+constraints</em>, and <em>impossibility constraints</em>.
+Applications SHOULD produce valid
+provenance and MAY reject provenance that is not <a>valid</a>.  Applications
 SHOULD also use definitions, inferences and constraints to normalize
 PROV instances in order to determine whether two such instances convey
 the same information.
@@ -512,8 +538,8 @@ the same information.
 
 <p>To summarize: compliant applications use definitions,
 inferences, and uniqueness constraints to normalize PROV instances,
-and then apply event ordering constraints to determine whether the
-instance has a consistent event ordering.  If so, the instance is
+and then check event ordering and impossibility constraints.  If these
+checks succeed, the instance is
 <a>valid</a>, and the normal form is considered <a>equivalent</a> to
 the original instance.  Also, any two PROV instances that yield the
 same normal form are considered <a>equivalent</a>.  Further discussion
@@ -533,14 +559,13 @@ for the definitions, inferences and constraints.
 requirements for compliance with this document, which are specified in
 detail in the rest of the document.  </p>
 
-<p> <a href="#inferences">Section 4</a> presents inferences and
-definitions.  Definitions allow replacing shorthand notation in [[!PROV-N]]
+<p> <a href="#inferences">Section 4</a> presents definitions and inferences.  Definitions allow replacing shorthand notation in [[!PROV-N]]
 with more explicit and complete statements; inferences allow adding
 new facts representing implicit knowledge about the structure of
 provenance.  </p>
 
 <p><a href="#constraints">Section 5</a> presents three kinds of constraints,
-<em>uniqueness</em> constraints that prescribe that certain statments
+<em>uniqueness</em> constraints that prescribe that certain statements
 must be unique within PROV <a>instances</a>,
 <em>event ordering</em> constraints that require that the records in a
 PROV <a>instance</a> are consistent with a sensible ordering of events
@@ -587,9 +612,8 @@ One of the central challenges in representing provenance information
 is how to deal with change.  Real-world objects, information objects
 and Web resources change over time, and the characteristics that make
 them identifiable in a given situation are sometimes subject to change
-as well.  To avoid over-reliance on assumptions that identifying
-characteristics do not change, PROV allows for things to be described
-in different ways, with different descriptions of their partial
+as well.  PROV allows for things to be described
+in different ways, with different descriptions of their 
 state.  
 </p>
 
@@ -602,12 +626,12 @@ between its <a title="entity generation event">generation event</a>
 and its <a title="entity invalidation event">invalidation event</a>.
 An entity's attributes are established when the entity is
 created and describe the entity's situation and (partial) state
-during an entity's lifetime.</p>
+during the entity's lifetime.</p>
 
 <p>
 A different entity (perhaps representing a different user or
 system perspective) may fix other aspects of the same thing, and its provenance
-may be different.  Different entities that are aspects of the same
+may be different.  Different entities that fix aspects of the same
 thing are called <em>alternate</em>, and the PROV relations of
 specialization and alternate can be used to link such entities.</p>
 
@@ -657,7 +681,7 @@ An activity's attribute-value pairs are expected to describe the activity's situ
 
 <p>An activity is not an entity.  Indeed, an entity exists in full at
 any point in its lifetime, persists during this interval, and
-preserves the characteristics that make it identifiable.  In
+preserves the characteristics provided.  In
 contrast, an activity is something that occurs, happens, unfolds, or
 develops through time, but is typically not identifiable by the
 characteristics it exhibits at any point during its duration.  This
@@ -694,8 +718,8 @@ Thus, events help justify  <i>inferences</i> on provenance as well as
 <p>Five kinds of <a title="instantaneous event">instantaneous
 events</a> are used in PROV. The <strong>activity start</strong>
 and <strong>activity end</strong> events delimit the beginning and the
-end of activities, respectively. The <strong>entity usage</strong>,
-<strong>entity generation</strong>, and <strong>entity
+end of activities, respectively. The 
+<strong>entity generation</strong>, <strong>entity usage</strong>, and <strong>entity
 invalidation</strong> events apply to entities, and the generation and
 invalidation events delimit the <a>lifetime</a> of an entity. More
 precisely:
@@ -705,13 +729,15 @@ precisely:
 
 <p>An <dfn id="dfn-end-event">activity end event</dfn> is the <a title="instantaneous event">instantaneous event</a> that marks the instant an activity ends.</p>
 
+<p>An <dfn id="dfn-generation-event">entity generation event</dfn> is the <a title="instantaneous event">instantaneous event</a> that marks the  final instant of an entity's creation timespan, after which
+it is available for use.  The entity did not exist before this event.</p>
+
+
 <p>An <dfn id="dfn-usage-event">entity usage event</dfn> is the <a
 title="instantaneous event">instantaneous event</a> that marks the first instant of
 an entity's consumption timespan by an activity.  Before this instant
 the entity had not begun to be used by the activity.</p>
 
-<p>An <dfn id="dfn-generation-event">entity generation event</dfn> is the <a title="instantaneous event">instantaneous event</a> that marks the  final instant of an entity's creation timespan, after which
-it is available for use.  The entity did not exist before this event.</p>
 
 <p>An <dfn id="dfn-invalidation-event">entity invalidation event</dfn>
 is the <a title="instantaneous event">instantaneous event</a> that
@@ -733,7 +759,8 @@ constraints of this document.
 <div id="prov-constraints-fig" style="text-align: left;">
 <table  class="thinborder" style="margin-left: auto; margin-right: auto; border-color: #0;">
 <caption id="prov-constraints">Table 5: Summary of definitions, constraints, and inferences for PROV Types and Relations</caption>
-<tr><td><a><b>Type or Relation Name</b></a></td><td><b>Definitions, Constraints, Inferences</b></td><td><b>Component</b></td></tr>
+<tr><td><a><b>Type or Relation Name</b></a></td><td><b>
+  Inferences and Constraints</b></td><td><b>Component</b></td></tr>
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td></tr>
 
 <tr class="component1-color">
@@ -1039,10 +1066,11 @@ In this section, we describe <a title="inference">inferences</a> and <a title="d
 PROV instances (as detailed in <a href="#normalization-validity-equivalence" class="sectionRef"></a>).
 An  <dfn id="inference">inference</dfn> is a rule that can be applied
   to PROV instances to add new PROV statements.  A <dfn
-  id="definition">definition</dfn> is a rule that states that a
-  provenance statement is equivalent to some other statements; thus,
-  defined provenance statements can be replaced by their definitions,
-and vice versa.
+  id="definition">definition</dfn> is a rule that can be applied to
+  PROV instances to replace defined expressions with definitions.  A definition states that a
+  provenance statement is equivalent to some other statements, whereas
+  an inference only states one direction of an implication; thus,
+  defined provenance statements can be replaced by their definitions.
 </p>
 
 <p> Inferences have the following general form:</p>
@@ -1064,11 +1092,12 @@ and vice versa.
   class="name">a<sub>m</sub></span> for unknown objects.  These fresh
   identifiers might later be found to be equal to known identifiers;
   they play a similar role in PROV constraints to existential
-  variables in logic, "labeled nulls" in database theory [[DBCONSTRAINTS]],  or to blank nodes in [[RDF]].  With a few
-  exceptions (discussed below), omitted optional parameters to
+  variables in logic, "labeled nulls" in database theory
+  [[DBCONSTRAINTS]],  or to blank nodes in [[RDF]].  In general, omitted optional parameters to
   [[PROV-N]] statements, or explicit <span class="name">-</span>
   markers, are placeholders for existentially quantified variables;
-  that is, they denote unknown values.  </p>
+  that is, they denote unknown values.  There are a few exceptions to
+  this general rule, which are explained below.</p>
 
 <p> Definitions have the following general form:</p>
 
@@ -1112,13 +1141,21 @@ and vice versa.
 
   <p>Many PROV relation statements have an identifier, identifying a
   link between two or more related objects.  Identifiers can sometimes
-  be omitted in [[PROV-N]] notation.  For the purpose of inference and
+  be omitted in [[PROV-O]] notation.  For the purpose of inference and
   validity checking, we generate special identifiers called
   <dfn>existential variables</dfn> denoting the unknown values.
   Existential variables can be <em>substituted</em> with constant
   identifiers, literals, the placeholder <span class="name">-</span>,
   or other <a>existential variables</a>.  
-We note that  Definitions 1, 2, and 3 desugar compact PROV-N notation into a normal form.
+<a class="rule-ref" href="#optional-identifiers"><span>TBD</span></a>,
+<a class="rule-ref" href="#optional-attributes"><span>TBD</span></a>,
+, and
+<a class="rule-ref" href="#definition-short-forms"><span>TBD</span></a>,
+ explain how to expand the compact forms of PROV-N notation into a
+  normal form.  <a class="rule-ref"
+  href="#optional-placeholders"><span>TBD</span></a> indicates when
+  other optional parameters can be replaced by <a>existential
+  variables</a>.  
 </p>
 
   <div class="definition" id="optional-identifiers">
@@ -1151,14 +1188,15 @@ We note that  Definitions 1, 2, and 3 desugar compact PROV-N notation into a nor
    <div class="definition" id="optional-attributes">
 <ol>
   <li>
-For each  <span class="name">r</span> in {<span
+  For each  <span class="name">r</span> in {<span
    class="name">entity</span>, <span class="name">activity</span>,
-   <span class="name">agent</span>}, if <span class="name">a_n</span> is not an attribute
+   <span class="name">agent</span>}, if <span class="name">a<sub>n</sub></span> is not an attribute
    list parameter then the following definitional rule holds:
   <p><span class="name">r(a<sub>1</sub>,...,a<sub>n</sub>)</span> 
    holds <span  class="conditional">IF AND ONLY IF</span>   <span
-   class="name">r(a<sub>1</sub>,...,a<sub>n</sub>,[])</span> holds.</li>
-     <li>
+   class="name">r(a<sub>1</sub>,...,a<sub>n</sub>,[])</span> holds.
+  </li>
+  <li>
      For each <span class="name">r</span> in { 
 <span class="name">used</span>,
 <span class="name">wasGeneratedBy</span>,
@@ -1170,7 +1208,7 @@ For each  <span class="name">r</span> in {<span
 <span class="name">wasDerivedFrom</span>,
 <span class="name">wasAttributedTo</span>,
 <span class="name">wasAssociatedWith</span>,
-<span class="name">actedOnBehalfOf</span>}, if <span class="name">a_n</span> is not an
+<span class="name">actedOnBehalfOf</span>}, if <span class="name">a<sub>n</sub></span> is not an
    attribute list parameter then the following definition holds:
    
   <p> <span class="name">r(id;a<sub>1</sub>,...,a<sub>n</sub>)</span> holds
@@ -1221,11 +1259,10 @@ generations, and uses.  Thus, it is not equivalent to <span
    form is not defined in terms of the long form in this case.</p>-->
 
   <p>
-  There
-   are also no expansion rules for entity, agent, communiction,
-   attribution, influence, alternate, or specialization, because these have no optional parameters aside
-   from the identifier and attribute, which are expanded by other
-   rules above.</p>
+There are no expansion rules for entity, agent, communiction,
+ attribution, influence, alternate, or specialization, because these
+ have no optional parameters aside from the identifier and attributes,
+ which are expanded by the rules in <a class="rule-ref" href="#optional-attributes"><span>TBD</span></a>.  </p>
    </div>
 
 <!--<div id="optional-attributes1"> -->
@@ -1317,7 +1354,14 @@ generations, and uses.  Thus, it is not equivalent to <span
     
   <div class="definition" id="optional-placeholders">
     <ol><li>
-For each <span class="name">r</span> in {<span
+      <span class="name">activity(id,-,t2,attrs)</span> <span  class="conditional">IF AND ONLY
+   IF</span> there exists <span class="name">t1</span> such that <span class="name">activity(id,t1,t2,attrs)</span>.
+  </li>
+<li>  <span class="name">activity(id,t1,-,attrs)</span> <span  class="conditional">IF AND ONLY
+   IF</span> there exists <span class="name">t2</span> such that <span class="name">activity(id,t1,t2,attrs)</span>.
+</li>
+<!--
+<li>For each <span class="name">r</span> in {<span
     class="name">entity</span>, <span class="name">activity</span>,
     <span class="name">agent</span>}, the following definition
     holds:
@@ -1325,6 +1369,7 @@ For each <span class="name">r</span> in {<span
       <span class="name">r(a<sub>0</sub>,...,a<sub>i-1</sub>, -, a<sub>i+1</sub>, ...,a<sub>n</sub>) </span> <span class="conditional">IF AND ONLY IF</span> there exists <span class="name">a'</span>
     such that <span class="name">r(a<sub>0</sub>,...,a<sub>i-1</sub>,a',a<sub>i+1</sub>,...,a<sub>n</sub>)</span>.
     </li>
+    -->
     <li>For each  <span class="name">r</span> in { 
 <span class="name">used</span>,
 <span class="name">wasGeneratedBy</span>,
@@ -1346,7 +1391,7 @@ For each <span class="name">r</span> in {<span
 
   <div class="remark">
 <p>In an association of the form
-  <span class="name">wasAssociatedWith(id;a, ag,-,attr)</span>, the
+  <span class="name">wasAssociatedWith(id;a,ag,-,attr)</span>, the
   absence of a plan means: either no plan exists, or a plan exists but
   it is not identified.  Thus, it is not equivalent to <span
   class="name">wasAssociatedWith(id;a,ag,p,attr)</span> where a
@@ -1492,7 +1537,7 @@ risk</a>" and may be dropped if it leads to
     </div>-->
 
 <p id="activity-start-end-inference_text">
-From an activity statemen,t we can infer that 
+From an activity statement, we can infer that 
 start and end events having times matching the start and end times of
 the activity.
 </p>
@@ -1813,9 +1858,13 @@ explicitly, we allow the following inferences:
 
   
 <hr>
-  <p id="alternate-reflexive_text">The relation <span class='name'>alternateOf</span> is an equivalence relation: <a>reflexive</a>,
-  <a>transitive</a> and <a>symmetric</a>.</p>
-  
+  <p id="alternate-reflexive_text">The relation <span
+  class='name'>alternateOf</span> is an <a>equivalence relation</a>: that is,
+  it is <a>reflexive</a>,
+  <a>transitive</a> and <a>symmetric</a>.  As a consequence, the
+  following inferences can be applied:</p>
+
+ 
 <div class='inference' id="alternate-reflexive">
 <p>
     For any entity <span class='name'>e</span>, we have <span class='name'>alternateOf(e,e)</span>.
@@ -3263,7 +3312,18 @@ title="valid">validity</a> and
 for PROV instances that consist of a single, unnamed <a>bundle</a> of
 statements, called the <dfn>toplevel bundle</dfn>.</p>
 
+<div class="remark">
 
+  Implementations should decide up front what reasoning about
+  coreference should be applied, and rewrite the instance (by
+  replacing coreferent identifiers with a single common identifier) to
+  make this explicit, before doing validation, equivalence checking,
+  or normalization.
+  All of the following definitions assume that the application has
+  already determined which URIs in the PROV instance are co-referent
+  (e.g. <span class="name">owl:sameAs</span> as a result of OWL
+  reasoning).
+  </div>
 
 <p> We define the <dfn>normal form</dfn> of a PROV instance as the set
 of provenance statements resulting from merging to resolve all
@@ -3296,7 +3356,7 @@ inference rules to this set. </p>
     of <span class="math">I<sub>3</sub></span> (that is, proceed by recursively normalizing <span class="math">I<sub>3</sub></span>).
  </ol>
  
-<p>Because of the potential interaction among inferences, definitions and
+<p>Because of the potential interaction among definitions, inferences, and
   constraints, the above algorithm is recursive.  Nevertheless,
   all of our constraints fall into a class of <a>tuple-generating
   dependencies</a> and <a>equality-generating dependencies</a> that
@@ -3312,7 +3372,7 @@ inference rules to this set. </p>
  A PROV instance is <dfn id="dfn-valid">valid</dfn>
 if its normal form exists and satisfies all of
   the validity constraints; this implies that the instance satisfies
-  all of the inferences, definitions and constraints.  
+  all of the definitions, inferences, and constraints.  
   The following algorithm can be used to test
   validity:</p>
 
@@ -3453,7 +3513,10 @@ b'<sub>P(i)</sub></span> and <span class="name">B<sub>i</sub></span> is equivale
       for any elements <span class="math">x</span>, <span class="math">y</span> of <span class="math">X</span>, if <span class="math">x R y</span> and <span class="math">y R x</span> then <span class="math">x = y</span>.</li>
        <li> <dfn>asymmetric</dfn>: A relation <span class="math">R</span> over <span class="math">X</span> is <a>asymmetric</a> if
       <span class="math">x R y</span> and <span class="math">y R x</span> do not hold for any elements <span class="math">x</span>, <span class="math">y</span> of <span class="math">X</span>.</li>
-        <li> <dfn>irreflexive</dfn>: A relation <span class="math">R</span> over <span class="math">X</span> is <a>irreflexive</a> if
+        <li><dfn>equivalence relation</dfn>: An equivalence relation is a relation
+      that is <a>reflexive</a>, <a>symmetric</a>, and
+       <a>transitive</a>.</li>
+       <li> <dfn>irreflexive</dfn>: A relation <span class="math">R</span> over <span class="math">X</span> is <a>irreflexive</a> if
       for <span class="math">x R x</span> does not hold for any element <span class="math">x</span> of <span class="math">X</span>.</li>
         <li> <dfn>reflexive</dfn>: A relation <span class="math">R</span> over <span class="math">X</span> is <a>reflexive</a> if
       for any element <span class="math">x</span> of <span class="math">X</span>, we have <span class="math">x R x</span>.</li>
