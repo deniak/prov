@@ -783,7 +783,7 @@ for use.  The entity no longer exists after this event.</p>
 <p> As set out in other specifications, the identifiers used in PROV
 documents have associated type information.  An identifier can have
 more than one type, reflecting subtyping or allowed overlap between
-types, and so we define a set of types of each identifier, <span class="name">typeof(id)</span>.  Some types are, however,
+types, and so we define a set of types of each identifier, <span class="name">typeOf(id)</span>.  Some types are, however,
 required not to overlap (for example, no identifier can describe both
 an entity and an activity).
 In addition, an identifier cannot be used to identify both an object
@@ -1123,7 +1123,7 @@ summarize the type constraints in <a href="#typing-table">Table 1</a>.
   B<sub>k</sub></span> are either both true or both false.
     </li>
   <li>A logical implication as used in an inference is
-   satisfied with the forumula  <span class="math">∀
+   satisfied with the formula  <span class="math">∀
   x<sub>1</sub>,....,x<sub>n</sub>.  A<sub>1</sub> ∧ ... ∧
   A<sub>l</sub> ⇒ ∃ y<sub>1</sub>...y<sub>m</sub> . B<sub>1</sub> ∧
   ... ∧ B<sub>k</sub></span> holds, that is, for any substitution of
@@ -1261,11 +1261,11 @@ the instance.
   and invalidation event, using
   <a class="rule-text"
   href="#entity-generation-invalidation-inference"><span>TBD</span></a>.
-  Likewise, for activities, we allow inferring that a declared <span class="name">activiy(id,t1,t2,attrs)</span> has a generation
+  Likewise, for activities, we allow inferring that a declared <span class="name">activity(id,t1,t2,attrs)</span> has a generation
   and invalidation event, using
   <a class="rule-text"
   href="#activity-start-end-inference"><span>TBD</span></a>.  These
-  inferences do not apply to identifiers whose types are kown, but for
+  inferences do not apply to identifiers whose types are known, but for
   which there is not an explicit entity or activity statement.
 If we strengthened the type
   inference constraints to add new entity or activity statements for
@@ -1323,7 +1323,7 @@ adding the atomic formula <span class="math">precedes(t,t')</span> to
 <li><p>For typing constraints, we check by constructing a function
   <span class="math">typeOf(id)</span> mapping identifiers to sets of possible types.  We
   start with a function mapping each identifier to the empty set,
-  reflecting no consrtaints on the identifiers' types.  A typing
+  reflecting no constraints on the identifiers' types.  A typing
   constraint of the form <span class="math">∀
 x<sub>1</sub>...x<sub>n</sub>. A<sub>1</sub> ∧ ... ∧ A<sub>l</sub> ⇒ 'type' ∈ typeOf(id)
 </span> is checked  by adjusting the
@@ -1382,7 +1382,7 @@ such occurrence is found, signaling failure.</p>
   both instances are valid, then
   testing whether the two normal forms are isomorphic.  (It is
   technically possible for two invalid normal forms to be isomorphic,
-  but to be condered equivalent, the two instances must also be
+  but to be considered equivalent, the two instances must also be
   valid.)
 As with validity, the algorithm suggested by this specification is
   just one of many possible ways to implement equivalence checking; it
@@ -2231,7 +2231,7 @@ href="#counterexample-wasInformedBy">Figure 2</a>.</p>
 <!--
 <div class="note">
   The following two inferences could interact with type inference to produce
-  nontermination.  For example, once we have an activity we can yse
+  nontermination.  For example, once we have an activity we can use
   activity-start-end-inference and start-type-inference forever to
   infer an infinite chain of activities, each starting the next.
   Similarly, we can use inference-activity-start-end,
@@ -4586,9 +4586,128 @@ b'<sub>P(i)</sub></span> and <span class="name">B<sub>i</sub></span> is equivale
 
       <section class="appendix informative" id="termination">
       <h2>Termination of normalization</h2>
-<div class="note">TODO: give proof that normalization terminates and
-      produces unique normal forms.
-  </div>
+
+      <p>
+      We will show that normalization terminates, that is, that
+      applying definitions, inferences and uniqueness/key constraints
+      eventually either fails (due to constraint violation) or
+      terminates with a normal form.
+      </p>
+      <p>
+      First, since the inferences and constraints never introduce new
+      defined statements, for the purpose of termination we always expand
+      the definitions first and then consider only normalization of
+      instances in which there are no remaining defined statements.
+      </p>
+      <p>We will prove termination for the simple case where there are no
+      attributes.  For the general case, we will show that any
+      nontermination arising from an instance that does involve
+      attributes would also arise from one with no attributes.
+      </p>
+
+      <p><b>Termination for instances without attributes.</b>  For
+      these instances, uniqueness and key constraints can be
+      As shown in [[DBCONSTRAINTS]], termination of normalization can be
+      shown by checking that the inference rules are <em>weakly
+      acyclic</em>.  In addition, weak acyclicity can be checked
+      in a modular fashion for our system, because there are only a few possible
+      cycles among statements.  The following table summarizes seven
+      <em>stages</em> of the inference rules; because there are no
+      cycles among stages, it is sufficient to check weak acyclicity
+      of each stage independently.
+      </p>
+      
+      <table border="1">
+	<tr>
+	  <th>Stage #</th>
+	  <th>Inference</th>
+	  <th>Hypotheses</th>
+	  <th>Conclusions</th>
+	</tr>
+	<tr>
+	  <td>1</td>
+	  <td>19, 20, 21, 22</td>
+	  <td class="name">specializationOf, mentionOf</td>
+	  <td class="name">specializationOf, entity</td>
+	</tr>
+	<tr>
+	  <td>2</td>
+	  <td>7, 8, 13, 14</td>
+	  <td class="name">entity, activity, wasAttributedTo, actedOnBehalfOf</td>
+	  <td class="name">wasInvalidatedBy, wasStartedBy, wasEndedBy</td>
+	</tr>	
+	<tr>
+	  <td>3</td>
+	  <td>9, 10</td>
+	  <td class="name">wasStartedBy, wasEndedBy</td>
+	  <td class="name">wasGeneratedBy</td>
+	</tr>	
+	<tr>
+	  <td>4</td>
+	  <td>11, 12</td>
+	  <td class="name">wasDerivedFrom</td>
+	  <td class="name">wasGeneratedBy, used, alternateOf</td>
+	</tr>	
+	<tr>
+	  <td>5</td>
+	  <td>16, 17, 18</td>
+	  <td class="name">alternateOf, entity</td>
+	  <td class="name">alternateOf</td>
+	</tr>	
+	<tr>
+	  <td>6</td>
+	  <td>5, 6</td>
+	  <td class="name">wasInformedBy, generated, used</td>
+	  <td class="name">wasInformedBy, generated, used</td>
+	</tr>
+	<tr>
+	  <td>7</td>
+	  <td>15</td>
+	  <td>many</td>
+	  <td class="name">wasInfluencedBy</td>
+	</tr>	
+
+     </table>
+      <p>
+      For each stage, we show that the stage is weakly acyclic.
+     <ul><li>Stages 1 and 5 have no rules with existential quantifiers,
+      so they are weakly acyclic.
+       </li>
+       <li>Stages 2, 3, 4, and 7 have no cycles among the formulas
+      involved, so they are weakly acyclic.
+       </li>
+       <li>For stage 6, the following graph witnesses weak
+      acyclicity.  The nodes <span class="name">wasGeneratedBy.i</span>,
+      <span class="name">wasInformedBy.i</span>, and <span
+      class="name">used.i</span> denote the <span class="math">i</span>th arguments
+      of the corresponding predicates.  The solid edges are ordinary
+      edges, and the dashed edges are <em>special</em> edges.  These
+      edges are added to the graph following the rules in
+      [[DBCONSTRAINTS]].  Weak
+      acyclicity means that there is no cycle involving a special
+      edge.
+        </li>
+       </ul>
+      </p>
+       
+       <img src="weak-acyclic-6.svg" text="Graph illustrating weak acyclicity of stage 6"/>
+      </p>
+
+      <p><b>Termination for instances with attributes.</b>
+       We can translate an instance with attributes to an alternative,
+       purely relational language by introducing a relation
+       <span class="name">attribute(id,a,v)</span> and replacing every statement of the form
+       <span class="name">r(id;a1,...,a_n,[(k_1,v_1),...,(k_m,v_m)])</span> with
+       <span class="name">r(id;a1,...,a_n),attribute(id,k_1,v_1),...,attribute(id,k_m,v_m)</span>,
+       and similarly for <span class="name">entity</span>, <span class="name">activity</span> and <span class="name">agent</span>
+       attributes.  The inference rules can also be translated so as
+       to work on these instances, and a similar argument to
+       the above shows that inference is terminating on instances with
+       explicit attributes.  Any infinite
+       sequence of normalization steps on the original instance would
+       lead to an infinite sequence of translated normalization steps
+       on instances with explicit attributes.
+       </p>
 </section>
 
 
@@ -4634,5 +4753,5 @@ b'<sub>P(i)</sub></span> and <span class="name">B<sub>i</sub></span> is equivale
  -->
 <!--  LocalWords:  hasMember toplevel sameAs tuple acyclicity isomorphism
  -->
-<!--  LocalWords:  endBundle
+<!--  LocalWords:  endBundle typeof equational acyclic invertible
  -->
