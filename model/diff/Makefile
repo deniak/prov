@@ -18,4 +18,5 @@ rel:
 
 
 c.diff:
-	htmldiff ../releases/ED-prov-constraints-20120723/prov-constraints.html prov-constraints.html > ../diff-c.html
+#	htmldiff ../releases/ED-prov-constraints-20120723/prov-constraints.html prov-constraints.html > ../diff-c.html
+	htmldiff ../releases/WD-prov-constraints-20120503/prov-constraints.html prov-constraints.html > ../diff-c.html
