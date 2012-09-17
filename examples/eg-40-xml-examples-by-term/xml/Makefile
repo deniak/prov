@@ -1,4 +1,4 @@
-SCHEMA = ../../../xml/schema/prov.xsd
+SCHEMA = ex.xsd
 
 validate: 
 	xmllint --noout --schema $(SCHEMA) *.xml
