@@ -1,0 +1,59 @@
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sd:      <http://www.w3.org/ns/sparql-service-description#> .
+@prefix dcat:    <http://www.w3.org/ns/dcat#> .
+@prefix void:    <http://rdfs.org/ns/void#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix prov:    <http://www.w3.org/ns/prov#> .
+@prefix ex:      <http://dvcs.w3.org/hg/prov/raw-file/tip/examples/eg-42-frbr-book-translation/rdf/eg-42-frbr-book-translation.ttl/vocab/#> .
+@prefix :        <http://dvcs.w3.org/hg/prov/raw-file/tip/examples/eg-42-frbr-book-translation/rdf/eg-42-frbr-book-translation.ttl#> .
+@prefix frbr:    <http://purl.org/vocab/frbr/core#> .
+
+<http://dbpedia.org/resource/The_Glass_Palace> 
+    a frbr:Work;
+    frbr:creator <http://dbpedia.org/resource/Amitav_Ghosh>;   # and subproperty to prov:wasAttributedTo
+    prov:wasAttributedTo [
+        a prov:Attribution;
+        prov:agent <http://dbpedia.org/resource/Amitav_Ghosh>; # prop chain would hit prov:wasAttributedTo Amitav , too.
+        prov:hadRole <http://purl.org/spar/pro/author>;
+    ];
+.
+
+<writing-the-engl-book>
+    a prov:Activity;
+    prov:wasAssociatedWith <http://dbpedia.org/resource/Amitav_Ghosh>;
+    prov:startedAtTime "1999-01-01T08:00:00-04:00"^^xsd:dateTime;
+    prov:endedAtTime "1999-06-30T17:00:00-04:00"^^xsd:dateTime;
+.
+
+<http://isbn-for-engl-book> 
+    a frbr:Expression ;
+    frbr:realizationOf <http://dbpedia.org/resource/The_Glass_Palace> ;
+     frbr:realizer <http://dbpedia.org/resource/Amitav_Ghosh>;   # and subproperty to prov:wasAttributedTo
+    # Assumes that Amitav wrote the words down, which must have happened once for _some_ Expression in order for it to have entered the material world.
+.
+
+<http://isbn-for-french-book>  
+    a frbr:Expression ; 
+    frbr:realizationOf <http://dbpedia.org/resource/The_Glass_Palace> ;
+    prov:wasDerivedFrom <http://isbn-for-engl-book>;
+    frbr:realizer <Luc>;   # and subproperty to prov:wasAttributedTo
+    prov:wasDerivedFrom [
+        a prov:Derivation, ex:Translation; ##### <---- Your new class
+        prov:agent <Luc>;
+        prov:hadActivity <writing-the-french-book>;  #### I corrected your Activity reference to the frenchification activity.
+    ];
+.
+
+<writing-the-french-book>
+    a prov:Activity, ex:TranslationActivity; #### <---- Another new class, if you'd like. 
+    owl:differentFrom <writing-the-engl-book>;
+    prov:wasAssociatedWith <Luc>;
+    prov:startedAtTime "2010-01-01T08:00:00-04:00"^^xsd:dateTime;
+    prov:used <http://isbn-for-engl-book> ;
+    prov:generated <http://isbn-for-french-book>  ;
+    prov:endedAtTime "2010-06-30T17:00:00-04:00"^^xsd:dateTime;
+.
