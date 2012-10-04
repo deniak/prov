@@ -1,0 +1,574 @@
+
+<html>
+<head>
+	<meta charset="utf-8"/>
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"/>
+	
+	<title>W3C PROV - A Quick Introduction </title>
+	
+	<meta name="description" content="An Quick Intro to W3C Prov Spectifications"/>
+	<meta name="author" content="Luc Moreau, Paul Groth, Ivan Herman"/>
+	<meta name="viewport" content="width=1024, user-scalable=no"/>
+	
+	<!-- Core and extension CSS files -->
+	<link rel="stylesheet" href="extra.css"/>
+	<link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/core/deck.core.css"/>
+	<link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/extensions/goto/deck.goto.css"/>
+	<link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/extensions/menu/deck.menu.css"/>
+	<link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/extensions/navigation/deck.navigation.css"/>
+	<link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/extensions/status/deck.status.css"/>
+	<link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/extensions/hash/deck.hash.css"/>
+
+    <link rel="stylesheet" href="../deckjs/imakewebthings-deck.js-bb4870a/extensions/notes/deck.notes.css"/>
+	
+	<!-- Theme CSS files (menu swaps these out) -->
+	<link rel="stylesheet" id="style-theme-link" href="../deckjs/imakewebthings-deck.js-bb4870a/themes/style/swiss.css"/>
+
+<!--
+	<link rel="stylesheet" id="transition-theme-link" href="../deckjs/imakewebthings-deck.js-bb4870a/themes/transition/horizontal-slide.css">
+-->
+	
+	<!-- Custom CSS just for this page -->
+	<link rel="stylesheet" href="introduction.css"/>
+	
+    <style type="text/css">
+      .note { font-size:small; margin-left:50px }
+
+table.thinborder {
+	border-width: 1px;
+	border-spacing: 0px;
+	border-style: none;
+	border-color: gray;
+	border-collapse: collapse;
+}
+table.thinborder th {
+	border-width: 1px;
+	padding: 0px;
+	border-style: solid;
+	border-color: gray;
+	-moz-border-radius: ;
+}
+table.thinborder td {
+	border-width: 1px;
+	padding: 2px;
+	border-style: solid;
+	border-color: gray;
+	-moz-border-radius: ;
+}
+.essential {
+    font-weight: bold;
+}
+
+</style>
+
+	<script src="../deckjs/imakewebthings-deck.js-bb4870a/modernizr.custom.js"></script>
+<script type="text/javascript">
+//<!--
+function set_media_clip(media_id, edl, debug_id)
+{
+	var cur_interval = -1;
+	var media = document.getElementById(media_id);
+	var debug = document.getElementById(debug_id);
+var onetime=1;
+
+	function jump_to(new_interval)
+	{
+		if (new_interval >= edl.length) {
+			media.pause();
+			cur_interval = -1;
+		} else {
+			cur_interval = new_interval;
+			media.currentTime = edl[cur_interval][0];
+		}
+	}
+
+	media.addEventListener("loadedmetadata", function(){
+		// cue media to start of first interval
+		jump_to(0);
+	}, false);
+
+	media.addEventListener("play", function(e) {
+		// restart the selected clips when play is clicked again
+		if (cur_interval==-1) {
+			jump_to(0);
+		}
+	}, false);
+
+	media.addEventListener("timeupdate", function(e){
+		var ct = media.currentTime;
+		if (cur_interval==-1) {
+			if (!media.paused) { jump_to(0); }
+		} else
+		if (ct > edl[cur_interval][1]) {
+			jump_to(cur_interval+1);
+			}
+	}, false);
+}
+//-->
+</script>
+    <script src="../jquery/jquery.min.js" class="remove"></script> <!-- http://ajax.googleapis.com/ajax/libs/jquery/1.7.1 -->
+
+
+    <script src="../../../model/glossary.js" class="remove"></script>
+    <script src="../../../model/all-divs.js" class="remove"></script>
+    <script class="remove">
+      function updateGlossaryRefs() {
+        $('.glossary-ref').each(function(index) {
+          var ref=$(this).attr('ref');
+          var span=$(this).attr('withspan')
+          $('#'+ref+'.glossary').contents().clone().appendTo($(this));
+          $(this).attr('prov:hadOriginalSource',glossary_hg);
+          if (span) {
+            $(this).children('dfn').replaceWith(function(){return $('<span>').addClass('dfn').append($(this).contents())});
+          }
+        });
+      }
+
+      function updateOtherRefs() {
+        $('.element-ref').each(function(index) {
+          var ref=$(this).attr('ref');
+          //var span=$(this).attr('withspan')
+          $('#'+ref).clone().appendTo($(this));
+          $(this).attr('prov:hadOriginalSource',divs_hg);
+          //if (span) {
+          //  $(this).children('dfn').replaceWith(function(){return $('<span>').addClass('dfn').append($(this).contents())});
+          //}
+        });
+      }
+      $(document).ready(function(){
+        // if glossary is in a string:
+        $('#glossary_div').html(glossary_string)
+        $('#divs_div').html(divs_string)
+        updateGlossaryRefs();
+        updateOtherRefs();
+
+        $('#glossary_div').html("")
+        $('#divs_div').html("")
+
+      });
+
+    </script>
+
+</head>
+
+<body class="deck-container">
+
+
+
+<div class="slide" id="title-slide">
+	<h2>
+	<img src="http://www.w3.org/Icons/w3c_home">
+	<p></p><p>W3C Prov Specifications - A Quick Introduction</p>
+        <p></p></h2>
+    <h3>
+<p>&nbsp</p>
+
+<p><a href="http://www.w3.org/2011/prov/wiki/Main_Page">The W3C Provenance Working Group</a>
+</p>
+</h3>
+
+
+
+
+</div>
+
+
+<div class="slide" id="title-slide">
+	<h2><p></p><p>Outline</p>
+
+<h4>
+<ul>
+<li> Why Provenance?
+<li> The W3C Working Group on Provenance
+<li> A Quick Introduction to the Data Model
+<li> An Overview of the Specifications
+</ul>
+</h4>
+
+
+</div>
+
+<div class="slide" id="goal">
+<h2>The Goal</h2>
+<h4>
+<ul>
+<li> We should be able to express special “meta” information on the data
+<ul>
+<li> who played what role in creating the data (author, reviewer, etc.)
+<li> view of the full revision chain of the data
+<li> in case of integrated data which part comes from which original data and under what process
+<li> what vocabularies/ontologies/rules were used to generate some portions of the data
+<li>etc.
+</ul>
+</ul>
+</h4>
+</div>
+
+
+<div class="slide" id="provenance-definition">
+
+	<h2>A Definition of Provenance</h2>
+
+
+<p></p>
+<p></p>
+
+<p style="font-size: 150;  ">
+<div class="glossary-ref" ref="glossary-provenance" style="font-size: 150%;  ">
+</div>
+</p>
+
+</div>
+
+
+<div class="slide" id="solution">
+<h2>Lots of application areas need provenance</h2>
+<h4>
+<ul>
+<li>Open Information Systems
+<ul>
+<li>origin of the data, who was responsible for its creation
+</ul>
+<li>Science applications
+<ul>
+<li>how the results were obtained
+</ul>
+<li>News
+<ul>
+origins and references of blogs, news items
+</ul>
+<li>Law
+<ul>
+<li>licensing attribution of documents, data
+<li>privacy information
+</ul>
+<li>Etc.
+</ul>
+
+</h4>
+</div>
+
+<div class="slide" id="solution">
+<h2>Provenance is not a new subject</h2>
+<h4>
+<ul>
+<li>There has been lot of work around
+<ul>
+<li>workflow systems
+<li>databases
+<li>knowledge representation
+<li>information retrieval
+</ul>
+<li>There are communities and vocabularies out there
+<ul>
+<li>Open Provenance Model (OPM)
+<li>Dublin Core
+<li>Provenir ontology
+<li>Provenance vocabulary
+<li>SWAN provenance ontology
+<li>etc.
+</ul>
+</ul>
+</h4>
+</div>
+
+<div class="slide" id="interchange">
+	<h2>Need to Interchange Provenance</h2>
+
+
+<p>
+The idea that a single way of representing and collecting provenance could be adopted internally by all systems does not seem to be realistic today. </p>
+
+<p>Instead, a pragmatic approach is to
+consider a core data model for provenance that allows  domain and application specific representations of provenance to be translated into such a data model and exchanged between systems. </p>
+
+<p>
+Heterogeneous systems can then export their provenance into such a core data model, and applications that need to make sense of provenance in heterogeneous systems can then import it,
+process it, and reason over it.</p>
+
+<p>Thus, the vision is that different provenance-aware systems natively adopt their own model for representing their provenance, but a core provenance data model can be readily adopted as a
+provenance <em>interchange</em> model across such systems.</p>
+
+
+</div>
+
+
+<div class="slide" id="charter">
+
+	<h2>Working Group Charter</h2>
+
+
+  <img src="images/wg-charter.png" alt="charter" style="max-width: 100%; "  />
+
+ <a href="http://lists.w3.org/Archives/Public/public-prov-wg/">http://lists.w3.org/Archives/Public/public-prov-wg/</a>
+
+</div>
+
+
+
+<div class="slide" id="participants">
+
+	<h2>Participants</h2>
+
+
+
+<table>
+<tr valign="top">
+<td>
+<ul>
+<li>DERI Galway
+<li>European Broadcasting Union
+<li>FORTH
+<li>Financial Services Technology Consortium
+<li>DFKI
+<li>IBBT
+<li>IBM
+<li>Library of Congress
+<li>NASA
+<li>National Cancer Institute
+<li>Open Geospatial Consortium
+<li>OpenLink Software
+<li>Oracle
+</ul>
+</td>
+<td>
+<ul>
+<li>Pacific Northwest National Laboratory
+<li>Rensselaer Polytechnic Institute
+<li>Revelytix, Inc
+<li>Newcastle University
+<li>The National Archives
+<li>TopQuadrant
+<li>Universidad Politecnica de Madrid
+<li>University of Edinburgh
+<li>University of Manchester
+<li>University of Oxford
+<li>University of Southampton
+<li>VU University Amsterdam
+<li>Wright State University
+</ul>
+</vr>
+</table>
+
+</div>
+
+
+<div class="slide" id="documents">
+
+	<h2>What is PROV?</h2>
+<h5>
+<ul>
+<li> PROV is a family of specifications that help define how to interchange provenance
+<ul>
+<li> <a href="http://www.w3.org/TR/prov-dm/">PROV-DM</a>, the PROV data model for provenance</li>
+<li> <a href="http://www.w3.org/TR/prov-constraints/">PROV-CONSTRAINTS</a>, a set of constraints applying to the PROV data model;</li>
+<li> <a href="http://www.w3.org/TR/prov-o/">PROV-O</a>, the PROV ontology, an OWL2 ontology allowing the mapping of PROV to RDF];</li>
+<li> <a href="http://www.w3.org/TR/prov-n/">PROV-N</a>, a notation for provenance aimed at human consumption ;</li>
+<li> <a href="http://www.w3.org/TR/prov-aq/">PROV-AQ</a>, the mechanisms for accessing and querying provenance </li>
+<li> <a href="http://www.w3.org/TR/prov-primer/">PROV-PRIMER</a>, a primer for the PROV data model</li>
+</ul>
+</ul>
+<h5>
+
+</div>
+
+
+
+
+<div class="slide" id="start">
+
+	<h2>Where should I start?</h2>
+<ul>
+<li> The <a href="http://www.w3.org/TR/prov-primer/">prov-primer</a> provides an overview and introduction to the data model.
+<li> It covers the basic components of the data model from three different perspectives.
+<li> A worked example of using provenance in online news publication.
+<li> The examples cover using prov in RDF Turtle and the PROV-N notation.
+</ul>
+</div>
+
+
+
+<div class="slide" id="overview-diagram">
+
+	<h2>PROV Starting Points</h2>
+
+  <img src="http://www.w3.org/TR/prov-o/diagrams/starting-points.svg" alt="PROV-DM overview" style="max-width: 150%; width: 80%; "  />
+
+</div>
+
+
+<div class="slide" id="other-terms">
+
+<h2>Some Other Concepts</h2>
+	<h4>PROV contains a variety of other concepts that help express rich provenance</h4>
+
+  <img src="http://www.w3.org/TR/prov-o/diagrams/expanded.svg" alt="other-concepts-prov" style="max-width: 150%; width: 80%; "  />
+
+</div>
+
+<div class="slide" id="dc">
+
+<h2>Relation to Dublin Core</h2>
+	<h4>
+	<ul>
+	<li>Dublin Core and PROV can be mapped together</li>
+	<li>In some areas, PROV expands on Dublin Core allowing for richer provenance
+	<li>PROV also adds information that cannot be expressed in Dublin Core.
+	<li> A Mappings working draft is at: 
+	<ul>
+	<li>https://dvcs.w3.org/hg/prov/raw-file/6b795ed2e6c9/dc-note/Overview.html
+	</ul>
+    </h4>
+</div>
+
+<div class="slide" id="dc">
+
+<h2>Implementations</h2>
+	<h4>
+	<ul>
+	<li>There are already a number of implementations using PROV</li>
+	<ul>
+	<li> Vocabularies
+	<li> Software
+	</ul>
+<li> See http://www.w3.org/2011/prov/wiki/ProvImplementations
+	<li>We encourage you to mark-up your data using PROV and write software that outputs PROV
+
+</ul>
+	
+    </h4>
+    	<h3>Help us make a provenance-aware Web!</h3>
+</div>
+
+<div class="slide" id="Conclusion">
+
+	<h2>Conclusion:</h2>
+
+<ul>
+<li>The Rec Track documents are almost in CR
+<li>Plan is to finish the work in March 2013
+<li>Specifications:
+
+</ul>
+
+<table border="1" style="margin-left: auto; margin-right: auto;">
+
+
+<tr><td>prov-primer</td>
+   <td><a href="http://www.w3.org/TR/prov-primer/">http://www.w3.org/TR/prov-primer/</a></td></tr>
+
+<tr><td>prov-o</td>
+   <td><a href="http://www.w3.org/TR/prov-o/">http://www.w3.org/TR/prov-o/</a></td></tr>
+
+
+<tr><td>prov-dm</td>
+   <td><a href="http://www.w3.org/TR/prov-dm/">http://www.w3.org/TR/prov-dm/</a></td></tr>
+
+<tr><td>prov-dm-constraints</td>
+   <td><a href="http://www.w3.org/TR/prov-dm-constraints/">http://www.w3.org/TR/prov-dm-constraints/</a></td></tr>
+
+<tr><td>prov-n</td>
+   <td><a href="http://www.w3.org/TR/prov-n/">http://www.w3.org/TR/prov-n/</a></td></tr>
+
+<tr><td>prov-aq</td>
+   <td><a href="http://www.w3.org/TR/prov-aq/">http://www.w3.org/TR/prov-aq/</a></td></tr>
+
+<tr><td>prov-sem</td>
+   <td>work in progress</td></tr>
+
+<tr><td>prov-xml</td>
+   <td>work in progress</td></tr>
+
+<tr><td>best practice</td>
+   <td>PROV-DC mapping. work in progress</td></tr>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+<!-- ---------------------------------------------------------------------- -->
+
+
+
+<div id="glossary_div" class="remove">
+<p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><p><!-- glossary loaded from glossary.js will be hooked up here,
+     class remove, will remove this element from the final output.
+-->
+</div>
+
+<div id="divs_div" class="remove">
+<!-- divs loaded from all-divs.js will be hooked up here,
+     class remove, will remove this element from the final output.
+-->
+</div>
+
+
+
+
+<a href="#" class="deck-prev-link" title="Previous">&#8592;</a>
+<a href="#" class="deck-next-link" title="Next">&#8594;</a>
+
+<p class="deck-status">
+	<span class="deck-status-current"></span>
+	/
+	<span class="deck-status-total"></span>
+</p>
+
+<form action="." method="get" class="goto-form">
+	<label for="goto-slide">Go to slide:</label>
+	<input type="number" name="slidenum" id="goto-slide"></input>
+	<input type="submit" value="Go"></input>
+</form>
+
+<a href="." title="Permalink to this slide" class="deck-permalink">#</a>
+
+<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.6.1/jquery.js"></script>
+
+<!-- <script>window.jQuery || document.write('<script src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.6.1.min.js">\x3C/script>')</script>-->
+
+<script>window.jQuery</script>
+
+<!-- Deck Core and extensions -->
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/core/deck.core.js"></script>
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/extensions/menu/deck.menu.js"></script>
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/extensions/goto/deck.goto.js"></script>
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/extensions/status/deck.status.js"></script>
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/extensions/navigation/deck.navigation.js"></script>
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/extensions/hash/deck.hash.js"></script>
+<script src="../deckjs/imakewebthings-deck.js-bb4870a/extensions/notes/deck.notes.js"></script>
+
+
+<!-- Place the following snippet at the bottom of the deck container. -->
+<div class="deck-notes" style="display: none; ">
+  <a href="#" class="deck-hide-notes deck-note-button">Hide</a>
+  <div class="deck-note-container">my sub note 4</div>  <!--  style="display: none; " -->
+</div>
+
+<div class="deck-show-notes">
+  <a href="#" class="deck-note-button">Show Speaker Notes</a>
+</div>
+
+<!-- Specific to this page -->
+<script src="introduction.js">
+</script>
+
+<script>
+
+$(function() {
+    $(document).bind('deck.change', function(event, from, to) {
+        $.deck('getSlide', from).children('video, audio').map(
+            function(){ this.pause(); }
+        );
+    });
+});
+
+</script>
+</body>
+</html>
