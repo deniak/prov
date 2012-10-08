@@ -3,20 +3,29 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#>.
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
  CONSTRUCT {
-    ?document a prov:Entity .
+    ?document a prov:Entity ;
 		prov:wasAttributedTo ?agent .
+		
     ?agent a prov:Agent .
+	
+	_:used_entity a prov:Entity;
+		prov:specializationOf ?document.
+		
     _:activity a prov:Activity, prov:PublicationActivity ;
+		prov:used _:used_entity;
 		prov:wasAssociatedWith ?agent ;
 		prov:qualifiedAssociation [ 
 			a prov:Association ;
 			prov:agent ?agent ;
 			prov:hadRole prov:PublisherRole .
-		]
+		].
+		
     _:resulting_entity a prov:Entity ;
+		prov:wasDerivedFrom _:used_entity
 		prov:specializationOf ?document ;
 		prov:wasGeneratedBy _:activity ;
 		prov:wasAttributedTo ?agent .
+		
  } WHERE {
     ?document dct:publisher ?agent .
  }
