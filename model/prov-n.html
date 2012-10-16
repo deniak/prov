@@ -408,7 +408,7 @@ PROV-N has several known uses:
 <p>Its target audience is twofold:
 <ul>
 <li>Developers of provenance management applications, as well as implementors of new PROV data model encodings, and thus in particular of PROV-N parsers. These readers may be interested in the entire structure of the grammar, starting from the top level nonterminal 
-<code><a class="grammarRef" href="#prod-bundle">bundle</a></code>.</li>
+<code><a class="grammarRef" href="#prod-document">document</a></code>.</li>
 <li>Readers of the  [[PROV-DM]] and of  [[PROV-CONSTRAINTS]] documents, who are interested in the details of the formal language underpinning the notation used in the examples and in the definition of the constraints. Those readers may find the  <code><a class="grammarRef" href="#prod-expression">expression</a></code> nonterminal a useful entry point into the grammar.</li>
 </ul>
 
@@ -423,7 +423,7 @@ PROV-N has several known uses:
 
 <p><a href="#prov-n-expressions">Section 3</a> presents the grammar of all expressions of the language grouped according to the PROV data model components.</p>
 
-<p><a href="#toplevelBundle">Section 4</a> defines the grammar of toplevel bundles, a house-keeping construct of PROV-N capable of packaging up PROV-N expressions and namespace declarations.</p>
+<p><a href="#document">Section 4</a> defines the grammar of document, a house-keeping construct of PROV-N capable of packaging up PROV-N expressions and namespace declarations.</p>
 
 <p><a href="#extensibility">Section 5</a> defines the extensibility mechanism for the PROV-N notation.</p>
 
@@ -612,7 +612,7 @@ provides the structure for the <em>core expressions</em> of PROV-N.
 <p>Each of the symbols included in <code>expression</code> above, i.e., <code><a class="grammarRef" href="#prod-entityExpression">entityExpression</a></code>,  <code><a class="grammarRef" href="#prod-activityExpression">activityExpression</a></code> etc., corresponds to one concept (e.g., Entity, Activity, etc.) of the PROV data model.</p>
 
 
-<p>Alternatively,  the production rule <code><a href="#prod-bundle"><span class="grammarRef">bundle</span></a></code>
+<p>Alternatively,  the production rule <code><a href="#prod-document"><span class="grammarRef">document</span></a></code>
 provides the overall structure of PROV-N descriptions.  It is a wrapper  for
  a set of expressions, such that the text for an element matches the corresponding <code><a class="grammarRef" href="#prod-expression">expression</a></code> production,  and some namespace declarations.</p>
 
@@ -1790,12 +1790,12 @@ wasInfluencedBy(id; e2,e1)
 <h4>Bundle Constructor</h4>
 
 <table class="grammar">
-<tbody class="grammar-ref" data-ref="prod-namedBundle"></tbody>
+<tbody class="grammar-ref" data-ref="prod-bundle"></tbody>
 </table>
 
-<p>Named bundles cannot be nested because <code><a class="grammarRef" href="#prod-namedBundle">namedBundle</a></code> is not an <code><a class="grammarRef" href="#prod-expression">expression</a></code>, and therefore cannot occurs inside another <code><a class="grammarRef" href="#prod-namedBundle">namedBundle</a></code>.</p>
+<p>Bundles cannot be nested because <code><a class="grammarRef" href="#prod-bundle">bundle</a></code> is not an <code><a class="grammarRef" href="#prod-expression">expression</a></code>, and therefore cannot occurs inside another <code><a class="grammarRef" href="#prod-bundle">bundle</a></code>.</p>
 
-<p>Named bundles are self-contained: each identifier occuring in a named bundle, including the bundle identifier itself, MUST be interpreted with respect to the namespace declarations of that bundle. In other words, for every identifier with a prefix <code>p</code> within a named bundle, there MUST be a namespace declaration for <code>p</code> in this named bundled; for every identifier  without prefix, there MUST be a default namespace declaration  in this named bundled.</p>
+<p>Bundles are self-contained: each identifier occuring in a bundle, including the bundle identifier itself, MUST be interpreted with respect to the namespace declarations of that bundle. In other words, for every identifier with a prefix <code>p</code> within a bundle, there MUST be a namespace declaration for <code>p</code> in this bundled; for every identifier  without prefix, there MUST be a default namespace declaration  in this bundle.</p>
 
 <div class="anexample">
     <pre class="codeexample">
@@ -2207,7 +2207,7 @@ Instead, among those characters, those that are permitted in SPARQL
 <div class="anexample" id="anexample-qualified-name">
 <p>Examples of articles on the BBC Web site seen as  entities.</p>
 <pre class="codeexample">
-bundle
+document
   prefix bbc &lt;http://www.bbc.co.uk/&gt;
   prefix bbcNews &lt;http://www.bbc.co.uk/news/&gt;
 
@@ -2217,7 +2217,7 @@ bundle
 
   entity(bbcNews:)                      // an alternative way of referring to the bbc news site
 
-endBundle
+endDocument
 </pre>
 </div>
 
@@ -2225,7 +2225,7 @@ endBundle
 <div class="anexample" id="anexample-qualified-name2">
 <p>Examples of entities with declared and default namespace.</p>
 <pre class="codeexample">
-bundle
+document
   default &lt;http://example.org/2/&gt;
   prefix ex &lt;http://example.org/1/&gt;
 
@@ -2237,7 +2237,7 @@ bundle
   entity(4567)     //  corresponds to IRI http://example.org/2/4567
   entity(c/)       //  corresponds to IRI http://example.org/2/c/
   entity(ex:/)     //  corresponds to IRI http://example.org/1//
-endBundle
+endDocument
 </pre>
 </div>
 
@@ -2245,7 +2245,7 @@ endBundle
 <div class="anexample" id="anexample-qualified-name3">
 <p>Examples of \-escaped characters.</p>
 <pre class="codeexample">
-bundle
+document
   prefix ex &lt;http://example.org/&gt;
   default &lt;http://example.org/default&gt;
 
@@ -2255,7 +2255,7 @@ bundle
 
   used(-;a1,e1,-)                // identifier not specified for usage  
   used(\-;a1,e1,-)               // usage identifier corresponds to http://example.org/default-
-endBundle
+endDocument
 </pre>
 </div>
 
@@ -2473,9 +2473,9 @@ used(ex:act2, ar3:0111, 2011-11-16T16:00:00)
 A <code><a class="grammarRef" href="#prod-defaultNamespaceDeclaration">defaultNamespaceDeclaration</a></code> consists of a namespace. Every qualified name without prefix in the scope of this declaration belongs to this namespace. Scope of a declaration is specified as follows:</p>
 <ul>
 <li> 
-The scope of a namespace declaration directly occurring in a <code><a class="grammarRef" href="#prod-namedBundle">namedBundle</a></code> is the <code><a class="grammarRef" href="#prod-namedBundle">namedBundle</a></code> itself;</li>
+The scope of a namespace declaration directly occurring in a <code><a class="grammarRef" href="#prod-bundle">bundle</a></code> is the <code><a class="grammarRef" href="#prod-bundle">bundle</a></code> itself;</li>
 <li>
-the scope of a namespace declaration directly occurring in a <code><a class="grammarRef" href="#prod-bundle">toplevel bundle</a></code> is the <code><a class="grammarRef" href="#prod-bundle">toplevel bundle</a></code> itself, except and <code><a class="grammarRef" href="#prod-namedBundle">namedBundle</a></code> it may contain.</li>
+the scope of a namespace declaration directly occurring in a <code><a class="grammarRef" href="#prod-document">document</a></code> is the <code><a class="grammarRef" href="#prod-document">document</a></code> itself, except the <code><a class="grammarRef" href="#prod-bundle">bundles</a></code> it may contain.</li>
 </ul>
 
 <p>A set of namespace declarations <code><a class="grammarRef" href="#prod-namespaceDeclarations">namespaceDeclarations</a></code> MUST NOT re-declare the same prefix.</p>
@@ -2487,24 +2487,24 @@ the scope of a namespace declaration directly occurring in a <code><a class="gra
 <div class="anexample" id="anexample-namespace">
 <p>The following example declares three namespaces, one default, and two with explicit prefixes <span class="name">ex1</span> and <span class="name">ex2</span>.</p>
 <pre class="codeexample">
-bundle
+document
   default &lt;http://example.org/0/&gt;
   prefix ex1 &lt;http://example.org/1/&gt;
   prefix ex2 &lt;http://example.org/2/&gt;
 ...
-endBundle
+endDocument
 </pre>
 </div>
 
 
 <div class="anexample" id="anexample-namespace-scope">
-<p>In the following example, a toplevel bundle declares a default namespace and the occurrence of
-<code>e001</code> directly occurring in the toplevel bundle refers to that namespace.
-A nested named bundle also declares a default namespace, but with a different IRI.
-In that named bundle, the occurrences of
+<p>In the following example, a document declares a default namespace and the occurrence of
+<code>e001</code> directly occurring in the document refers to that namespace.
+A nested bundle also declares a default namespace, but with a different IRI.
+In that  bundle, the occurrences of
 <code>e001</code>, including for the bundle name, refer to the latest default namespace.</p>
 <pre class="codeexample">
-bundle
+document
   default &lt;http://example.org/1/&gt;
   entity(e001)                             // IRI: http://example.org/1/e001
 
@@ -2512,7 +2512,7 @@ bundle
     default &lt;http://example.org/2/&gt;
     entity(e001)                           // IRI: http://example.org/2/e001
   endBundle
-endBundle
+endDocument
 </pre>
 </div>
 
@@ -2583,48 +2583,48 @@ Some of the grammar productions allow for expressions that are syntactically cor
 
 
 
-<section id="toplevelBundle">
-<h4>Toplevel Bundle</h4>
+<section id="document">
+<h4>Document</h4>
 
-<p>A <dfn>toplevel bundle</dfn> is a house-keeping construct of PROV-N capable of packaging up PROV-N <a title="expression">expressions</a> and namespace declarations.  A toplevel bundle forms a self-contained package of provenance descriptions for the purpose of <em>exchanging</em> them.  A toplevel bundle may be used
+<p>A <dfn>document</dfn> is a house-keeping construct of PROV-N capable of packaging up PROV-N <a title="expression">expressions</a> and namespace declarations.  A document forms a self-contained package of provenance descriptions for the purpose of <em>exchanging</em> them.  A document may be used
  to  package up PROV-N <a title="record">expressions</a> in response to a request for the provenance of something ([[PROV-AQ]]).</p>
 
-<p> Given its status of house keeping construct for the purpose of exchanging provenance expressions,  a toplevel bundle is not defined as a PROV-N expression (production <code class="content"><a class="grammarRef" href="#prod-expression">expression</a></code>).</p> 
+<p> Given its status of house keeping construct for the purpose of exchanging provenance expressions,  a document is not defined as a PROV-N expression (production <code class="content"><a class="grammarRef" href="#prod-expression">expression</a></code>).</p> 
 
 
 
 
 
-<p>A toplevel bundle's text matches the <code class="content"><a class="grammarRef"
- href="#prod-bundle">bundle</a></code> production.</p>
+<p>A document's text matches the <code class="content"><a class="grammarRef"
+ href="#prod-document">document</a></code> production.</p>
 
 <table class="grammar">
-<tbody class="grammar-ref" data-ref="prod-bundle"></tbody>
+<tbody class="grammar-ref" data-ref="prod-document"></tbody>
 </table>
 
-<p>A toplevel bundle contains:
+<p>A document contains:
 <ul>
 <li><em>namespaceDeclarations</em>: a set of namespace declarations <code><a class="grammarRef" href="#prod-namespaceDeclarations">namespaceDeclarations</a></code>, declaring namespaces and associated prefixes, which can be used in <a
 title="attribute">attributes</a> and  <a title="identifier">identifiers</a> occurring inside  <span class="name">exprs</span>;</li>
 <li><em>expressions</em>:  a set of expressions matching <code><a class="grammarRef" href="#prod-expression">expression</a></code>;</li>
-<li><em>namedBundles</em>:  a  set of
-<code><a class="grammarRef" href="#prod-namedBundle">namedBundle</a></code>.</li>
+<li><em>bundles</em>:  a  set of
+<code><a class="grammarRef" href="#prod-bundle">bundle</a></code>.</li>
 </ul>
 
 
-<p>Thus, named bundles can occur inside a toplevel bundle. 
-Named bundles are self-contained: each identifier occuring in a named bundle, including the named bundle's identifier itself, MUST be interpreted with respect to the namespace declarations of that named bundle. In other words, named bundles SHOULD not inherit namespaces declarations from the toplevel bundle.
+<p>Thus, bundles can occur inside a document. 
+Bundles are self-contained: each identifier occuring in a bundle, including the bundle's identifier itself, MUST be interpreted with respect to the namespace declarations of that  bundle. In other words,  bundles SHOULD not inherit namespaces declarations from the document.
 </p>
 
 
 
 <div class="anexample">
 <p>
-The following bundle contains expressions related to the provenance of entity 
+The following document contains expressions related to the provenance of entity 
 <span class="name">e2</span>.
 </p>
 <pre class="codeexample">
-bundle
+document
   default &lt;http://anotherexample.org/&gt;
   prefix ex &lt;http://example.org/&gt;
 
@@ -2635,7 +2635,7 @@ bundle
   wasAssociatedWith(a1, ag2, -, [prov:role="author"])
   agent(ag2, [ prov:type='prov:Person', ex:name="Bob" ])
 
-endBundle
+endDocument
 </pre>
 <p>This container could for instance be returned as the result of a query to a provenance store for the provenance of entity <span class="name">e2</span> [[PROV-AQ]].  
 </p>
@@ -2701,96 +2701,6 @@ Note that the generic <code class="content"><a class="grammarRef"
 
 </section>
 
-<!--
-<section  id="account">
-<h3>Account</h3>
-
-<p>The PROV data model has introduced a notion of account by which a set of provenance descriptions can be bundled up and named.  The PROV data model <em>assumes</em> the existence of mechanisms to implement accounts, but such mechanisms remain outside its scope.  It is suggested that specific serializations may offer solutions to name bundles of descriptions. </p>
-
-<p>Given that the primary motivation for PROV-N is to provide a notation aimed at human consumption, it is therefore appropriate to introduce a notation for accounts, which would include an account name and a bundle of expressions.</p>
-
-
-
-<p>An account, written <span class="name">account(id, exprs)</span> in PROV-N, contains:</p>
-<ul>
-<li><em>id</em>: an identifier  that identifies this account;</li>
-<li><em>expressions</em>: a set <span class="name">exprs</span> of expressions;</li>
-</ul>
-
-<p>In PROV-N, an account's text matches the <span class="nonterminal">accountExpression</span> production of the grammar.</p>
-
-<div class='grammar'>
-<span class="nonterminal">accountExpression</span>&nbsp;::=  
-<span class="name">account</span> 
-<span class="name">(</span> 
-<span class="nonterminal">identifier</span> 
-<span class="name">,</span> 
-<span class="plus">
-<span class="nonterminal">expression</span> </span>
-<span class="name">)</span> 
-</div>
-
-<p>It is also useful to package up one or more account expressions in an toplevel bundle, for interchange purpose. Hence,  <span class="nonterminal">expressionContainer</span> is revised as follows. </p>
-
-<div class='grammar'>
-<span class="nonterminal">expressionContainer</span> ::=  
-<span class="name">container</span> 
-<span class="nonterminal">namespaceDeclarations</span> 
-<span class="plus"> <span class="nonterminal">expression</span> </span>
-<span class="name">endContainer</span>   <br/>
-| <span class="name">container</span> 
-<span class="nonterminal">namespaceDeclarations</span> 
-<span class="plus"> <span class="nonterminal">accountExpression</span> </span>
-<span class="name">endContainer</span>  
-</div>
-
-
-
-<div class="anexample">
-<p>
-The following container </p>
-<pre class="codeexample">
-container
-  prefix ex &lt;http://example.org/&gt;
-
-  account(ex:acc1,...)
-  account(ex:acc2,...)
-endContainer
-</pre>
-<p> illustrates how two accounts with identifiers <span class="name">ex:acc1</span> and <span class="name">ex:acc2</span> can be returned in a PROV-N serialization of the provenance of
-something.
-</p>
-</div>
-
-
-<div class="anexample">
-<p>
-The following container </p>
-<pre class="codeexample">
-container
-  prefix ex &lt;http://example.org/&gt;
-  ...
-
-  account(ex:acc1,
-      entity(tr:WD-prov-dm-20111018, [ prov:type="pr:RecsWD" %% xsd:QName ])
-      entity(tr:WD-prov-dm-20111215, [ prov:type="pr:RecsWD" %% xsd:QName ])
-      ...
-      wasAssociatedWith(ex:pub2, w3:Consortium, pr:rec-advance))
-
-  account(ex:acc2,
-      entity(ex:acc1, [prov:type="prov:Account" %% xsd:QName ])
-      wasAttributedTo(ex1:acc1, w3:Consortium))
-
-endContainer
-</pre>
-<p> illustrates a first account, with identifier <span class="name">ex:acc1</span>, containing expressions describing the provenance  of the technical report <span class="name">tr:WD-prov-dm-20111215</span>, and a second account <span class="name">ex:acc2</span>, describing the provenance of the first.  In account <span class="name">ex:acc2</span>, <span class="name">ex:acc1</span> is the identifier of an entity of type <span class="name">prov:Account</span>.
-</p>
-</div>
-
-
-</section>
-
--->
 
 <section  id="media-type">
 <h3>Media Type</h3>
@@ -2855,7 +2765,7 @@ Identifiers (IRIs)</a> [[!RFC3987]] Section 8.
       <dd>No widely deployed applications are known to use this media type. It may be used by some web services and clients consuming their data.</dd> 
       <dt>Additional information:</dt> 
       <dt>Magic number(s):</dt> 
-      <dd>PROV-N documents may have the strings 'bundle' near the beginning of the document.</dd> 
+      <dd>PROV-N documents may have the strings 'document' near the beginning of the document.</dd> 
       <dt>File extension(s):</dt> 
       <dd>".provn"</dd> 
       <dt>Base URI:</dt> 
