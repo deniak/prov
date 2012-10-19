@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/90c3e84c18cd/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/d005d76ab405/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -280,7 +280,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-value-attribute">   ' + 
-'The attribute <dfn id="concept-value-attribute" title="value-attribute"><span class="name">prov:value</span></dfn>  provides a <a>Value</a> for an entity. ' + 
+'The attribute <dfn id="concept-value-attribute" title="value-attribute"><span class="name">prov:value</span></dfn>  provides a value  that is a direct representation of an entity as a PROV-DM <a title="value">Value</a>. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance-service">   ' + 
