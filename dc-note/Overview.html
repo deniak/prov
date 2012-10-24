@@ -637,6 +637,8 @@ The Dublin Core elements are considered legacy and the use of the DCMI terms is 
  prefix is used for the terms.
 
 Consider the following example for a metadata record:
+</p><p>
+<a href="#example1">Example 1</a>: a simple metadata record:
 <pre class="example" id="example1">
  ex:doc1 dct:title "A mapping from Dublin Core..." ;
     dct:creator ex:kai, ex:daniel, ex:simon, ex:michael ;
@@ -795,7 +797,7 @@ In summary, the DCMI terms – and therefore any Dublin Core metadata record –
  into the different characteristics of both data models (in particular it explains PROV from a Dublin Core point of view).
  Second, such a mapping can be used to extract PROV data from the huge amount of Dublin Core data that is available on 
  the Web today. Third, it can translate PROV data to Dublin Core and make it accessible for applications that
- understand Dublin Core. And not least, it can lower the barrier to adopt PROV, as simple Dublin Core statements can be
+ understand Dublin Core. Last, but not least, it can lower the barrier to adopt PROV, as simple Dublin Core statements can be
  used as starting point to generate PROV data. </p>
 <div id="basic" class="section">
 <h3>2.1 Basic considerations </h3>
@@ -846,7 +848,8 @@ metadata record describes the resulting document as a whole,
 	<div id = "figure_mapping_example" class="figure" style="text-align: center;">
 	<img src="img/example1.png"></img>
 	<div style="text-align: center;">
-	<a href="#figure_mapping_example">Figure 1</a>. A mapping example creating blank nodes for each state of the resource.	
+	<a href="#figure_mapping_example">Figure 1</a>. A mapping example creating blank nodes for each state of the resource. In PROV entities are represented
+with circles, activities with rectangles and agents with pentagons.	
 	</div>
 	</div>
 </p><p>	
@@ -889,7 +892,7 @@ Here, we can deal with more specific questions like the following:
 <!--Direct mappings can particularly be provided for classes and the “shortcuts”, i.e. the direct relationships in PROV between
  an entity and an agent or an entity and a date.-->
 The direct mappings provide basic interoperability using the integration mechanisms of RDF. By means
- of RDFS-reasoning, any PROV application can at least make some sense from Dublin Core data. The direct mappings also
+ of OWL 2 RL reasoning, any PROV application can at least make some sense from Dublin Core data. The direct mappings also
  contribute to the formal definition of the vocabularies by translating them to PROV.</p>
  <p>Dublin Core, while less complex from a modeling perspective,
  is more specific about the type of the activity taking place. PROV provides general attribution, and
@@ -1001,10 +1004,10 @@ The direct mappings provide basic interoperability using the integration mechani
 		<td><b>dct:dateAccepted</b></td>
 		<td>rdfs:subPropertyOf</td>
 		<td>prov:generatedAtTime</td>
-		<td>The rationale is similar to the previous 2 properties: the version of the resource which was accepted could be different from the created or issued one.</td>
+		<td>The rationale is similar to the previous two properties: the version of the resource which was accepted could be different from the created or issued one.</td>
 	</tr>
 	<tr>
-		<td><b>dct:dateCopyRighted</b></td>
+		<td><b>dct:dateCopyrighted</b></td>
 		<td>rdfs:subPropertyOf</td>
 		<td>prov:generatedAtTime</td>
 		<td>See <code>dct:dateAccepted</code></td>
@@ -1025,13 +1028,13 @@ The direct mappings provide basic interoperability using the integration mechani
 </table>
 </div>
 With the direct mapping, a metadata record such as <a href="#example1">example 1</a> will infer that 
-the resource was <code>prov:generatedAtTime</code> at two different times. Although this may seem inconsistent, it is supported by PROV and it is due the difference 
+the resource was <code>prov:generatedAtTime</code> at two different times. Although this may seem inconsistent, it is supported by PROV and it is due to the difference 
 between Dublin Core and PROV resources: while the former conflates more than one version or "state" of the resource in a single entity, the latter
-proposes to separate all of them. Thus, the mapping would produce provenance that would comply with the current definition of entity but
-it would not comply with all the PROV constraints [<a href="#bib-Constraints">PROV_CONSTRAINTS]</a>.
+proposes to separate all of them. Thus, the mapping produces provenance that complies with the current definition of entity but
+it does not comply with all the PROV constraints [<a href="#bib-Constraints">PROV_CONSTRAINTS]</a>.
 </p>
 <p>
-Some properties have been found to be superproperties of certain prov concepts. The summary can be seen below in <a href="#list_of_direct_mappings2">Table 4</a>:
+Some properties have been found to be superproperties of certain prov concepts. These can be seen below in <a href="#list_of_direct_mappings2">Table 4</a>:
 <!-- SHOULD ADD THIS FOR EACH
 <pre rel="prov:wasQuotedFrom" resource="http://dvcs.w3.org/hg/prov/raw-file/tip/examples/eg-24-prov-o-html-examples/rdf/create/rdf/property_qualifiedAttribution.ttl"
 -->
@@ -1276,20 +1279,20 @@ When using Dublin Core terms, it is usual to see that a resource is annotated wi
 <h5 id="term_created"><span class="secno">2.5.2.1 </span>dct:created</h5> 
 </p><p><pre class="code">
  CONSTRUCT{
- ?document           a                         prov:Entity .
+ ?document a  prov:Entity .
 					
- _:activity          a                         prov:Activity, prov:CreationActivity ;
+ _:activity a prov:Activity, prov:CreationActivity ;
 				 
  # The “output”
- _:created_entity    a                         prov:Entity ;
-                     prov:specializationOf     ?document ;
-                     prov:wasGeneratedBy       _:activity ;
-                     prov:wasGeneratedAtTime      ?date;
-                     prov:qualifiedGeneration  [ 
-                         a prov:Generation ;
-                         prov:atTime ?date  ;
-                         prov:activity _:activity . 
-                     ] .
+ _:created_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime ?date;
+            prov:qualifiedGeneration [ 
+                a prov:Generation ;
+                prov:atTime ?date  ;
+                prov:activity _:activity . 
+            ] .
  } WHERE { 
   ?document dct:created ?date.
  }
@@ -1297,26 +1300,26 @@ When using Dublin Core terms, it is usual to see that a resource is annotated wi
 <h5 id="term_issued"><span class="secno">2.5.2.2 </span>dct:issued</h5> 
 <p><pre class="code">
  CONSTRUCT{
- ?document        a                         prov:Entity .
+ ?document a prov:Entity .
  
- _:activity       a                         prov:Activity, prov:PublicationActivity ;
-                  prov:used                 _:used_entity .
+ _:activity a prov:Activity, prov:PublicationActivity ;
+            prov:used _:used_entity .
 				  
 # The “input”
- _:used_entity    a                         prov:Entity .
-                  prov:specializationOf     ?document .
+ _:used_entity a prov:Entity .
+            prov:specializationOf ?document .
 				  
  # The “output”
- _:iss_entity     a                         prov:Entity ;
-                  prov:specializationOf     ?document ;
-                  prov:wasGeneratedBy       _:activity ;
-                  prov:wasGeneratedAtTime   ?date;
-                  prov:wasDerivedFrom       _:used_entity ;
-                  prov:qualifiedGeneration  [ 
-                         a prov:Generation ;
-                         prov:atTime ?date  ;
-                         prov:activity _:activity . 
-                  ] .   
+ _:iss_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime ?date;
+            prov:wasDerivedFrom _:used_entity ;
+            prov:qualifiedGeneration [ 
+                 a prov:Generation ;
+                 prov:atTime ?date  ;
+                 prov:activity _:activity . 
+            ] .   
  } WHERE { 
   ?document dct:issued ?date.
  }
@@ -1327,26 +1330,26 @@ When using Dublin Core terms, it is usual to see that a resource is annotated wi
 As seen with the previous terms, most entity/date properties will have a similar structure.
 </p><p><pre class="code"> 
  CONSTRUCT{
- ?document             a                         prov:Entity .
+ ?document a prov:Entity .
  
- _:activity            a                         prov:Activity, prov:ModificationActivity ;
-                       prov:used                 _:used_entity .
+ _:activity a prov:Activity, prov:ModificationActivity ;
+            prov:used _:used_entity .
 				  
 # The “input”
- _:used_entity         a                         prov:Entity .
-                       prov:specializationOf     ?document .
+ _:used_entity a prov:Entity .
+            prov:specializationOf ?document .
 				  
  # The “output”
- _:modified_entity     a                         prov:Entity ;
-                       prov:specializationOf     ?document ;
-                       prov:wasGeneratedBy       _:activity ;
-                       prov:wasGeneratedAtTime   ?date;
-                       prov:wasDerivedFrom       _:used_entity ;
-                       prov:qualifiedGeneration  [ 
-                              a prov:Generation ;
-                              prov:atTime ?date  ;
-                              prov:activity _:activity . 
-                       ] .   
+ _:modified_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime ?date;
+            prov:wasDerivedFrom _:used_entity ;
+            prov:qualifiedGeneration  [ 
+                 a prov:Generation ;
+                 prov:atTime ?date  ;
+                 prov:activity _:activity . 
+            ] .   
  } WHERE { 
   ?document dct:modified ?date.
  }
@@ -1355,26 +1358,26 @@ As seen with the previous terms, most entity/date properties will have a similar
 <h5 id="term_dateAccepted"><span class="secno">2.5.2.4 </span>dct:dateAccepted</h5> 
 </p><p><pre class="code"> 
  CONSTRUCT{
- ?document             a                         prov:Entity .
+ ?document a prov:Entity .
  
- _:activity            a                         prov:Activity, prov:AcceptanceActivity ;
-                       prov:used                 _:used_entity .
+ _:activity a prov:Activity, prov:AcceptanceActivity ;
+            prov:used _:used_entity .
 				  
 # The “input”
- _:used_entity         a                         prov:Entity .
-                       prov:specializationOf     ?document .
+ _:used_entity a prov:Entity .
+            prov:specializationOf ?document .
 				  
  # The “output”
- _:accepted_entity     a                         prov:Entity ;
-                       prov:specializationOf     ?document ;
-                       prov:wasGeneratedBy       _:activity ;
-                       prov:wasGeneratedAtTime   ?date;
-                       prov:wasDerivedFrom       _:used_entity ;
-                       prov:qualifiedGeneration  [ 
-                              a prov:Generation ;
-                              prov:atTime ?date  ;
-                              prov:activity _:activity . 
-                       ] .   
+ _:accepted_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime   ?date;
+            prov:wasDerivedFrom       _:used_entity ;
+            prov:qualifiedGeneration  [ 
+                 a prov:Generation ;
+                 prov:atTime ?date  ;
+                 prov:activity _:activity . 
+            ] .   
  } WHERE { 
   ?document dct:dateAccepted ?date.
  }
@@ -1383,26 +1386,26 @@ As seen with the previous terms, most entity/date properties will have a similar
 <h5 id="term_dateCopyRighted"><span class="secno">2.5.2.5 </span>dct:dateCopyrighted</h5> 
 <p><pre class="code">
  CONSTRUCT{
- ?document                a                         prov:Entity .
+ ?document a prov:Entity .
  
- _:activity               a                         prov:Activity, prov:CopyrightingActivity ;
-                          prov:used                 _:used_entity .
+ _:activity a prov:Activity, prov:CopyrightingActivity ;
+            prov:used _:used_entity .
 				  
 # The “input”
- _:used_entity            a                         prov:Entity .
-                          prov:specializationOf     ?document .
+ _:used_entity a prov:Entity .
+            prov:specializationOf ?document .
 				  
  # The “output”
- _:copyrighted_entity     a                         prov:Entity ;
-                          prov:specializationOf     ?document ;
-                          prov:wasGeneratedBy       _:activity ;
-                          prov:wasGeneratedAtTime   ?date;
-                          prov:wasDerivedFrom       _:used_entity ;
-                          prov:qualifiedGeneration  [ 
-                                 a prov:Generation ;
-                                 prov:atTime ?date  ;
-                                 prov:activity _:activity . 
-                          ] .   
+ _:copyrighted_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime ?date;
+            prov:wasDerivedFrom _:used_entity ;
+            prov:qualifiedGeneration [ 
+                 a prov:Generation ;
+                 prov:atTime ?date  ;
+                 prov:activity _:activity . 
+            ] .   
  } WHERE { 
   ?document dct:dateCopyrighted ?date.
  }
@@ -1410,26 +1413,26 @@ As seen with the previous terms, most entity/date properties will have a similar
 <h5 id="term_dateSubmitted"><span class="secno">2.5.2.6 </span>dct:dateSubmitted</h5> 
 <p><pre class="code">
  CONSTRUCT{
- ?document               a                         prov:Entity .
+ ?document a prov:Entity .
  
- _:activity              a                         prov:Activity, prov:SubmissionActivity ;
-                         prov:used                 _:used_entity .
+ _:activity a prov:Activity, prov:SubmissionActivity ;
+            prov:used _:used_entity .
 				  
 # The “input”
- _:used_entity           a                         prov:Entity .
-                         prov:specializationOf     ?document .
+ _:used_entity a prov:Entity .
+            prov:specializationOf ?document .
 			  
  # The “output”
- _:submitted_entity      a                         prov:Entity ;
-                         prov:specializationOf     ?document ;
-                         prov:wasGeneratedBy       _:activity ;
-                         prov:wasGeneratedAtTime   ?date;
-                         prov:wasDerivedFrom       _:used_entity ;
-                         prov:qualifiedGeneration  [ 
-                                a prov:Generation ;
-                                prov:atTime ?date  ;
-                                prov:activity _:activity . 
-                         ] .   
+ _:submitted_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime ?date;
+            prov:wasDerivedFrom _:used_entity ;
+            prov:qualifiedGeneration  [ 
+                 a prov:Generation ;
+                 prov:atTime ?date  ;
+                 prov:activity _:activity . 
+            ] .   
  } WHERE { 
   ?document dct:dateSubmitted ?date.
  }
@@ -1542,26 +1545,26 @@ The clean-up phase depends on how implementers interpret the described resources
  <p>The example below shows how to conflate the blank nodes for <code>dct:creator</code> and <code>dct:created</code> properties: 
  <pre class="code">
  CONSTRUCT{
- ?document               a                         prov:Entity .
+ ?document a prov:Entity .
  
- _:activity              a                         prov:Activity, prov:CreationActivity.
-                         prov:wasAssociatedWith    ?agent
-                         prov:qualifiedAssociation [
-			       a prov:Association;
-			       prov:agent ?agent;
-			       prov:hadRole prov:CreatorRole .
-                         ]
+ _:activity a prov:Activity, prov:CreationActivity.
+            prov:wasAssociatedWith ?agent
+            prov:qualifiedAssociation [
+                 a prov:Association;
+                 prov:agent ?agent;
+                 prov:hadRole prov:CreatorRole .
+            ] .
 			  
  # The “output”
- _:created_entity      a                         prov:Entity ;
-                       prov:specializationOf     ?document ;
-                       prov:wasGeneratedBy       _:activity ;
-                       prov:wasGeneratedAtTime   ?date;                 
-                       prov:qualifiedGeneration  [ 
-                              a prov:Generation ;
-                              prov:atTime ?date  ;			
-                              prov:activity _:activity . 
-                       ] .   
+ _:created_entity a prov:Entity ;
+            prov:specializationOf ?document ;
+            prov:wasGeneratedBy _:activity ;
+            prov:wasGeneratedAtTime   ?date;                 
+            prov:qualifiedGeneration  [ 
+                 a prov:Generation ;
+                 prov:atTime ?date  ;			
+                 prov:activity _:activity . 
+         ] .   
  } WHERE { 
   ?document dct:creator  ?agent;
             dct:created  ?date.
@@ -1774,8 +1777,8 @@ would be conflated in the same entity). A graphical representation of an example
 The mapping from PROV to Dublin Core is not part of this note. 
 It can be questioned, if a mapping without additional information would provide meaningful data.
  If refinements are used, the mapping would be straight forward using the inverse of the
- mapping patterns that we used. However, without such refinements, few Dublin Core statements can be inferred,
- besides some unqualified dates. Dublin Core includes provenance information, but the focus lies on 
+ mapping patterns used in this document. However, without such refinements, few Dublin Core statements can be inferred,
+ apart from some unqualified dates. Dublin Core includes provenance information, but the focus lies on 
  the description of the resources. Pure PROV data models a provenance chain, but it contains almost 
  no information about the resulting resource itself. </p>
  </div>
