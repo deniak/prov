@@ -1186,6 +1186,7 @@ berjon.respec.prototype = {
                 isIntro = sn.hasClass(sec, "introductory");
             if (!sec.childNodes.length) continue;
             var h = sec.firstElementChild;
+            if (!h) continue;
             var ln = h.localName.toLowerCase();
             if (ln != "h2" && ln != "h3" && ln != "h4" && ln != "h5" && ln != "h6") continue;
             var title = h.textContent;
