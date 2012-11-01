@@ -318,20 +318,20 @@
 };
       var respecConfig = {
           // specification status (e.g. WD, LCWD, NOTE, etc.). If in doubt use ED.
-          specStatus:           "LC",
+          specStatus:           "ED",
           
           // the specification's short name, as in http://www.w3.org/TR/short-name/
           shortName:            "prov-constraints",
  
           // if your specification has a subtitle that goes below the main
           // formal title, define it here
-//          subtitle   :  "<a href=\"diff-c.html\">Changes</a> since internal release (pre-LC)",
+          subtitle : "<a href=\"diff-c.html\">Changes</a> since Last Call Working Draft  (LC)",
 
 
 
           // if you wish the publication date to be other than today, set this
-        //          publishDate:  "2012-05-03",
-                publishDate:  "2012-09-11",
+        //  FPWD        publishDate:  "2012-05-03",
+         // LC       publishDate:  "2012-09-11",
  
           // if the specification's copyright date is a range of years, specify
           // the start date here:
@@ -424,7 +424,8 @@ logical structure for its members.
 
 
 <p> This document defines a subset of PROV instances called
-<i><a>valid</a></i> PROV instances.  
+<i><a>valid</a></i> PROV instances, by analogy with notions of
+validity for other Web standards.
 The intent of validation is ensure that a PROV instance represents a
 consistent history of objects and their interactions that is safe to
 use for the purpose of logical reasoning and other kinds of analysis.
@@ -448,7 +449,7 @@ This is a Last Call Working Draft. The design is not expected to change signific
 
 <p>This specification identifies  <a
 href="http://www.w3.org/2005/10/Process-20051014/tr#cfi">features at
-risk</a> related to the at-risk Mention feature of [[PROV-DM]]:
+risk</a> related to the at-risk Mention feature of [[!PROV-DM]]:
 <a class="rule-text" href="#mention-specialization-inference"><span>TBD</span></a> and
 <a class="rule-text" href="#unique-mention"><span>TBD</span></a>.
 These might be removed from PROV-CONSTRAINTS.</p>
@@ -479,7 +480,7 @@ examples of mapping to RDF and text, respectively.</li>
 <li>[[PROV-SEM]] provides a mathematical semantics and a collection of
 axioms that provide a (non-normative, but equivalent) declarative specification, aimed
 at readers with a mathematical logic or formal background.  This can
-serve as a starting point for alteranative implementations. </li>
+serve as a starting point for alternative implementations. </li>
 </ul>
 
 </section>
@@ -536,9 +537,14 @@ PROV-DM specification [[PROV-DM]] imposes minimal requirements upon
 PROV instances. A <a>valid</a> PROV instance corresponds to a
 consistent history of objects and interactions to which logical
 reasoning can be safely applied. PROV instances need not
-be <a>valid</a>.  (The term <a>valid</a> is chosen by analogy with
-notions of validity in other W3C specifications; it is unfortunately
-incompatible with the usual meaning of "validity" in logic.)
+be <a>valid</a>.
+</p>
+<p>
+The term <a>valid</a> is chosen by analogy with
+notions of validity in other W3C specifications. Unfortunately, this
+terminology is incompatible with the usual meaning of "validity" in logic;
+our notion of validity of a PROV instance/document is closer to
+logical "consistency".
 </p>
 
 <p> This document specifies <em>definitions</em> of some
@@ -583,11 +589,11 @@ Applications producing provenance SHOULD ensure that it is
 which are determining whether PROV instances or documents convey the same
 information SHOULD check equivalence as specified here, and SHOULD
 treat equivalent instances or documents in the same way.  This is a
-guideline only, and the meaning of "in the same way" is
+guideline only, because meaning of "in the same way" is
 application-specific.  For example, applications that manipulate the syntax of
 PROV instances in particular representations, such as pretty-printing
-or digital signing, have good reasons to treat different equivalent
-documents differently.
+or digital signing, have good reasons to treat syntactically
+different, but equivalent, documents differently.
 </p>
 </section>
 <section>
@@ -602,7 +608,7 @@ for the definitions, inferences and constraints.
 requirements for compliance with this document, which are specified in
 detail in the rest of the document.  </p>
 
-<p> <a href="#inferences">Section 4</a> presents definitions and inferences.  Definitions allow replacing shorthand notation in [[PROV-N]]
+<p> <a href="#inferences">Section 4</a> presents definitions and inferences.  Definitions allow replacing shorthand notation in [[!PROV-N]]
 with more explicit and complete statements; inferences allow adding
 new facts representing implicit knowledge about the structure of
 provenance.  </p>
@@ -1009,8 +1015,24 @@ summarize the type constraints in <a href="#typing-table">Table 1</a>.
   does not attempt to provide a complete introduction to these topics,
   but it is provided in order to aid readers familiar with one or more
   of these topics in understanding the specification, and to clarify
-  some of the motivations for choices in the specification to all readers.
+  some of the motivations for choices in the specification to all
+  readers.
   </p>
+
+    <p>As discussed below, the definitions, inferences and constraints
+can be viewed as pure logical assertions that could be checked in a
+variety of ways.  The rest of this document specifies validity and
+equivalence procedurally, that is, in terms of a reference
+implementation based on normalization.  Although both declarative and
+procedural specification techniques have advantages, a purely
+declarative specification offers much less assistance for
+implementers, while a procedural approach immediately demonstrates
+implementability and provides an adequate (polynomial-time) default implementation.  In
+this section we relate the declarative meaning of formulas to their
+procedural meaning.  [[PROV-SEM]] will provide an alternative,
+declarative characterization of validity and equivalence which could
+be used as a starting point for other implementation strategies.  </p>
+
 
  
  <h4>Constants, Variables and Placeholders</h4>
@@ -1258,7 +1280,7 @@ the merged statement and the rest of the instance.
   algorithm.  The logical formulas corresponding to the definitions,
   inferences, and constraints outlined above (and further elaborated
   in [[PROV-SEM]]) provides an equivalent specification, and any
-  implementation that correctly checks validity and equivalence (whether it performs nornalization or not) complies
+  implementation that correctly checks validity and equivalence (whether it performs normalization or not) complies
   with this specification.
   </p>
 
@@ -1430,6 +1452,29 @@ As with validity, the algorithm suggested by this specification is
   those obtained by the algorithm in this specification.
   </p>
 
+<p>Equivalence is only explicitly specified for
+valid instances (whose normal forms exist and are unique up to
+isomorphism).  Implementations may test equivalences involving valid
+and invalid documents.  This specification does not constrain the
+behavior of equivalence checking involving invalid instances, provided
+that:
+</p>
+<ul>
+  <li>instance equivalence is <a>reflexive</a>, <a>symmetric</a> and
+  <a>transitive</a> on all instances</li>
+  <li> no valid instance is equivalent to an invalid instance.</li>
+  </ul>
+<p>
+Because of the second constraint, equivalence is essentially the union
+  of two equivalence relations on the disjoint sets of valid and
+  invalid instances.
+  There are two simple implementations of equivalence for invalid
+  documents that are correct:</p>
+  <ol>
+    <li>each invalid instance is equivalent only to itself</li>
+    <li>every pair of invalid instances are equivalent</li>
+  </ol>
+  
 <h4>From Instances to Bundles and Documents</h4>
 
 <p>PROV documents can contain multiple instances: a <a>toplevel
@@ -1767,7 +1812,7 @@ class="sectionRef"></a>.
   via reduction to normal forms.  If checking validity or equivalence, the
   results MUST be the same as would be obtained by computing normal
   forms as defined in this specification.  Applications that explicitly compute
-  normal forms, or to follow the implementation strategy suggested by
+  normal forms, following the implementation strategy suggested by
   this specification, are by definition compliant.  However,
   applications can also comply by checking validity and equivalence in any
   other way that yields the same answers without explicitly applying
@@ -1831,6 +1876,11 @@ A <dfn
   its definition.  
 </p>
 
+  <div class="remark">
+    We use definitions primarily to expand the compact, concrete
+    PROV-N syntax, including short forms and optional parameters to the abstract syntax
+    implicitly used in PROV-DM.
+  </div>
 
   <p> Inferences have the following general form:</p>
 <div class='inference-example' id='inference-example'>
@@ -2161,7 +2211,7 @@ class="name">-</span>, and identifiers that are
   Essentially, the definitions state that parameters  
 <span class="name">g,u</span> are expandable only if the activity is specified, i.e., if parameter <span class="name">a</span> is provided.
 
-The rationale for this is that when a is provided, then there have to be two events, namely <span class="name">u</span> and <span class="name">g</span>, which account for the usage of <span class="name">e1</span> and the generation of <span class="name">e2</span>, respectively, by <span class="name">a</span>. Conversely, if <span class="name">a</span> is not provided, then one cannot tell whether one or more activities are involved in the derivation, and the explicit introduction of such events, which correspond to a single acitivity, would therefore not be justified.  </p>
+The rationale for this is that when a is provided, then there have to be two events, namely <span class="name">u</span> and <span class="name">g</span>, which account for the usage of <span class="name">e1</span> and the generation of <span class="name">e2</span>, respectively, by <span class="name">a</span>. Conversely, if <span class="name">a</span> is not provided, then one cannot tell whether one or more activities are involved in the derivation, and the explicit introduction of such events, which correspond to a single activity, would therefore not be justified.  </p>
 
 
 <p>  A  later constraint, <a class="rule-ref"
@@ -2903,12 +2953,12 @@ fails.  </li>
       existential variable), then their
    <a>unifier</a> is
       <span class="name">[x=t']</span>.  In the special case where
-      <span class="name">t'=x</span>, the  unifier is the empty substitution.</li>
+      <span class="name">t'=x</span>, the  <a>unifier</a> is the empty substitution.</li>
          <li> If <span class="name">t</span> is any term (identifier, constant,
       placeholder <span class="name">-</span>, or
       existential variable) and
    <span class="name">x'</span> is an existential variable, then their
-      unifier is the same as the unifier of <span class="name">x</span>
+      <a>unifier</a> is the same as the <a>unifier</a> of <span class="name">x</span>
       and <span class="name">t</span>.</li>
       </ul>
       
@@ -3002,13 +3052,13 @@ validation, then <span class="math">I</span> is invalid, as explained in <a href
   </p>
   <div class='constraint' id='key-object'>
 <p><ol>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#entity.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">entity(id,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#activity.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the  <span class="name">activity(id,t1,t2,attrs)</span> statement.
    </li>
-<li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+<li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#agent.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the  <span class="name">agent(id,attrs)</span> statement.
   </li>
   </ol>
@@ -3023,44 +3073,40 @@ in a valid PROV instance must provide consistent information about
   </p>
   <div class='constraint' id='key-properties'>
 <p><ol>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#generation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasGeneratedBy(id; e,a,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#usage.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">used(id; a,e,t,attrs)</span> statement.
   </li>
- <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+ <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#communication.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasInformedBy(id; a2,a1,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#start.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasStartedBy(id; a2,e,a1,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#end.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasEndedBy(id; a2,e,a1,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#invalidation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasInvalidatedBy(id; e,a,t,attrs)</span> statement.
   </li>
-<!--  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
-  the <span class="name">wasDerivedFrom(id;  e2, e1, attrs)</span> statement.
-  </li>
-  -->
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#derivation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasDerivedFrom(id;  e2, e1, a, g2, u1, attrs)</span> statement.
   </li>
- <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+ <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#attribution.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasAttributedTo(id; e,ag,attr)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#association.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasAssociatedWith(id; a,ag,pl,attrs)</span> statement.
  </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#association.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasAssociatedWith(id; a,ag,-,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#delegation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">actedOnBehalfOf(id; ag2,ag1,a,attrs)</span> statement.
   </li>
-  <li>The identifier field <span class="name">id</span> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/prov-dm/#influence.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasInfluencedBy(id; o2,o1,attrs)</span> statement.
   </li>
 </ol>
@@ -3272,7 +3318,7 @@ with events are irrelevant; thus, there is no inference that time ordering
 implies event ordering, or vice versa.  However, an application MAY flag time values
 that appear inconsistent with the event ordering as possible
 inconsistencies.  When generating provenance, an application SHOULD
-use a consistent imeline for related PROV statements within an
+use a consistent timeline for related PROV statements within an
 instance.</p>
 
 
@@ -4519,7 +4565,7 @@ if its normal form exists and all of
   <li>
   Check that none of the impossibility constraints <a href="#impossibility-constraints">(section 5.4)</a>  are
   violated.  If any are violated, then <span class="math">I</span> is
-  not <a>valid</a>.  Otherwise, <span class="math">I</span> is <a>valid</a>
+  not <a>valid</a>.  Otherwise, <span class="math">I</span> is <a>valid</a>.
   </li>
   </ol>
 
@@ -4527,11 +4573,30 @@ if its normal form exists and all of
   constraint fails due to unification or merging failure. </p>
 
 
-  <p>Two PROV instances are <dfn>equivalent</dfn> if they have isomorphic normal forms (that is, after applying all possible inference
+  <p>Two PROV instances <span class="math">I</span> and <span class="math">I'</span> are <dfn>isomorphic</dfn> if
+  there exists an invertible substitution <span class="math">S</span> that maps each
+  variable of <span class="math">I</span> to a distinct variable of <span class="math">I'</span> and such that
+  <span class="math">S(I) = I'</span>.</p>
+
+<p>  Two <a>valid</a> PROV instances are <dfn>equivalent</dfn> if they
+  have <a>isomorphic</a> normal forms.  That is, after applying all possible inference
 rules, the two instances produce the same set of PROV statements,
 up to reordering of statements and attributes within attribute lists,
-  and renaming of existential variables).
-Equivalence has the following characteristics: </p>
+  and renaming of existential variables.  
+</p>
+  <p>Equivalence can also be checked over pairs of PROV instances that
+  are not necessarily valid, subject to the following rules:
+  <ul>
+    <li>If both are valid, then equivalence is
+  defined above.</li>
+    <li>If both are invalid, then equivalence can be
+  implemented in any way provided it is <a>reflexive</a>, <a>symmetric</a>, and <a>transitive</a>.
+  </li>
+  <li>If one instance is valid and the other is invalid, then the two
+  instances are not equivalent.</li>
+  </ul>
+  <p>
+Equivalence has the following characteristics over valid instances: </p>
 
 <ul>
   <li>
@@ -4555,16 +4620,20 @@ reordering its statements.
   <li>
   Applying inference rules, definitions, and uniqueness constraints preserves equivalence.  That is, a <a>PROV
   instance</a> is equivalent to the instance obtained by applying any
-  inference rule or definition, or by <a>unifying</a> two terms or <a>merging</a> two statements to
+  inference rule or definition, or by <a title="unification">unifying</a> two terms or <a>merging</a> two statements to
   enforce a uniqueness constraint.
   </li>
-  <li>Equivalence is <a>reflexive</a>, <a>symmetric</a>, and <a>transitive</a>.</li>
+  <li>Equivalence is <a>reflexive</a>, <a>symmetric</a>, and
+  <a>transitive</a>.  (This is because a valid instance has a unique
+  normal form up to isomorphism [[DBCONSTRAINTS]]). </li>
 </ul>
 
 <p> An application that processes PROV data SHOULD handle
-equivalent instances in the same way. (Common exceptions to this guideline
+equivalent instances in the same way.  This guideline is necessarily
+imprecise because "in the same way" is application-specific.
+Common exceptions to this guideline
 include, for example, applications that pretty-print or digitally sign
-provenance, where the order of statements matters.)  </p>
+provenance, where the order and syntactic form of statements matters.  </p>
 
 </section>
 
@@ -4593,14 +4662,16 @@ statements of bundle <span class="name">b<sub>i</sub></span>.  Names <span class
 following PROV-N syntax:</p>
 
 <div class="name">
-B<sub>0</sub><br>
-bundle b<sub>1</sub><br>
-&nbsp;&nbsp;&nbsp;  B<sub>1</sub><br>
-endBundle<br>
-...<br>
-bundle b<sub>n</sub><br>
-&nbsp;&nbsp;&nbsp;  B<sub>n</sub><br>
-endBundle
+document<br />
+&nbsp;&nbsp;&nbsp;B<sub>0</sub><br />
+&nbsp;&nbsp;&nbsp;bundle b<sub>1</sub><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B<sub>1</sub><br />
+&nbsp;&nbsp;&nbsp;endBundle<br />
+&nbsp;&nbsp;&nbsp;...<br />
+&nbsp;&nbsp;&nbsp;bundle b<sub>n</sub><br />
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;B<sub>n</sub><br />
+&nbsp;&nbsp;&nbsp;endBundle<br />
+endDocument
 </div>
 
 <p> The <a>normal form</a> of a PROV document
@@ -4812,6 +4883,62 @@ b'<sub>P(i)</sub></span> and <span class="name">B<sub>i</sub></span> is equivale
 </section>
 
 <section class="appendix"> 
+      <h2>Changes since last version</h2> 
+    <p>   Please see the <a
+      href="http://www.w3.org/2011/prov/wiki/ResponsesToPublicComments">
+      Responses to Public Comments on the Last Call Working Draft</a>
+      for more details about the justification of these changes.</p>
+       
+<ul>
+  <li>Abstract: clarified that term "validity" is analogous to other
+  notions of validity in Web standards. </li>
+  <li>Added bullet point linking to PROV-SEM under "How to read the
+  PROV family of specifications"</li>
+  <li>Revised sec. 1.2 to clarify terminology (validity), emphasize
+  that any implementation equivalent to the procedural specification
+  is compliant, and clarify that treating "equivalent instances in the
+  same way" is a guideline.</li>
+  <li>Added paragraph to sec 2.4 to clarify the purpose of the section.</li>
+  <li>Sec 2.4 Unification and Merging: changed "merging" to "unification" for terms</li>
+  <li>Sec. 2.4 "Applying definitions, inferences and constraints":
+  Updated merging to unification and added paragraph reinforcing that
+  compliance is algorithm independent</li>
+  <li>Sec. 2.4 "Checking ordering, typing and impossibility
+  constraints": Avoided use of the term "satisfies".</li>
+  <li>Sec. 2.4 "Equivalence and Isomorphism": Extended equivalence to
+  be defined on all instances, valid or not.  Removed analogy to RDF.</li>
+  <li>Sec. 2.4 "From Instances to Bundles and Documents": Revised to
+  avoid giving the impression that toplevel instances must be disjoint
+  from bundles; removed reference to RDF.</li>
+  <li>Sec. 3. Clarified and reinforced algorithm independence.</li>
+  <li>Sec. 4.  Added clarifying remark about role of definitions.</li>
+  <li>Sec. 4. Avoided reference to RDF, minor clarifications to
+  discussion of existential variables. </li>
+  <li>Sec. 4.1. Spelling correction.</li>
+  <li>Sec. 4.4. Merging -> unification</li>
+  <li>Sec. 5. Merging -> unification terminology change.  Added
+  declarative definition of unification.  Clarified
+  procedural definition.  Removed definition of merging of attribute
+  lists.  Updated descriptions of uniqueness and key constraint application.</li>
+  <li>Constraint 23.  Renamed e, a, ag to id.</li>
+  <li>Sec. 5.2.  Explicitly stated that strictly-precedes is irreflexive.</li>
+  <li>Sec. 5.2. Spelling</li>
+  <li>Sec. 5.2, just before constraint 51: updated text to accurately
+  describe constraint.</li>
+  <li>Sec. 6.  Merging -> unification.  Updated definition of validity
+  to avoid referring to "satisfies".  Explicitly defined isomorphism
+  of instances.  Broadened the definition of equivalence so that it is
+  allowed to test arbitrary instances for equivalence.  Reinforce the
+  intention of the guideline that applications treat equivalent
+  instances "in the same way".</li>
+  <li>Dropped RDF as a normative reference.</li>
+  <li>Made PROV-DM and PROV-N into normative references.</li>
+  <li>Added "document" and "endDocument" to sec. 6.2.</li>
+</ul>
+
+</section>
+       
+<section class="appendix"> 
       <h2>Acknowledgements</h2> 
       <p> 
 
@@ -4915,13 +5042,19 @@ Yuting Zhao (University of Aberdeen, Computing Science).
  -->
 <!--  LocalWords:  wasInvalidated th  nontermination  implementability att evt
  -->
-<!--  LocalWords:  Irreflexivity mentionOf preorder equalities unsatisfiable
+<!--  LocalWords:  Irreflexivity mentionOf preorder equalities unsatisfiable De
  -->
 <!--  LocalWords:  Lebo subfigures pre del irreflexivity superproperty typeOf
  -->
 <!--  LocalWords:  disjointness inferrable subtyping subtype subtypes hadMember
  -->
-<!--  LocalWords:  hasMember toplevel sameAs tuple acyclicity isomorphism
+<!--  LocalWords:  hasMember toplevel sameAs tuple acyclicity isomorphism IRI
  -->
-<!--  LocalWords:  endBundle typeof equational acyclic invertible
+<!--  LocalWords:  endBundle typeof equational acyclic invertible procedurally
+ -->
+<!--  LocalWords:  implementers multi unifier ERCIM Groth Stian Soiland Ilkay
+ -->
+<!--  LocalWords:  Altintas Reza B'Far Belhajjame Informatics Coppens IBBT Nies
+ -->
+<!--  LocalWords:  Corsar Cresswell Deus DERI Galway
  -->
