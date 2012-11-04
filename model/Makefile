@@ -31,7 +31,7 @@ xsl:
 	html2xhtml -t 1.1 prov-dm.html -o $(WORKDIR)/prov-dm.xhtml
 	html2xhtml -t 1.1 prov-constraints.html -o $(WORKDIR)/prov-constraints.xhtml
 	grep -v mdash $(WORKDIR)/prov-dm.xhtml | grep -v "/html" > $(WORKDIR)/prov-dm-2.xhtml
-	cat $(WORKDIR)/prov-constraints.xhtml | sed -e "s/&le/le/g" | sed -e "s/&cup/cup/g" | sed -e "s/&ge/ge/g" | grep -v "/html" > $(WORKDIR)/prov-constraints-2.xhtml
+	cat $(WORKDIR)/prov-constraints.xhtml | sed -e "s/&le/le/g" | sed -e "s/&cup/cup/g" | sed -e "s/&isin/isin/g" | sed -e "s/&nbsp/nbsp/g" | sed -e "s/&ge/ge/g" | grep -v "/html" > $(WORKDIR)/prov-constraints-2.xhtml
 	csplit -f $(WORKDIR)/out $(WORKDIR)/prov-dm-2.xhtml /body/
 	echo "<html>" > $(WORKDIR)/all-divs.html
 	xpath $(WORKDIR)/out01 .//div >> $(WORKDIR)/all-divs.html
@@ -53,7 +53,8 @@ make.divs.js:
 	@$(MAKE) OUT.JS=$(OUT.JS) documentation
 	@$(MAKE) OUT.JS=$(OUT.JS) hgDivsId
 	@echo "divs_string= " >> $(OUT.JS)
-	cat $(IN.HTML) | sed -e "s/\d039/\\\'/g" | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
+#	cat $(IN.HTML) | sed -e "s/\d039/\\\'/g" | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
+	cat $(IN.HTML)  | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
 	echo "' ' ;" >> $(OUT.JS)
 
 
