@@ -9,7 +9,7 @@ Productions:
                                        communicationExpression | agentExpression | associationExpression | 
                                        attributionExpression | delegationExpression | derivationExpression | 
                                        influenceExpression | alternateExpression | specializationExpression | 
-                                       mentionExpression | membershipExpression | extensibilityExpression )
+                                       membershipExpression | extensibilityExpression )
 [3]  entityExpression               :: "entity" "(" identifier optionalAttributeValuePairs ")"
                                  =   
 [4]  optionalAttributeValuePairs    :: (( "," "[" attributeValuePairs "]" ))?
@@ -57,68 +57,64 @@ Productions:
                                  =   
 [25] specializationExpression       :: "specializationOf" "(" eIdentifier "," eIdentifier ")"
                                  =   
-[26] mentionExpression              :: "mentionOf" "(" eIdentifier "," eIdentifier "," bIdentifier ")"
+[26] membershipExpression           :: "hadMember" "(" cIdentifier "," eIdentifier ")"
                                  =   
-[27] membershipExpression           :: "hadMember" "(" cIdentifier "," eIdentifier ")"
+[27] eIdentifier                    :: identifier
                                  =   
-[28] eIdentifier                    :: identifier
+[28] aIdentifier                    :: identifier
                                  =   
-[29] aIdentifier                    :: identifier
+[29] agIdentifier                   :: identifier
                                  =   
-[30] agIdentifier                   :: identifier
+[30] gIdentifier                    :: identifier
                                  =   
-[31] gIdentifier                    :: identifier
+[31] uIdentifier                    :: identifier
                                  =   
-[32] uIdentifier                    :: identifier
+[32] cIdentifier                    :: identifier
                                  =   
-[33] cIdentifier                    :: identifier
+[33] eIdentifierOrMarker            :: ( eIdentifier | "-" )
                                  =   
-[34] bIdentifier                    :: identifier
+[34] aIdentifierOrMarker            :: ( aIdentifier | "-" )
                                  =   
-[35] eIdentifierOrMarker            :: ( eIdentifier | "-" )
+[35] agIdentifierOrMarker           :: ( agIdentifier | "-" )
                                  =   
-[36] aIdentifierOrMarker            :: ( aIdentifier | "-" )
+[36] gIdentifierOrMarker            :: ( gIdentifier | "-" )
                                  =   
-[37] agIdentifierOrMarker           :: ( agIdentifier | "-" )
+[37] uIdentifierOrMarker            :: ( uIdentifier | "-" )
                                  =   
-[38] gIdentifierOrMarker            :: ( gIdentifier | "-" )
+[38] identifier                     :: QUALIFIED_NAME
                                  =   
-[39] uIdentifierOrMarker            :: ( uIdentifier | "-" )
+[39] attribute                      :: QUALIFIED_NAME
                                  =   
-[40] identifier                     :: QUALIFIED_NAME
-                                 =   
-[41] attribute                      :: QUALIFIED_NAME
-                                 =   
-[42] literal                        :: typedLiteral
+[40] literal                        :: typedLiteral
                                  =     | convenienceNotation
-[43] typedLiteral                   :: STRING_LITERAL "%%" datatype
+[41] typedLiteral                   :: STRING_LITERAL "%%" datatype
                                  =   
-[44] datatype                       :: QUALIFIED_NAME
+[42] datatype                       :: QUALIFIED_NAME
                                  =   
-[45] convenienceNotation            :: STRING_LITERAL (LANGTAG)?
+[43] convenienceNotation            :: STRING_LITERAL (LANGTAG)?
                                  =     | INT_LITERAL
                                        | QUALIFIED_NAME_LITERAL
-[46] timeZZ                         :: DATETIME
+[44] timeZZ                         :: DATETIME
                                  =   
-[47] namespaceDeclarations          :: ( defaultNamespaceDeclaration | namespaceDeclaration ) (namespaceDeclaration)*
+[45] namespaceDeclarations          :: ( defaultNamespaceDeclaration | namespaceDeclaration ) (namespaceDeclaration)*
                                  =   
-[48] namespaceDeclaration           :: "prefix" PN_PREFIX namespace
+[46] namespaceDeclaration           :: "prefix" PN_PREFIX namespace
                                  =   
-[49] defaultNamespaceDeclaration    :: "default" IRI_REF
+[47] defaultNamespaceDeclaration    :: "default" IRI_REF
                                  =   
-[50] namespace                      :: IRI_REF
+[48] namespace                      :: IRI_REF
                                  =   
-[51] extensibilityExpression        :: QUALIFIED_NAME "(" optionalIdentifier extensibilityArgument (( "," 
+[49] extensibilityExpression        :: QUALIFIED_NAME "(" optionalIdentifier extensibilityArgument (( "," 
                                  =     extensibilityArgument ))* optionalAttributeValuePairs ")"
-[52] extensibilityArgument          :: ( identifierOrMarker | literal | timeZZ | extensibilityExpression | 
+[50] extensibilityArgument          :: ( identifierOrMarker | literal | timeZZ | extensibilityExpression | 
                                  =     extensibilityTuple )
-[53] extensibilityTuple             :: "{" extensibilityArgument (( "," extensibilityArgument ))* "}"
+[51] extensibilityTuple             :: "{" extensibilityArgument (( "," extensibilityArgument ))* "}"
                                  =     | "(" extensibilityArgument (( "," extensibilityArgument ))* ")"
-[54] <QUALIFIED_NAME>               :: (( PN_PREFIX ":" ))? PN_LOCAL
+[52] <QUALIFIED_NAME>               :: (( PN_PREFIX ":" ))? PN_LOCAL
                                  =     | PN_PREFIX ":"
-[55] <PN_LOCAL>                     :: ( PN_CHARS_U | [0-9] | PN_CHARS_OTHERS ) (( (( PN_CHARS | "." | PN_CHARS_OTHERS
+[53] <PN_LOCAL>                     :: ( PN_CHARS_U | [0-9] | PN_CHARS_OTHERS ) (( (( PN_CHARS | "." | PN_CHARS_OTHERS
                                  =     ))* ( PN_CHARS | PN_CHARS_OTHERS ) ))?
-[56] <PN_CHARS_OTHERS>              :: "/"
+[54] <PN_CHARS_OTHERS>              :: "/"
                                  =     | "@"
                                        | "~"
                                        | "&"
@@ -130,20 +126,25 @@ Productions:
                                        | "!"
                                        | PERCENT
                                        | PN_CHARS_ESC
-[57] <PN_CHARS_ESC>                 :: "\\" ( "=" | "'" | "(" | ")" | "," | "-" | ":" | ";" | "[" | "]" | "." )
+[55] <PN_CHARS_ESC>                 :: "\\" ( "=" | "'" | "(" | ")" | "," | "-" | ":" | ";" | "[" | "]" | "." )
                                  =   
-[58] <PERCENT>                      :: "%" HEX HEX
+[56] <PERCENT>                      :: "%" HEX HEX
                                  =   
-[59] <HEX>                          :: [0-9]
+[57] <HEX>                          :: [0-9]
                                  =     | [A-F]
                                        | [a-f]
-[60] <STRING_LITERAL>               :: STRING_LITERAL2
+[58] <STRING_LITERAL>               :: STRING_LITERAL2
                                  =     | STRING_LITERAL_LONG2
-[61] <PREFX>                        :: PN_PREFIX
+[59] <PREFX>                        :: PN_PREFIX
                                  =   
-[62] <INT_LITERAL>                  :: ("-")? (DIGIT)+
+[60] <INT_LITERAL>                  :: ("-")? (DIGIT)+
                                  =   
-[63] <QUALIFIED_NAME_LITERAL>       :: "'" QUALIFIED_NAME "'"
+[61] <QUALIFIED_NAME_LITERAL>       :: "'" QUALIFIED_NAME "'"
                                  =   
-[64] <DIGIT>                        :: [0-9]
+[62] <DIGIT>                        :: [0-9]
+                                 =   
+[63] <DATETIME>                     :: DIGIT DIGIT DIGIT DIGIT "-" DIGIT DIGIT "-" DIGIT DIGIT "T" DIGIT DIGIT ":" 
+                                 =     DIGIT DIGIT ":" DIGIT DIGIT (( "." DIGIT (( DIGIT (DIGIT)? ))? ))? (( "Z" | 
+                                       TIMEZONEOFFSET ))?
+[64] <TIMEZONEOFFSET>               :: ( "+" | "-" ) DIGIT DIGIT ":" DIGIT DIGIT
                                  =   
