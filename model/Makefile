@@ -39,8 +39,8 @@ xsl:
 	xpath $(WORKDIR)/out01 .//div[@class] >> $(WORKDIR)/all-divs.html
 	xpath $(WORKDIR)/out01 .//span[@class] >> $(WORKDIR)/all-divs.html
 	echo "</html>" >> $(WORKDIR)/all-divs.html
-	cat $(WORKDIR)/all-divs.html | sed -e "s/\d039/\\\'/g" > $(WORKDIR)/all-divs2.html
-#	cat $(WORKDIR)/all-divs.html | sed -e "s/\'/\\\'/g" > $(WORKDIR)/all-divs2.html
+#	cat $(WORKDIR)/all-divs.html | sed -e "s/\d039/\\\'/g" > $(WORKDIR)/all-divs2.html
+	cat $(WORKDIR)/all-divs.html | sed -e "s/\'/\\\'/g" > $(WORKDIR)/all-divs2.html
 	$(MAKE) make.all-divs.js
 
 make.all-divs.js: $(WORKDIR)/all-divs2.html Makefile
@@ -52,9 +52,10 @@ hgDivsId:
 make.divs.js: 
 	@$(MAKE) OUT.JS=$(OUT.JS) documentation
 	@$(MAKE) OUT.JS=$(OUT.JS) hgDivsId
-	@echo "divs_string= " >> $(OUT.JS)
+	@echo "x=''; " >> $(OUT.JS)
 #	cat $(IN.HTML) | sed -e "s/\d039/\\\'/g" | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
-	cat $(IN.HTML)  | awk '{ print "'\''"  $$0 " '\'' + " }' >> $(OUT.JS)
+	cat $(IN.HTML) | sed -e "s/\d039/\\\'/g"  | awk '{ print "x=x+ '\''"  $$0 "\\n'\'' ; " }' >> $(OUT.JS)
+	@echo "divs_string= x" >> $(OUT.JS)
 	echo "' ' ;" >> $(OUT.JS)
 
 
