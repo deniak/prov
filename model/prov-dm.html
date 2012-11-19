@@ -106,6 +106,22 @@ function set_display_by_id(id, newValue) {
     <script src="provbib.js" class="remove"></script>
 
     <script class="remove">
+      function checkLinksToW3CReports () {
+       $('a').each(function(index) {
+             var myRef=$(this).attr('href');
+             if (myRef!=undefined) {
+               if (myRef.startsWith('http') && myRef.contains('prov-')) {
+                 var check=false;
+                 for (var k in provURLs) {
+                   if (myRef.startsWith(provURLs[k])) { check=true; }
+                 }
+                 if (!check) {
+                     console.log( "links " +  myRef);
+                 }
+               }
+             }
+       })
+      }
       function updateGlossaryRefs() {
         $('.glossary-ref').each(function(index) {
           var ref=$(this).attr('data-ref');
@@ -286,12 +302,17 @@ function set_display_by_id(id, newValue) {
         updateExamples();
         updateExamplesRefs();
 
-                      if (typeof String.prototype.startsWith != 'function') {
-                      String.prototype.startsWith = function (str){
-                      return this.indexOf(str) == 0;
-                      };
-                      }
 
+	if (typeof String.prototype.startsWith != 'function') {
+            String.prototype.startsWith = function (str) {
+					    return this.indexOf(str) == 0;
+					  };
+        }
+	if (typeof String.prototype.contains != 'function') {
+            String.prototype.contains  = function (str) {
+					    return this.indexOf(str) >= 0;
+					  };
+        }
       });
 
     </script>
@@ -437,7 +458,7 @@ function set_display_by_id(id, newValue) {
           // Add extraReferences to bibliography database
           preProcess: [addExtraReferences, addProvReferences],
 
-          postProcess: [updateSectionRefs, updateDfn, updateFigures],
+          postProcess: [updateSectionRefs, updateDfn, updateFigures, checkLinksToW3CReports],
       };
     </script> 
   </head> 
@@ -488,14 +509,14 @@ This is a Last Call Working Draft. The design is not expected to change signific
 This document is part of the PROV family of documents, a set of documents defining various aspects that are necessary to achieve the vision of inter-operable
 interchange of provenance information in heterogeneous environments such as the Web.  These documents are:
 <ul>
-<li> <a href="http://www.w3.org/TR/prov-overview/">PROV-OVERVIEW</a> (Note), an overview of the PROV family of documents [[PROV-OVERVIEW]];</li>
-<li> <a href="http://www.w3.org/TR/prov-primer/">PROV-PRIMER</a> (Note), a primer for the PROV data model [[PROV-PRIMER]];</li>
-<li> <a href="http://www.w3.org/TR/prov-o/">PROV-O</a> (Recommendation), the PROV ontology, an OWL2 ontology allowing the mapping of PROV to RDF [[!PROV-O]];</li>
-<li> <a href="http://www.w3.org/TR/prov-dm/">PROV-DM</a> (Recommendation), the PROV data model for provenance (this document);</li>
-<li> <a href="http://www.w3.org/TR/prov-n/">PROV-N</a> (Recommendation), a notation for provenance aimed at human consumption [[!PROV-N]];</li>
-<li> <a href="http://www.w3.org/TR/prov-constraints/">PROV-CONSTRAINTS</a> (Recommendation), a set of constraints applying to the PROV data model [[!PROV-CONSTRAINTS]];</li>
-<li> <a href="http://www.w3.org/TR/prov-aq/">PROV-AQ</a> (Note), the mechanisms for accessing and querying provenance [[PROV-AQ]]; </li>
-<li> <a href="http://www.w3.org/TR/prov-xml/">PROV-XML</a> (Note),  an XML schema for the PROV data model [[PROV-XML]].</li>
+<li> <a href="http://www.w3.org/TR/2012/WD-prov-overview-20121211/">PROV-OVERVIEW</a> (Note), an overview of the PROV family of documents [[PROV-OVERVIEW]];</li>
+<li> <a href="http://www.w3.org/TR/2012/WD-prov-primer-20121211/">PROV-PRIMER</a> (Note), a primer for the PROV data model [[PROV-PRIMER]];</li>
+<li> <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/">PROV-O</a> (Recommendation), the PROV ontology, an OWL2 ontology allowing the mapping of PROV to RDF [[!PROV-O]];</li>
+<li> <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/">PROV-DM</a> (Recommendation), the PROV data model for provenance (this document);</li>
+<li> <a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/">PROV-N</a> (Recommendation), a notation for provenance aimed at human consumption [[!PROV-N]];</li>
+<li> <a href="http://www.w3.org/TR/2012/CR-prov-constraints-20121211/">PROV-CONSTRAINTS</a> (Recommendation), a set of constraints applying to the PROV data model [[!PROV-CONSTRAINTS]];</li>
+<li> <a href="http://www.w3.org/TR/2012/WD-prov-aq-20120619/">PROV-AQ</a> (Note), the mechanisms for accessing and querying provenance [[PROV-AQ]]; </li>
+<li> <a href="http://www.w3.org/TR/2012/WD-prov-xml-20121211/">PROV-XML</a> (Note),  an XML schema for the PROV data model [[PROV-XML]].</li>
 
 </ul>
 <h4>How to read the PROV Family of Documentation</h4>
@@ -3192,7 +3213,7 @@ The following examples respectively are the string "abc", the integer number 1, 
   "http://example.org/foo" %% xsd:anyURI
 </pre>
 <p>The following example shows a value of type <span class="name">prov:QUALIFIED_NAME</span> (see
-<span class="name"><a href="http://www.w3.org/TR/prov-n/#prod-QUALIFIED_NAME">prov:QUALIFIED_NAME</a></span> [[!PROV-N]]).
+<span class="name"><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-QUALIFIED_NAME">prov:QUALIFIED_NAME</a></span> [[!PROV-N]]).
 The prefix <span class="name">ex</span>  must be bound to a <a>namespace</a> declared in a <a>namespace declaration</a>.</p>
 <pre class="codeexample"> 
   "ex:value" %% prov:QUALIFIED_NAME
@@ -3387,50 +3408,50 @@ The following table contains the PROV-O classes and properties, as described in 
 
 <tr class="component1-color">
 <td><a title="Entity">Entity</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Entity">Entity</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-entityExpression">entityExpression</a></code>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Entity">Entity</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-entityExpression">entityExpression</a></code>
 </td><td rowspan="8"><a href="#component1">Component 1:<br> Entities/Activities</a></td></tr>
 
 <tr class="component1-color">
 <td><a title="Activity">Activity</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Entity">Activity</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-activityExpression">activityExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Entity">Activity</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-activityExpression">activityExpression</a></code></td>
 </tr>
 
 <tr class="component1-color">
 <td><a title="Generation">Generation</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasGeneratedBy">wasGeneratedBy</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Generation">Generation</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-generationExpression">generationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasGeneratedBy">wasGeneratedBy</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Generation">Generation</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-generationExpression">generationExpression</a></code></td>
 </tr>
 
 <tr class="component1-color">
 <td><a title="Usage">Usage</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#used">used</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Usage">Usage</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-usageExpression">usageExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#used">used</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Usage">Usage</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-usageExpression">usageExpression</a></code></td>
 </tr>
 
 <tr class="component1-color">
 <td><a title="Communication">Communication</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasInformedBy">wasInformedBy</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Communication">Communication</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-communicationExpression">communicationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasInformedBy">wasInformedBy</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Communication">Communication</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-communicationExpression">communicationExpression</a></code></td>
 </tr>
 
 <tr class="component1-color">
 <td><a title="Start">Start</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasStartedBy">wasStartedBy</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Start">Start</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-startExpression">startExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasStartedBy">wasStartedBy</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Start">Start</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-startExpression">startExpression</a></code></td>
 </tr>
 
 <tr class="component1-color">
 <td><a title="End">End</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasEndedBy">wasEndedBy</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#End">End</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-endExpression">endExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasEndedBy">wasEndedBy</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#End">End</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-endExpression">endExpression</a></code></td>
 </tr>
 
 <tr class="component1-color">
 <td><a title="Invalidation">Invalidation</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasInvalidatedBy">wasInvalidatedBy</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Invalidation">Invalidation</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-invalidationExpression">invalidationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasInvalidatedBy">wasInvalidatedBy</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Invalidation">Invalidation</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-invalidationExpression">invalidationExpression</a></code></td>
 </tr>
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td>
 </tr>
@@ -3439,26 +3460,26 @@ The following table contains the PROV-O classes and properties, as described in 
 
 <tr class="component2-color">
 <td><a title="Derivation">Derivation</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasDerivedFrom">wasDerivedFrom</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Derivation">Derivation</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-derivationExpression">derivationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasDerivedFrom">wasDerivedFrom</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Derivation">Derivation</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-derivationExpression">derivationExpression</a></code></td>
 <td  rowspan="4"><a href="#component2">Component 2:<br> Derivations</a></td>
 </tr>
 
 <tr class="component2-color">
 <td class="provType"><a title="Revision">Revision</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasRevisionOf">wasRevisionOf</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Revision">Revision</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Revision">Revision</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasRevisionOf">wasRevisionOf</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Revision">Revision</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Revision">Revision</a></code></td>
 </tr>
 
 <tr class="component2-color">
 <td class="provType"><a title="Quotation">Quotation</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasQuotedFrom">wasQuotedFrom</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Quotation">Quotation</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Quotation">Quotation</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasQuotedFrom">wasQuotedFrom</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Quotation">Quotation</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Quotation">Quotation</a></code></td>
 </tr>
 
 <tr class="component2-color"><td class="provType"><a title="Primary Source">Primary Source</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#hadPrimarySource">hadPrimarySource</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Source">Source</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Primary-Source">PrimarySource</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#hadPrimarySource">hadPrimarySource</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Source">Source</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Primary-Source">PrimarySource</a></code></td>
 </tr>
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td>
 </tr>
@@ -3467,57 +3488,57 @@ The following table contains the PROV-O classes and properties, as described in 
 
 <tr class="component3-color" style="border-collapse: collapse; ">
 <td><a title="Agent">Agent</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Agent">Agent</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-agentExpression">agentExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Agent">Agent</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-agentExpression">agentExpression</a></code></td>
 <td  rowspan="9"><a href="#component3">Component 3: <br>Agents, Responsibility, <br>Influence</a></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Attribution">Attribution</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasAttributedTo">wasAttributedTo</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Attribution">Attribution</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-attributionExpression">attributionExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasAttributedTo">wasAttributedTo</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Attribution">Attribution</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-attributionExpression">attributionExpression</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Association">Association</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasAssociatedWith">wasAssociatedWith</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Association">Association</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-associationExpression">associationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasAssociatedWith">wasAssociatedWith</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Association">Association</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-associationExpression">associationExpression</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Delegation">Delegation</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#actedOnBehalfOf">actedOnBehalfOf</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Delegation">Delegation</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-delegationExpression">delegationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#actedOnBehalfOf">actedOnBehalfOf</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Delegation">Delegation</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-delegationExpression">delegationExpression</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Plan">Plan</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Plan">Plan</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Plan">Plan</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Plan">Plan</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Plan">Plan</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Person">Person</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Person">Person</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Person">Person</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Person">Person</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Person">Person</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Organization">Organization</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Organization">Organization</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Organization">Organization</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Organization">Organization</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Organization">Organization</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="software-agent">SoftwareAgent</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#SoftwareAgent">SoftwareAgent</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-SoftwareAgent">SoftwareAgent</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#SoftwareAgent">SoftwareAgent</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-SoftwareAgent">SoftwareAgent</a></code></td>
 </tr>
 
 <tr class="component3-color">
 <td><a title="Influence">Influence</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#wasInfluencedBy">wasInfluencedBy</a>, <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Influence">Influence</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-influenceExpression">influenceExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#wasInfluencedBy">wasInfluencedBy</a>, <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Influence">Influence</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-influenceExpression">influenceExpression</a></code></td>
 </tr>
 
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td>
@@ -3527,14 +3548,14 @@ The following table contains the PROV-O classes and properties, as described in 
 
 <tr class="component4-color">
 <td><a title="bundle">Bundle constructor</a></td>
-<td> <a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#description-bundle">bundle description</a> </td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-namedBundle">namedBundle</a></code></td>
+<td> <a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#description-bundle">bundle description</a> </td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-namedBundle">namedBundle</a></code></td>
 <td  rowspan="2"><a href="#component5">Component 4: <br> Bundles</a></td>
 </tr>
 
 <tr class="component4-color"><td class="provType"><a title="bundle">Bundle type</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Bundle">Bundle</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Bundle">Bundle</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Bundle">Bundle</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Bundle">Bundle</a></code></td>
 </tr>
 
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td>
@@ -3542,15 +3563,15 @@ The following table contains the PROV-O classes and properties, as described in 
 
 <tr class="component5-color">
 <td><a title="Alternate">Alternate</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#alternateOf">alternateOf</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-alternateExpression">alternateExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#alternateOf">alternateOf</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-alternateExpression">alternateExpression</a></code></td>
 <td  rowspan="2"><a href="#component4">Component 5: <br> Alternate</a></td>
 </tr>
 
 <tr class="component5-color">
 <td><a title="Specialization">Specialization</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#specializationOf">specializationOf</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-specializationExpression">specializationExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#specializationOf">specializationOf</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-specializationExpression">specializationExpression</a></code></td>
 </tr>
 
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td>
@@ -3558,21 +3579,21 @@ The following table contains the PROV-O classes and properties, as described in 
 
 <tr class="component6-color">
 <td><a title="Collection">Collection</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#Collection">Collection</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-Collection">Collection</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#Collection">Collection</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-Collection">Collection</a></code></td>
 <td  rowspan="3"><a href="#component6">Component 6: <br> Collections</a></td>
 </tr>
 
 <tr class="component6-color">
 <td><a title="Empty Collection">EmptyCollection</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#EmptyCollection">EmptyCollection</a></td>
-<td>type <code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#provn-type-EmptyCollection">EmptyCollection</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#EmptyCollection">EmptyCollection</a></td>
+<td>type <code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#provn-type-EmptyCollection">EmptyCollection</a></code></td>
 </tr>
 
 <tr class="component6-color">
 <td><a title="Membership">Membership</a></td>
-<td><a href="http://www.w3.org/TR/2012/WD-prov-o-20120724/#hadMember">hadMember</a></td>
-<td><code><a href="http://www.w3.org/TR/2012/WD-prov-n-20120724/#prod-membershipExpression">membershipExpression</a></code></td>
+<td><a href="http://www.w3.org/TR/2012/CR-prov-o-20121211/#hadMember">hadMember</a></td>
+<td><code><a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-membershipExpression">membershipExpression</a></code></td>
 </tr>
 </table>
 </div>
