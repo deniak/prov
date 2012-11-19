@@ -10,10 +10,10 @@ n.diff:
 	./htmldiff ../releases/WD-prov-n-20120724/Overview.html prov-n.html > ../diff-n.html
 
 rel:
-	htmldiff ../releases/WD-prov-n-20120503/Overview.html ../releases/WD-prov-n-20120724/Overview.html > ../diff-n.html
-	htmldiff ../releases/WD-prov-dm-20120503/Overview.html ../releases/WD-prov-dm-20120724/Overview.html > ../diff.html
-	cp ../diff-n.html ../releases/WD-prov-n-20120724/
-	cp ../diff.html ../releases/WD-prov-dm-20120724/
+	./htmldiff ../releases/WD-prov-n-20120724/Overview.html ../releases/CR-prov-n-20121211/Overview.html  > ../diff-n.html
+	./htmldiff ../releases/WD-prov-dm-20120724/Overview.html ../releases/CR-prov-dm-20121211/Overview.html > ../diff.html
+	cp ../diff-n.html ../releases/CR-prov-n-20121211/
+	cp ../diff.html ../releases/CR-prov-dm-20121211/
 
 
 
