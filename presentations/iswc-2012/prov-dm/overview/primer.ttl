@@ -1,0 +1,135 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix ex: <http://example/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsi: <http://www.w3.org/2001/XMLSchema-instance> .
+
+
+ex:article a prov:Entity ;
+	dcterms:title "Crime rises in cities"^^xsd:string .
+
+ex:articleV1 a prov:Entity .
+
+ex:articleV2 a prov:Entity .
+
+ex:dataSet1 a prov:Entity .
+
+ex:dataSet2 a prov:Entity .
+
+ex:regionList a prov:Entity .
+
+ex:composition a prov:Entity .
+
+ex:chart1 a prov:Entity .
+
+ex:chart2 a prov:Entity .
+
+ex:blogEntry a prov:Entity .
+
+ex:compile a prov:Activity .
+
+ex:compile2 a prov:Activity .
+
+ex:compose a prov:Activity .
+
+ex:correct a prov:Activity ;
+	prov:startedAtTime "2012-03-31T09:21:00.000+01:00"^^xsd:dateTime ;
+	prov:endedAtTime "2012-04-01T15:21:00.000+01:00"^^xsd:dateTime .
+
+ex:illustrate a prov:Activity .
+
+ex:compose prov:used ex:dataSet1 , ex:regionList .
+
+ex:composition prov:wasGeneratedBy ex:compose .
+
+ex:illustrate prov:used ex:composition .
+
+ex:chart1 prov:wasGeneratedBy ex:illustrate .
+
+_:node17bojam6lx1 a prov:Generation ;
+	prov:activity ex:compile .
+
+ex:chart1 prov:qualifiedGeneration _:node17bojam6lx1 .
+
+_:node17bojam6lx1 prov:atTime "2012-03-02T10:30:00.000Z"^^xsd:dateTime .
+
+ex:chart1 prov:wasGeneratedBy ex:compile .
+
+_:node17bojam6lx2 a prov:Generation ;
+	prov:activity ex:compile2 .
+
+ex:chart2 prov:qualifiedGeneration _:node17bojam6lx2 .
+
+_:node17bojam6lx2 prov:atTime "2012-04-01T15:21:00.000+01:00"^^xsd:dateTime .
+
+ex:chart2 prov:wasGeneratedBy ex:compile2 .
+
+ex:derek a prov:Agent ;
+	prov:type "prov:Person"^^xsd:string ;
+	foaf:givenName "Derek"^^xsd:string ;
+	foaf:mbox "<mailto:derek@example.org>"^^xsd:string .
+
+ex:compose prov:wasAssociatedWith ex:derek .
+
+ex:illustrate prov:wasAssociatedWith ex:derek .
+
+ex:chartgen a prov:Agent ;
+	prov:type "prov:Organization"^^xsd:string ;
+	foaf:name "Chart Generators Inc"^^xsd:string .
+
+_:node17bojam6lx3 a prov:Delegation ;
+	prov:agent ex:chartgen .
+
+ex:derek prov:qualifiedDelegation _:node17bojam6lx3 .
+
+_:node17bojam6lx3 prov:hadActivity ex:compose .
+
+ex:derek prov:actedOnBehalfOf ex:chartgen .
+
+ex:chart1 prov:wasAttributedTo ex:derek .
+
+_:node17bojam6lx4 a prov:Usage ;
+	prov:entity ex:dataSet1 .
+
+ex:compose prov:qualifiedUsage _:node17bojam6lx4 .
+
+_:node17bojam6lx4 prov:role "ex:dataToCompose"^^xsd:string .
+
+_:node17bojam6lx5 a prov:Usage ;
+	prov:entity ex:regionList .
+
+ex:compose prov:qualifiedUsage _:node17bojam6lx5 .
+
+_:node17bojam6lx5 prov:role "ex:regionsToAggregateBy"^^xsd:string .
+
+ex:dataSet2 prov:wasGeneratedBy ex:correct .
+
+ex:correct prov:used ex:dataSet1 .
+
+_:node17bojam6lx6 a prov:Derivation ;
+	prov:entity ex:dataSet1 .
+
+ex:dataSet2 prov:qualifiedDerivation _:node17bojam6lx6 .
+
+_:node17bojam6lx6 prov:type "prov:Revision"^^xsd:QName .
+
+ex:dataSet2 prov:wasDerivedFrom ex:dataSet1 .
+
+ex:chart2 prov:wasDerivedFrom ex:dataSet2 .
+
+_:node17bojam6lx7 a prov:Derivation ;
+	prov:entity ex:article .
+
+ex:blogEntry prov:qualifiedDerivation _:node17bojam6lx7 .
+
+_:node17bojam6lx7 prov:type "prov:Quotation"^^xsd:QName .
+
+ex:blogEntry prov:wasDerivedFrom ex:article .
+
+ex:articleV1 prov:specializationOf ex:article ;
+	prov:wasDerivedFrom ex:dataSet1 .
+
+ex:articleV2 prov:specializationOf ex:article ;
+	prov:wasDerivedFrom ex:dataSet2 ;
+	prov:alternateOf ex:articleV1 .
