@@ -6,12 +6,24 @@ var addProvReferences = function() {
 	berjon.biblio[k] = provReferences[k];
 };
 
+var provURLs= ["http://www.w3.org/TR/2012/CR-prov-dm-20121211/",
+               "http://www.w3.org/TR/2012/CR-prov-o-20121211/",
+               "http://www.w3.org/TR/2012/CR-prov-n-20121211/",
+               "http://www.w3.org/TR/2012/CR-prov-constraints-20121211/",
+	       "http://www.w3.org/TR/2012/WD-prov-primer-20121211",
+	       "http://www.w3.org/TR/2012/WD-prov-xml-20121211",
+	       "http://www.w3.org/TR/2012/WD-prov-overview-20121211",
+               "http://www.w3.org/TR/2012/WD-prov-aq-20120619",
+               "http://www.w3.org/TR/2012/WD-prov-dc-20121211",
+               "http://www.w3.org/TR/2012/WD-prov-xml-20121211",
+               "http://www.w3.org/TR/2012/WD-prov-mention-20121211",
+	       "http://www.w3.org/2011/prov/wiki/FormalSemanticsStrawman"];
 
 var provReferences = {
 
         "PROV-DM":
           "Luc Moreau and Paolo Missier (eds.) Khalid Belhajjame, Reza B'Far, James Cheney, Sam Coppens, Stephen Cresswell, Yolanda Gil, Paul Groth, Graham Klyne, Tim Lebo, Jim McCusker, Simon Miles, James Myers, Satya Sahoo, and Curt Tilmes "+
-          "<a href=\"http://www.w3.org/TR/prov-dm/\"><cite>PROV-DM: The PROV Data Model</cite></a>. "+
+          "<a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\"><cite>PROV-DM: The PROV Data Model</cite></a>. "+
           "2012, Working Draft. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\">http://www.w3.org/TR/2012/CR-prov-dm-20121211/</a>",
 
