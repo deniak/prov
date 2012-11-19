@@ -11,9 +11,9 @@ n.diff:
 
 rel:
 	./htmldiff ../releases/WD-prov-n-20120724/Overview.html ../releases/CR-prov-n-20121211/Overview.html  > ../diff-n.html
-#	./htmldiff ../releases/WD-prov-dm-20120724/Overview.html ../releases/CR-prov-dm-20121211/Overview.html > ../diff.html
+	./htmldiff ../releases/WD-prov-dm-20120724/Overview.html ../releases/CR-prov-dm-20121211/Overview.html > ../diff.html
 	cp ../diff-n.html ../releases/CR-prov-n-20121211/
-#	cp ../diff.html ../releases/CR-prov-dm-20121211/
+	cp ../diff.html ../releases/CR-prov-dm-20121211/
 
 
 
