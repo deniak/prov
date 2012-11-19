@@ -34,6 +34,9 @@ IN2.HTML=tmp/ll2.html
 
 do.ll.txt:
 	w3m -dump -cols 120 ll.html > ll.txt
+	$(MAKE) grammar.cleanup
+
+grammar.cleanup:
 	sed -n '/65/q;p' ll.txt > ../grammar.txt
 
 
