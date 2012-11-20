@@ -54,6 +54,6 @@ cp releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses.ttl releases/$TYPE-prov-o-$
 echo releases/$TYPE-prov-o-$YYYY$MM$DD
 ls -l releases/$TYPE-prov-o-$YYYY$MM$DD
 
-echo hg add releases/$TYPE-prov-o-$YYYY$MM$DD
+echo hg add components/inverses-$YYYY$MM$DD.ttl releases/$TYPE-prov-o-$YYYY$MM$DD
 echo hg commit -m \"provo releases/$TYPE-prov-o-$YYYY$MM$DD\"
 echo hg push 
