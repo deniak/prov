@@ -23,9 +23,9 @@ var provURLs= ["http://www.w3.org/TR/2012/CR-prov-dm-20121211/",
 var provReferences = {
 
         "PROV-DM":
-          "Luc Moreau and Paolo Missier, eds."+
+          "Luc Moreau and Paolo Missier, eds. "+
           "<a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\"><cite>PROV-DM: The PROV Data Model</cite></a>. "+
-          "11 December 2012, Candidate Recommendation. "+
+          "11 December 2012, W3C Candidate Recommendation. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\">http://www.w3.org/TR/2012/CR-prov-dm-20121211/</a>",
 
         "PROV-SEM":
@@ -43,19 +43,19 @@ var provReferences = {
         "PROV-O":
           "Timothy Lebo, Satya Sahoo, and Deborah McGuinness, eds. "+
           "<a href=\"http://www.w3.org/TR/2012/CR-prov-o-20121211/\"><cite>Provenance Formal Model</cite></a>. "+
-          "11 December 2012, Candidate Recommendation. "+
+          "11 December 2012, W3C Candidate Recommendation. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-o-20121211/\">http://www.w3.org/TR/2012/CR-prov-o-20121211/</a>.",
 
         "PROV-CONSTRAINTS":
           "James Cheney, Paolo Missier, and Luc Moreau, eds. "+
           "<a href=\"http://www.w3.org/TR/2012/CR-prov-constraints-20121211/\"><cite>Constraints of the PROV Data Model</cite></a>. "+
-          "11 December 2012, Candidate Recommendation. "+
+          "11 December 2012, W3C Candidate Recommendation. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-constraints-20121211/\">http://www.w3.org/TR/2012/CR-prov-constraints-20121211/</a>.",
 
         "PROV-N":
           "Luc Moreau and Paolo Missier, eds. "+
           "<a href=\"http://www.w3.org/TR/2012/CR-prov-n-20121211/\"><cite>PROV-N: The Provenance Notation</cite></a>. "+
-          "11 December 2012, Candidate Recommendation. "+
+          "11 December 2012, W3C Candidate Recommendation. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-n-20121211/\">http://www.w3.org/TR/2012/CR-prov-n-20121211/</a>.",
 
 
