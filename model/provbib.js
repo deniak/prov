@@ -26,7 +26,7 @@ var provReferences = {
           "Luc Moreau; Paolo Missier; eds. "+
           "<a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\"><cite>PROV-DM: The PROV Data Model</cite></a>. "+
           "11 December 2012, W3C Candidate Recommendation. "+
-          "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\">http://www.w3.org/TR/2012/CR-prov-dm-20121211/</a>",
+          "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\">http://www.w3.org/TR/2012/CR-prov-dm-20121211/</a>.",
 
         "PROV-SEM":
           "James Cheney; ed. "+
