@@ -25,7 +25,7 @@ var provReferences = {
         "PROV-DM":
           "Luc Moreau and Paolo Missier, eds."+
           "<a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\"><cite>PROV-DM: The PROV Data Model</cite></a>. "+
-          "12 December 2012, Candidate Recommendation. "+
+          "11 December 2012, Candidate Recommendation. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-dm-20121211/\">http://www.w3.org/TR/2012/CR-prov-dm-20121211/</a>",
 
         "PROV-SEM":
@@ -37,7 +37,7 @@ var provReferences = {
         "PROV-PRIMER":
           "Yolanda Gil and Simon Miles, eds. "+
           "<a href=\"http://www.w3.org/TR/2012/WD-prov-primer-20121211/\"><cite>Prov Model Primer</cite></a>. "+
-          "12 December 2012, Working Draft. "+
+          "11 December 2012, Working Draft. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/WD-prov-primer-20121211/\">http://www.w3.org/TR/2012/WD-prov-primer-20121211/</a>.",
 
         "PROV-O":
