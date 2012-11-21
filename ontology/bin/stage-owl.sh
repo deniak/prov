@@ -24,35 +24,36 @@ YYYY=2012
 MM=12    # Be sure to set these within ProvenanceOntology.owl, too...
 DD=11    # Be sure to set these within ProvenanceOntology.owl, too...
 
-if [ ! -e releases/$TYPE-prov-o-$YYYY$MM$DD ]; then
-   mkdir -p releases/$TYPE-prov-o-$YYYY$MM$DD
+if [ ! -e releases/$TYPE-prov-o-$YYYY$MM$DD/ns ]; then
+   mkdir -p releases/$TYPE-prov-o-$YYYY$MM$DD/ns
 fi
 
 #
 # prov
 #
-cp ProvenanceOntology.owl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o.owl
-cp ProvenanceOntology.owl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-$YYYY$MM$DD.owl
+cp ProvenanceOntology.owl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o.owl
+cp ProvenanceOntology.owl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-$YYYY$MM$DD.owl
 
 rapper -q -g -o turtle ProvenanceOntology.owl > prov-o.ttl
 
-cp prov-o.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o.ttl
-cp prov-o.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-$YYYY$MM$DD.ttl
+cp prov-o.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o.ttl
+cp prov-o.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-$YYYY$MM$DD.ttl
 
 #
 # inverses
 #
-versionIRI='prov-o-inverses-2012MMDD' # These two are hard-coded into http://aquarius.tw.rpi.edu/prov-wg/inverses.ttl
+versionIRI='2012MMDD' # These two are hard-coded into http://aquarius.tw.rpi.edu/prov-wg/inverses.ttl
 previous='prov-o-inverses-2012mmdd'
-curl -s http://aquarius.tw.rpi.edu/prov-wg/inverses.ttl | sed "s/$versionIRI/prov-o-inverses-$YYYY$MM$DD/g" | sed "s/$previous/prov-o-inverses-$pYYYY$pMM$pDD/g" > components/inverses.ttl
+used='http://www.w3.org/ns/prov-o-2012MMDD'
+curl -s http://aquarius.tw.rpi.edu/prov-wg/inverses.ttl | sed "s/$versionIRI/$YYYY$MM$DD/g" | sed "s/$previous/prov-o-inverses-$pYYYY$pMM$pDD/g" > components/inverses.ttl
 cp components/inverses.ttl components/inverses-$YYYY$MM$DD.ttl
-cp components/inverses.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses.ttl
-rapper -q -g -o rdfxml-abbrev components/inverses.ttl > releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses.owl
-cp releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses.owl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses-$YYYY$MM$DD.owl
-cp releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/prov-o-inverses-$YYYY$MM$DD.ttl
+cp components/inverses.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.ttl
+rapper -q -g -o rdfxml-abbrev components/inverses.ttl > releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.owl
+cp releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.owl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses-$YYYY$MM$DD.owl
+cp releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses-$YYYY$MM$DD.ttl
 
-echo releases/$TYPE-prov-o-$YYYY$MM$DD
-ls -l releases/$TYPE-prov-o-$YYYY$MM$DD
+echo releases/$TYPE-prov-o-$YYYY$MM$DD/ns
+ls -l releases/$TYPE-prov-o-$YYYY$MM$DD/ns
 
 echo hg add components/inverses-$YYYY$MM$DD.ttl releases/$TYPE-prov-o-$YYYY$MM$DD
 echo hg commit -m \"provo releases/$TYPE-prov-o-$YYYY$MM$DD\"
