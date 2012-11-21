@@ -48,7 +48,7 @@ used='http://www.w3.org/ns/prov-o-2012MMDD'
 curl -s http://aquarius.tw.rpi.edu/prov-wg/inverses.ttl | sed "s/$versionIRI/$YYYY$MM$DD/g" | sed "s/$previous/prov-o-inverses-$pYYYY$pMM$pDD/g" > components/inverses.ttl
 cp components/inverses.ttl components/inverses-$YYYY$MM$DD.ttl
 cp components/inverses.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.ttl
-rapper -q -g -o rdfxml-abbrev components/inverses.ttl > releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.owl
+rapper -q -g -o rdfxml-abbrev components/inverses.ttl > releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.owl -I 'http://www.w3.org/ns/prov-o-inverses'
 cp releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.owl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses-$YYYY$MM$DD.owl
 cp releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses.ttl releases/$TYPE-prov-o-$YYYY$MM$DD/ns/prov-o-inverses-$YYYY$MM$DD.ttl
 
