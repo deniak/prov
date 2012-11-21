@@ -30,15 +30,38 @@ table.thinborder td {
 	border-style: solid;
 	border-color: gray;
 }
+
 </style>
 
     <script src="grammar/ll.js" class="remove"></script>
 
 
-    <script src="http://dev.w3.org/2009/dap/ReSpec.js/js/respec.js" class="remove"></script> 
+<!--    <script src="http://dev.w3.org/2009/dap/ReSpec.js/js/respec.js" class="remove"></script>  -->
+    <script src="http://www.w3.org/Tools/respec/respec-w3c-common" class="remove" async></script> 
+
     <script src="http://www.w3.org/2007/OWL/toggles.js" class="remove"></script> 
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" class="remove"></script>
     <script class="remove">
+function setContributors () {
+    $('dt').each(function(index) {
+        var content=$(this).text();
+        if (content== "Authors:") {
+         console.log( "content " +  content);
+         $(this).text("Contributors:")
+        }
+    })
+}
+
+function setColoredDiffs () {
+    $('dt').each(function(index) {
+        var content=$(this).text();
+        if (content== "Previous version:") {
+         console.log( "content " +  content);
+	  $(this).next().append(" ").append($('<a>').attr('href','diff-n.html').append("(colored-coded diff)"));
+        }
+    })
+}
+
 function insertProductionDefinition(doc, content, name) {
 
 	var xml=$.parseXML(content);
@@ -189,10 +212,10 @@ function insertProductionGeneration(doc, content) {  return insertProductionDefi
 
         "UNICODE" : 
           "The Unicode Consortium. "+
-          " <a href=\"http://www.unicode.org/unicode/standard/versions/enumeratedversions.html\"><cite>The Unicode Standard.</cite></a>. " +
+          " <a href=\"http://www.unicode.org/unicode/standard/versions/enumeratedversions.html\"><cite>The Unicode Standard.</cite></a> " +
           " Defined by: The Unicode Standard, Version 6.2.0, (Mountain View, CA: The Unicode Consortium, 2012. ISBN 978-1-936213-07-8) , as updated from time to time by the publication of new versions URL: <a href=\"http://www.unicode.org/unicode/standard/versions/enumeratedversions.html\">http://www.unicode.org/unicode/standard/versions/enumeratedversions.html</a> ",
         "UNISEC":
-       " Mark Davis and Michel Suignard. " +
+       " Mark Davis; Michel Suignard. " +
        "<a href=\"http://www.unicode.org/reports/tr36/\"><cite>Unicode Security Considerations<cite></a>. " +
        " 4 August 2010. " +
        "URL: <a href=\"http://www.unicode.org/reports/tr36/\">http://www.unicode.org/reports/tr36/</a>",
@@ -223,6 +246,8 @@ function insertProductionGeneration(doc, content) {  return insertProductionDefi
  
           // if there a publicly available Editor's Draft, this is the link
           edDraftURI:           "http://dvcs.w3.org/hg/prov/raw-file/default/model/prov-n.html",
+
+         implementationReportURI: "http://dvcs.w3.org/hg/prov/raw-file/default/reports/prov-implementations.html",
  
           // if this is a LCWD, uncomment and set the end of its review period
            crEnd: "2013-01-31",
@@ -230,6 +255,7 @@ function insertProductionGeneration(doc, content) {  return insertProductionDefi
           // if you want to have extra CSS, append them to this list
           // it is recommended that the respec.css stylesheet be kept
           //extraCSS:             ["http://dev.w3.org/2009/dap/ReSpec.js/css/respec.css"],
+          //noReSpecCSS="true",
  
           // editors, add as many as you like
           // only "name" is required
@@ -271,7 +297,7 @@ function insertProductionGeneration(doc, content) {  return insertProductionDefi
 
           // Add extraReferences to bibliography database
           preProcess: [addExtraReferences, addProvReferences],
-          postProcess: [checkLinksToW3CReports],
+          postProcess: [checkLinksToW3CReports, setContributors, setColoredDiffs],
       };
     </script> 
 
@@ -316,10 +342,11 @@ a.bibref {
     text-decoration:    none;
 }
 
-code {
+/* code {
     color:  #ff4500;
 }
 
+*/
 
 /* --- WEB IDL --- */
 pre.idl {
@@ -1210,7 +1237,7 @@ table {
 
 
 code {
-    color:  black;
+    color:  black !important;
 }
 
 .ruleTitle {
@@ -1431,7 +1458,7 @@ The following namespaces prefixes are used throughout this document.
 <tr><td><a><b>prefix</b></a></td><td><b>namespace uri</b></td> <td><b>definition</b></td></tr>
 <tr><td><a>prov</a></td><td>http://www.w3.org/ns/prov#</td><td>The PROV namespace (see Section <a href="#expression-NamespaceDeclaration">3.7.4</a>)</td></tr>
 <tr><td><a>xsd</a></td><td>http://www.w3.org/2000/10/XMLSchema#</td><td>XML Schema Namespace [[!XMLSCHEMA11-2]]</td></tr>
-<tr><td><a>(others)</a></td><td>(various)</td><td>All other namespace prefixes are used in examples only. <br/> In particular, URIs starting with "http://example.com" represent<br/> some application-dependent URI [[!URI]]</td></tr>
+<tr><td><a>(others)</a></td><td>(various)</td><td>All other namespace prefixes are used in examples only. <br/> In particular, URIs starting with "http://example.com" represent<br/> some application-dependent URI [[!RFC3986]]</td></tr>
 </table>
 </div>
 
@@ -2842,7 +2869,7 @@ Instead, among those characters, those that are permitted in SPARQL
 
 
 
-<p>A PROV-N qualified name <code class="content"><a class="grammarRef" href="#prod-QUALIFIED_NAME">QUALIFIED_NAME</a></code> can be mapped to a valid IRI [[!IRI]] by concatenating the namespace denoted  its local name <code class="content"><a class="grammarRef" href="http://www.w3.org/TR/rdf-sparql-query/#rPN_PREFIX">PN_PREFIX</a></code> to the local name <code class="content"><a class="grammarRef" href="#prod-PN_LOCAL">PN_LOCAL</a></code>, whose \-escaped characters have been unescaped by dropping the character '\' (backslash).</p>
+<p>A PROV-N qualified name <code class="content"><a class="grammarRef" href="#prod-QUALIFIED_NAME">QUALIFIED_NAME</a></code> can be mapped to a valid IRI [[!RFC3987]] by concatenating the namespace denoted  its local name <code class="content"><a class="grammarRef" href="http://www.w3.org/TR/rdf-sparql-query/#rPN_PREFIX">PN_PREFIX</a></code> to the local name <code class="content"><a class="grammarRef" href="#prod-PN_LOCAL">PN_LOCAL</a></code>, whose \-escaped characters have been unescaped by dropping the character '\' (backslash).</p>
 
  
 <table class="grammar">
@@ -3469,7 +3496,7 @@ Identifiers (IRIs)</a> [[!RFC3987]] Section 8.
 </div>
 
 
-<div id="grammar_div" class="remove">
+<div id="grammar_div" class="remove" style="display:none; ">
 <!-- grammar loaded from glossary.js will be hooked up here,
      class remove, will remove this element from the final output.
 -->
