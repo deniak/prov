@@ -17,7 +17,7 @@ var provURLs= ["http://www.w3.org/TR/2012/CR-prov-dm-20121211/",
                "http://www.w3.org/TR/2012/WD-prov-dc-20121211",
                "http://www.w3.org/TR/2012/WD-prov-xml-20121211",
                "http://www.w3.org/TR/2012/WD-prov-mention-20121211",
-	       "http://www.w3.org/2011/prov/wiki/FormalSemanticsStrawman",
+	       "http://www.w3.org/2011/prov/wiki/FormalSemanticsED",
 	       "http://lists.w3.org/Archives/Public/public-prov-comments/" ];
 
 var provReferences = {
@@ -30,9 +30,13 @@ var provReferences = {
 
         "PROV-SEM":
           "James Cheney; ed. "+
-          "<a href=\"http://www.w3.org/2011/prov/wiki/FormalSemanticsStrawman\"><cite>Formal Semantics Strawman</cite></a>. "+
+          "<a href=\"http://www.w3.org/2011/prov/wiki/FormalSemanticsED\"><cite>Formal Semantics of PROV</cite></a>. "+
           "2011, Work in progress. "+
+<<<<<<< local
+          "URL: <a href=\"http://www.w3.org/2011/prov/wiki/FormalSemanticsED\">http://www.w3.org/2011/prov/wiki/FormalSemanticsED</a>.",
+=======
           "URL: <a href=\"http://www.w3.org/2011/prov/wiki/FormalSemanticsStrawman\">http://www.w3.org/2011/prov/wiki/FormalSemanticsStrawman</a> ",
+>>>>>>> other
 
         "PROV-PRIMER":
           "Yolanda Gil; Simon Miles; eds. "+
