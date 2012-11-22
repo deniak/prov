@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/56b60b1bf7f6/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/beb20fc47489/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -43,7 +43,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-collection">   ' + 
-'A <dfn id="concept-collection">collection</dfn> is an entity that provides a structure to some constituents that must themselves be entities. These constituents are said to be <dfn>member of</dfn> the collections.  ' + 
+'A <dfn id="concept-collection">collection</dfn> is an entity that provides a structure to some constituents that must themselves be entities. These constituents are said to be <dfn>member</dfn> of the collections.  ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
@@ -88,8 +88,8 @@ glossary_string=
 ' ' + 
 '--> ' + 
 ' ' + 
-'<span class="glossary" id="glossary-activityAssociation">   ' + 
-'An activity <dfn id="concept-activityAssociation">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
+'<span class="glossary" id="glossary-association">   ' + 
+'An activity <dfn id="concept-association">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
 'intended by the agent to achieve some goals in the context of this activity. ' + 
 '</span> ' + 
 ' ' + 
@@ -224,7 +224,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-software-agent">   ' + 
-'A <dfn id="concept-software-agent" title="software-agent">software agent</dfn>  is running software. ' + 
+'A <dfn id="concept-software-agent" title="software-agent">SoftwareAgent</dfn>  is running software. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
