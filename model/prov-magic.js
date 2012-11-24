@@ -1,0 +1,218 @@
+/*
+	Written by Jonathan Snook, http://www.snook.ca/jonathan
+	Add-ons by Robert Nyman, http://www.robertnyman.com
+	Author says "The credit comment is all it takes, no license. Go crazy "
+	From http://www.robertnyman.com/2005/11/07/the-ultimate-getelementsbyclassname/
+*/
+
+function setContributors () {
+    $('dt').each(function(index) {
+        var content=$(this).text();
+        if (content== "Authors:") {
+            console.log( "content " +  content);
+            $(this).text("Contributors:")
+        }
+    })
+}
+
+function setColoredDiffs () {
+    $('dt').each(function(index) {
+        var content=$(this).text();
+        if (content== "Previous version:") {
+            console.log( "content " +  content);
+	    $(this).next().append(" ").append($('<a>').attr('href','diff.html').append("(colored-coded diff)"));
+        }
+    })
+}
+
+
+function getElementsByClassName(oElm, strTagName, oClassNames){
+    var arrElements = (! (! (strTagName == "*") || ! (oElm.all)))? oElm.all : oElm.getElementsByTagName(strTagName);
+    var arrReturnElements = new Array();
+    var arrRegExpClassNames = new Array();
+    if(typeof oClassNames == "object"){
+	for(var i=0; !(i>=oClassNames.length); i++){ /*>*/
+	    arrRegExpClassNames.push(new RegExp("(^|\s)" + oClassNames[i].replace(/\-/g, "\-") + "(\s|$)"));
+	}
+    }
+    else{
+	arrRegExpClassNames.push(new RegExp("(^|\s)" + oClassNames.replace(/\-/g, "\-") + "(\s|$)"));
+    }
+    var oElement;
+    var bMatchesAll;
+    for(var j=0; !(j>=arrElements.length); j++){ /*>*/
+	oElement = arrElements[j];
+	bMatchesAll = true;
+	for(var k=0; !(k>=arrRegExpClassNames.length); k++){ /*>*/
+	    if(!arrRegExpClassNames[k].test(oElement.className)){
+		bMatchesAll = false;
+		break;
+	    }
+	}
+	if(bMatchesAll){
+	    arrReturnElements.push(oElement);
+	}
+    }
+    return (arrReturnElements)
+}
+
+
+function updateGlossaryRefs() {
+    $('.glossary-ref').each(function(index) {
+        var ref=$(this).attr('data-ref');
+        var span=$(this).attr('data-withspan')
+        $(this).removeAttr('data-withspan');
+        $(this).removeAttr('data-ref');
+	
+        $('#'+ref+'.glossary').contents().clone().appendTo($(this));
+	//          $(this).attr("prov:hadOriginalSource",glossary_hg);
+        if (span) {
+            $(this).children('dfn').replaceWith(function(){return $('<span>').addClass('dfn').append($(this).contents())});
+        }
+    });
+}
+
+// function to replace figcaption since not allowed by prov rules, and not transformed by respec.js
+function updateFigCaptions() {
+    var figureCount=1;
+    
+    $('figcaption').each(function(index) {
+	
+        var myid=$(this).attr('id');
+        var mycount=figureCount++;
+	
+        $(this).replaceWith(function(){return $('<span>').addClass('figcaption').attr('data-count', mycount).attr('id',myid).append("Figure " + mycount)
+				       .append($('<sup>').append($('<a>').addClass('internalDFN').attr('href','#'+myid).append($('<span>').addClass('diamond').append(" &#9674;:")))).append(" ")
+				       .append($(this).contents())});
+    });
+}
+
+// function to update caption with linkable diamond
+function updateCaptions() {
+    var tableCount=1;
+    
+    $('caption').each(function(index) {
+	
+        var myid=$(this).attr('id');
+        var mycount=tableCount++;
+	
+        $(this).attr('data-count', mycount)
+	    .prepend($('<span>').append("Table " + mycount)
+		     .append($('<sup>').append($('<a>').addClass('internalDFN').attr('href','#'+myid).append($('<span>').addClass('diamond').append(" &#9674;:")))).append(" "))
+    });
+}
+
+// function to replace figure since not allowed by prov rules, and not transformed by respec.js
+function updateFigures() {
+    $('figure').each(function(index) {
+	
+        var myid=$(this).attr('id');
+        var mystyle=$(this).attr('style');
+	
+        console.log( "figure " + myid + " " + $(this).contents());
+	
+        $(this).replaceWith(function(){
+            var aNewElement=$('<span>').addClass('figure').append($(this).contents());
+            if (myid) {
+                aNewElement.attr('id',myid)
+            }                                          
+            if (mystyle) {
+                aNewElement.attr('style',mystyle)
+            }                                          
+            return aNewElement });
+
+        console.log( "figure " + myid);
+    });
+}
+
+function updateExamples() {
+    var count=1;
+    $('.anexample').each(function(index) {
+	
+        var myid=$(this).attr('id');
+        var mycount=count++;
+	
+        if (myid==undefined) {
+            myid='example_' + mycount;
+            $(this).attr('id',myid);
+        }
+	
+        
+        $(this).attr('data-count', mycount).prepend($('<div>').addClass('anexampleTitle')
+                                                    //.append($('<a>').addClass('internalDFN').attr('href','#'+myid).append("Example " + mycount))
+						    .append("Example " + mycount)
+						    .append($('<sup>').append($('<a>').addClass('internalDFN').attr('href','#'+myid).append($('<span>').addClass('diamond').append(" &#9674;"))))
+						   );
+	
+	
+        //console.log( "example for " + myid + " " + mycount);
+	
+    });
+}
+
+
+function updateDfn() {
+    var count=1;
+    $('dfn').each(function(index) {
+
+        var myid=$(this).addClass('internalDFN').attr('id');
+
+        $(this).after($('<sup>').append($('<a>').addClass('internalDFN').attr('href','#'+myid).append($('<span>').addClass('diamond').append(" &#9674;"))));  //&#9674;//&#9830;
+        
+	//              console.log( "dfn for " + myid + " ");
+
+    });
+}
+
+
+function updateExamplesRefs() {
+    $('.anexample-ref').each(function(index) {
+
+        myhref=$(this).attr('href');
+
+        //console.log( "example ref for " + myhref);
+
+        mycount=$(myhref).attr('data-count');
+
+        //console.log( "example ref for " + myhref + " " + mycount);
+
+        $(this).children('span').replaceWith(function(){return $('<span>').append("Example " + mycount)});
+
+    });
+
+    $('.anexample').each(function(index) {
+        $(this).removeAttr('data-count');
+    });
+
+    $('caption').each(function(index) {
+        $(this).removeAttr('data-count');
+    });
+
+    $('.figcaption').each(function(index) {
+        $(this).removeAttr('data-count');
+    });
+
+}
+
+
+function updateSectionRefs() {
+
+    $('.section-ref').each(function(index) {
+
+        myhref=$(this).attr('href');
+
+        console.log( "section ref for " + myhref);
+
+        if (myhref.startsWith("#")) {
+
+            mysectionNumber=$(myhref).find('span.secno').first().text().trim();
+
+            console.log( "section ref for " + myhref + " " + mysectionNumber);
+
+            $(this).children('span').replaceWith(function(){return $('<span>').append("Section " + mysectionNumber)});
+
+        }
+
+    });
+}
+
