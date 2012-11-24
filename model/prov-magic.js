@@ -114,6 +114,27 @@ function updateExamples() {
     });
 }
 
+/* Similar function for prov-n, but no diamond, just a link */
+function updateExamplesWithLinks() {
+    var count=1;
+    $('.anexample').each(function(index) {
+
+        var myid=$(this).attr('id');
+        var mycount=count++;
+
+        if (myid==undefined) {
+            myid='example_' + mycount;
+            $(this).attr('id',myid);
+        }
+
+        
+        $(this).attr('data-count', mycount).prepend($('<div>').addClass('anexampleTitle')
+                                                    .append($('<a>').addClass('internalDFN').attr('href','#'+myid).append("Example " + mycount)));
+
+        //console.log( "example for " + myid + " " + mycount);
+
+    });
+}
 
 function updateDfn() {
     var count=1;
@@ -180,3 +201,28 @@ function updateSectionRefs() {
     });
 }
 
+function insertProductionDefinition(doc, content, name) {
+
+	var xml=$.parseXML(content);
+
+    var segment = $(xml).find('a[name~="' + name + '"]').parents("tbody")[0];
+
+//	return doc._esc((new XMLSerializer()).serializeToString(segment));
+	return (new XMLSerializer()).serializeToString(segment);
+}
+
+function insertProductionGeneration(doc, content) {  return insertProductionDefinition(doc,content,'prod-prov_n_LL-generationExpression'); }
+
+      function updateGrammarRefs() {
+        $('.grammar-ref').each(function(index) {
+          var ref=$(this).attr('data-ref');
+          console.log( "updating grammar for " + ref);
+//          $('#'+ref).parents("tbody").clone().appendTo($(this));
+
+
+          // $(this).replaceWith(function() {return $('#'+ref).parents("tbody").clone()});
+
+           $(this).replaceWith($('#'+ref).parents("tbody").clone());
+
+        });
+      }
