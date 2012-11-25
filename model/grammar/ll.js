@@ -4,7 +4,7 @@ grammar_string=
 '<tbody><tr><td colspan="4" class="grammarSection"><h3><a id="productions" name="productions">Productions</a>:</h3></td></tr></tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-document" name="prod-document"></a>[<span class="prodNo">1</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">document</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -13,7 +13,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-expression" name="prod-expression"></a>[<span class="prodNo">2</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">expression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -22,7 +22,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-entityExpression" name="prod-entityExpression"></a>[<span class="prodNo">3</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">entityExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -31,7 +31,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-optionalAttributeValuePairs" name="prod-optionalAttributeValuePairs"></a>[<span class="prodNo">4</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">optionalAttributeValuePairs</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -40,7 +40,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-attributeValuePairs" name="prod-attributeValuePairs"></a>[<span class="prodNo">5</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">attributeValuePairs</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -49,7 +49,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-attributeValuePair" name="prod-attributeValuePair"></a>[<span class="prodNo">6</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">attributeValuePair</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -58,7 +58,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-activityExpression" name="prod-activityExpression"></a>[<span class="prodNo">7</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">activityExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -67,7 +67,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-timeOrMarker" name="prod-timeOrMarker"></a>[<span class="prodNo">8</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">timeOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -76,7 +76,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-generationExpression" name="prod-generationExpression"></a>[<span class="prodNo">9</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">generationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -85,7 +85,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-optionalIdentifier" name="prod-optionalIdentifier"></a>[<span class="prodNo">10</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">optionalIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -94,7 +94,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-identifierOrMarker" name="prod-identifierOrMarker"></a>[<span class="prodNo">11</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">identifierOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -103,7 +103,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-usageExpression" name="prod-usageExpression"></a>[<span class="prodNo">12</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">usageExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -112,7 +112,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-communicationExpression" name="prod-communicationExpression"></a>[<span class="prodNo">13</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">communicationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -121,7 +121,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-startExpression" name="prod-startExpression"></a>[<span class="prodNo">14</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">startExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -130,7 +130,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-endExpression" name="prod-endExpression"></a>[<span class="prodNo">15</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">endExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -139,7 +139,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-invalidationExpression" name="prod-invalidationExpression"></a>[<span class="prodNo">16</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">invalidationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -148,7 +148,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-derivationExpression" name="prod-derivationExpression"></a>[<span class="prodNo">17</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">derivationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -157,7 +157,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-agentExpression" name="prod-agentExpression"></a>[<span class="prodNo">18</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">agentExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -166,7 +166,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-attributionExpression" name="prod-attributionExpression"></a>[<span class="prodNo">19</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">attributionExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -175,7 +175,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-associationExpression" name="prod-associationExpression"></a>[<span class="prodNo">20</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">associationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -184,7 +184,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-delegationExpression" name="prod-delegationExpression"></a>[<span class="prodNo">21</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">delegationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -193,7 +193,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-influenceExpression" name="prod-influenceExpression"></a>[<span class="prodNo">22</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">influenceExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -202,7 +202,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-bundle" name="prod-bundle"></a>[<span class="prodNo">23</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">bundle</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -211,7 +211,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-alternateExpression" name="prod-alternateExpression"></a>[<span class="prodNo">24</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">alternateExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -220,7 +220,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-specializationExpression" name="prod-specializationExpression"></a>[<span class="prodNo">25</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">specializationExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -229,7 +229,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-membershipExpression" name="prod-membershipExpression"></a>[<span class="prodNo">26</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">membershipExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -238,7 +238,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-eIdentifier" name="prod-eIdentifier"></a>[<span class="prodNo">27</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">eIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -247,7 +247,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-aIdentifier" name="prod-aIdentifier"></a>[<span class="prodNo">28</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">aIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -256,7 +256,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-agIdentifier" name="prod-agIdentifier"></a>[<span class="prodNo">29</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">agIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -265,7 +265,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-gIdentifier" name="prod-gIdentifier"></a>[<span class="prodNo">30</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">gIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -274,7 +274,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-uIdentifier" name="prod-uIdentifier"></a>[<span class="prodNo">31</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">uIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -283,7 +283,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-cIdentifier" name="prod-cIdentifier"></a>[<span class="prodNo">32</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">cIdentifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -292,7 +292,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-eIdentifierOrMarker" name="prod-eIdentifierOrMarker"></a>[<span class="prodNo">33</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">eIdentifierOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -301,7 +301,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-aIdentifierOrMarker" name="prod-aIdentifierOrMarker"></a>[<span class="prodNo">34</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">aIdentifierOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -310,7 +310,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-agIdentifierOrMarker" name="prod-agIdentifierOrMarker"></a>[<span class="prodNo">35</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">agIdentifierOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -319,7 +319,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-gIdentifierOrMarker" name="prod-gIdentifierOrMarker"></a>[<span class="prodNo">36</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">gIdentifierOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -328,7 +328,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-uIdentifierOrMarker" name="prod-uIdentifierOrMarker"></a>[<span class="prodNo">37</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">uIdentifierOrMarker</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -337,7 +337,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-identifier" name="prod-identifier"></a>[<span class="prodNo">38</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">identifier</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -346,7 +346,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-attribute" name="prod-attribute"></a>[<span class="prodNo">39</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">attribute</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -355,7 +355,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-literal" name="prod-literal"></a>[<span class="prodNo">40</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">literal</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -365,7 +365,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-typedLiteral" name="prod-typedLiteral"></a>[<span class="prodNo">41</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">typedLiteral</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -374,7 +374,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-datatype" name="prod-datatype"></a>[<span class="prodNo">42</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">datatype</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -383,7 +383,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-convenienceNotation" name="prod-convenienceNotation"></a>[<span class="prodNo">43</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">convenienceNotation</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -394,7 +394,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-time" name="prod-time"></a>[<span class="prodNo">44</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">time</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -403,7 +403,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-namespaceDeclarations" name="prod-namespaceDeclarations"></a>[<span class="prodNo">45</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">namespaceDeclarations</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -412,7 +412,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-namespaceDeclaration" name="prod-namespaceDeclaration"></a>[<span class="prodNo">46</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">namespaceDeclaration</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -421,7 +421,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-defaultNamespaceDeclaration" name="prod-defaultNamespaceDeclaration"></a>[<span class="prodNo">47</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">defaultNamespaceDeclaration</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -430,7 +430,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-namespace" name="prod-namespace"></a>[<span class="prodNo">48</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">namespace</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -439,7 +439,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-extensibilityExpression" name="prod-extensibilityExpression"></a>[<span class="prodNo">49</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">extensibilityExpression</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -448,7 +448,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-extensibilityArgument" name="prod-extensibilityArgument"></a>[<span class="prodNo">50</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">extensibilityArgument</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
@@ -457,7 +457,7 @@ grammar_string=
 '</tbody> ' + 
 ' ' + 
 '<tbody class="prod"> ' + 
-'<tr valign="baseline"> ' + 
+'<tr style="vertical-align: baseline; "> ' + 
 '<td><a id="prod-extensibilityTuple" name="prod-extensibilityTuple"></a>[<span class="prodNo">51</span>]&nbsp;&nbsp;&nbsp;</td> ' + 
 '<td><code class="production prod">extensibilityTuple</code></td> ' + 
 '<td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td> ' + 
