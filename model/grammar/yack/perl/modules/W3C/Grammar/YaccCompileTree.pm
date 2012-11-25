@@ -2598,7 +2598,7 @@ sub toString {
     if (exists $flags{Markup} && $flags{Markup} eq 'html') {
 	my $prodNo = ${$flags{ProdNo}}++;
 	$ret .= "<tbody class=\"prod\">
-<tr style=\"valign: baseline; \">
+<tr style=\"vertical-align: baseline; \">
 <td><a id=\"prod-$flags{LanguageName}$name\" name=\"prod-$flags{LanguageName}$name\"></a>[<span class=\"prodNo\">$prodNo</span>]&nbsp;&nbsp;&nbsp;</td>
 <td><code class=\"production prod\">$name</code></td>
 <td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td>
