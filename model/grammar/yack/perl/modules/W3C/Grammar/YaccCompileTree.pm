@@ -2599,7 +2599,7 @@ sub toString {
 	my $prodNo = ${$flags{ProdNo}}++;
 	$ret .= "<tbody class=\"prod\">
 <tr style=\"vertical-align: baseline; \">
-<td><a id=\"prod-$flags{LanguageName}$name\" name=\"prod-$flags{LanguageName}$name\"></a>[<span class=\"prodNo\">$prodNo</span>]&nbsp;&nbsp;&nbsp;</td>
+<td><a id=\"prod-$flags{LanguageName}$name\" data-name=\"prod-$flags{LanguageName}$name\"></a>[<span class=\"prodNo\">$prodNo</span>]&nbsp;&nbsp;&nbsp;</td>
 <td><code class=\"production prod\">$name</code></td>
 <td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td>
 <td><code class=\"content\">";
@@ -3089,8 +3089,8 @@ sub toString { # from Production;
 	my $distinguishedName = $self->{LGIdent}->getDistinguishedToken();
 	my $prodNo = ${$flags{ProdNo}}++;
 	$ret .= "<tbody class=\"term\">
-<tr valign=\"baseline\">
-<td><a id=\"term-$flags{LanguageName}$distinguishedName\" name=\"term-$flags{LanguageName}$distinguishedName\"></a>[<span class=\"prodNo\">$prodNo</span>]&nbsp;&nbsp;&nbsp;</td>
+<tr style=\"vertical-align: baseline; \">
+<td><a id=\"term-$flags{LanguageName}$distinguishedName\" data-name=\"term-$flags{LanguageName}$distinguishedName\"></a>[<span class=\"prodNo\">$prodNo</span>]&nbsp;&nbsp;&nbsp;</td>
 <td>$displayTitle</td>
 <td>&nbsp;&nbsp;&nbsp;::=&nbsp;&nbsp;&nbsp;</td>
 <td><code class=\"content\">";
