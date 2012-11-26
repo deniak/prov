@@ -36,13 +36,13 @@ var provReferences = {
 
         "PROV-PRIMER":
           "Yolanda Gil; Simon Miles; eds. "+
-          "<a href=\"http://www.w3.org/TR/2012/WD-prov-primer-20121211/\"><cite>Prov Model Primer</cite></a>. "+
+          "<a href=\"http://www.w3.org/TR/2012/WD-prov-primer-20121211/\"><cite>PROV Model Primer</cite></a>. "+
           "11 December 2012, Working Draft. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/WD-prov-primer-20121211/\">http://www.w3.org/TR/2012/WD-prov-primer-20121211/</a>",
 
         "PROV-O":
           "Timothy Lebo; Satya Sahoo; Deborah McGuinness; eds. "+
-          "<a href=\"http://www.w3.org/TR/2012/CR-prov-o-20121211/\"><cite>Provenance Formal Model</cite></a>. "+
+          "<a href=\"http://www.w3.org/TR/2012/CR-prov-o-20121211/\"><cite>PROV-O: The PROV Ontology</cite></a>. "+
           "11 December 2012, W3C Candidate Recommendation. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/CR-prov-o-20121211/\">http://www.w3.org/TR/2012/CR-prov-o-20121211/</a>",
 
