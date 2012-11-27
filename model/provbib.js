@@ -78,7 +78,7 @@ var provReferences = {
 	"URL: <a href=\"http://www.w3.org/TR/2012/WD-prov-aq-20120619/\">http://www.w3.org/TR/2012/WD-prov-aq-20120619/</a>",
 
         "PROV-LINKS":
-          "Tim Lebo; Luc Moreau; eds. "+
+          "Luc Moreau; Timothy Lebo; eds. "+
           "<a href=\"http://www.w3.org/TR/2012/WD-prov-links-20121211/\"><cite>Linking Across Provenance Bundles</cite></a>. "+
           "11 December 2012, Working Draft. "+
           "URL: <a href=\"http://www.w3.org/TR/2012/WD-prov-links-20121211/\">http://www.w3.org/TR/2012/WD-prov-links-20121211/</a>",
