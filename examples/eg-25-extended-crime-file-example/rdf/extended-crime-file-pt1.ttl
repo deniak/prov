@@ -2,18 +2,18 @@
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix sioc: <http://rdfs.org/sioc/ns#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
-@prefix my:   <http://example.org/vocab#> .
-@prefix :     <http://example.org#> .
+@prefix my:   <http://www.example.org/vocab#> .
+@prefix :     <http://www.example.org#> .
+@base         <http://www.example.com/derek-bundle.ttl> .
 
 <> 
    a prov:Bundle, prov:Entity;
    prov:wasAttributedTo :postEditor;
    prov:generatedAtTime "2011-07-16T02:52:02Z"^^xsd:dateTime;
-   :involvedUser        :derek;
 .
 
 :derek
-   a prov:Person, prov:Agent, foaf:Person; ## prov:Agent is inferred from prov:Person
+   a prov:Person, prov:Agent; ## prov:Agent is inferred from prov:Person
    foaf:givenName       "Derek";
    foaf:mbox            <mailto:derek@example.org>;
    prov:actedOnBehalfOf :national_newspaper_inc;
@@ -29,20 +29,8 @@
    foaf:name "Post Editor 3000";
 .   
 
-:government a prov:Organization, foaf:Organization .
-
-:aggregatedByRegions
-   a prov:Entity;
-   prov:atLocation <file://Users/aggr.txt>;
-.
-
-:crimeData
-   a prov:Entity;
-   prov:wasAttributedTo :government;
-.
-
 :more-crime-happens-in-cities
-   a sioc:Post, prov:Location, prov:Entity;
+   a sioc:Post, prov:Entity;
    sioc:latest_version   :post9821v2;
    sioc:previous_version :post9821v1;
 .
@@ -51,36 +39,48 @@
 
 :post9821v1
    a sioc:Post, prov:Entity;   
-   prov:atLocation       :more-crime-happens-in-cities; ## PERMALINK to the latest revision of the post.
-   sioc:title            "More crime happens in cities";
-   prov:value            "I was currious...";  ## Snapshot with the content of this version
-   prov:wasAttributedTo  :derek;
-   prov:generatedAtTime  "2011-07-16T01:52:02Z"^^xsd:dateTime;
-   prov:wasGeneratedBy   :publicationActivity1123;
-   prov:wasInfluencedBy  :aggregatedByRegions; ## This blog was influenced by Derek's data analysis.
-   prov:hadPrimarySource :crimeData;           ## Derek's blog derives from the crime data originally
-                                               ## gathered by the government.
+   prov:specializationOf  :more-crime-happens-in-cities; ## PERMALINK to the latest revision.
+   sioc:title             "More crime happens in cities";
+   prov:value             "I was currius...";            ## The text of this version (with a typo).
+   prov:generatedAtTime   "2011-07-16T01:52:02Z"^^xsd:dateTime;
+   prov:wasGeneratedBy    :publicationActivity1123;
+   prov:wasInfluencedBy   :aggregatedByRegions; ## This blog was influenced by Derek's data analysis.
+   prov:hadPrimarySource  :crimeData;           ## Derek's blog derives from the crime data originally
+                                                ## gathered by the government.
+   prov:invalidatedAtTime "2011-07-16T02:02:02Z"^^xsd:dateTime;
 .
 
 :publicationActivity1123 
    a prov:Activity;
-   prov:wasStartedBy      :derek;
    prov:startedAtTime     "2011-07-16T01:01:01Z"^^xsd:dateTime;
-   prov:wasAssociatedWith :derek,
-                          :postEditor;
-   prov:used              :aggregatedByRegions;   
+   prov:wasStartedBy      :derek;
+   prov:wasAssociatedWith :postEditor;
    prov:generated         :post9821v1;
-   prov:wasEndedBy        :derek;
    prov:endedAtTime       "2011-07-16T01:52:02Z"^^xsd:dateTime;
+   prov:wasEndedBy        :derek;
+.
+
+:aggregatedByRegions
+   a prov:Entity;
+   prov:atLocation <file://Users/aggr.txt>;
+.
+<file://Users/aggr.txt> a prov:Location .
+
+:crimeData
+   a prov:Entity;
+   prov:wasAttributedTo :government;
+.
+:government 
+   a prov:Organization, prov:Agent;
 .
 
 ## Version 2 of the post
 
 :post9821v2
    a sioc:Post, prov:Entity;
-   prov:atLocation       :more-crime-happens-in-cities; ## PERMALINK to the latest revision of the post.
-   prov:value            "I was curious..."; ## Snapshot with the content of this version
-   prov:wasAttributedTo  :derek;
+   prov:specializationOf :more-crime-happens-in-cities; ## PERMALINK to the latest revision.
+   prov:value            "I was curious...";            ## The text of this version (with fixed typo).
+   prov:generatedAtTime  "2011-07-16T02:02:02Z"^^xsd:dateTime;
    prov:wasRevisionOf    :post9821v1;
    prov:alternateOf      :post9821v1;
 .
