@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/beb20fc47489/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/7affb36d9d6b/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -305,7 +305,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-mention">   ' + 
-'The <dfn id="concept-mention">mention</dfn> of an entity in a bundle (containing a description of this entity) is another entity that is a specialization of the former and that presents the bundle as a further additional aspect. ' + 
+'The <dfn id="concept-mention">mention</dfn> of an entity in a bundle (containing a description of this entity) is another entity that is a specialization of the former and that presents at least the bundle as a further additional aspect. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
