@@ -17,6 +17,7 @@ var provURLs= ["http://www.w3.org/TR/2012/CR-prov-dm-20121211/",
                "http://www.w3.org/TR/2012/WD-prov-dc-20121211",
                "http://www.w3.org/TR/2012/WD-prov-xml-20121211",
                "http://www.w3.org/TR/2012/WD-prov-links-20121211",
+               "http://www.w3.org/TR/2012/WD-prov-dc-20121211",
 	       "http://www.w3.org/2011/prov/wiki/FormalSemanticsED",
 	       "http://lists.w3.org/Archives/Public/public-prov-comments/" ];
 
@@ -88,7 +89,12 @@ var provReferences = {
           "<a href=\"http://www.w3.org/2011/prov/wiki/Diagrams\"><cite>PROV Graph Layout Conventions</cite></a>. "+
           "2012. "+
           "URL: <a href=\"http://www.w3.org/2011/prov/wiki/Diagrams\">http://www.w3.org/2011/prov/wiki/Diagrams</a>",
-
+          
+  "PROV-DC":
+          "Daniel Garijo; Kai Eckert; eds. "+
+          "<a href=\"http://www.w3.org/TR/2012/WD-prov-dc-20121211/\"><cite>Dublin Core to PROV Mapping</cite></a>. "+
+          "11 December 2012, Working Draft. "+
+          "URL: <a href=\"http://www.w3.org/TR/2012/WD-prov-dc-20121211/\">http://www.w3.org/TR/2012/WD-prov-dc-20121211/</a>",
 
 
 }
