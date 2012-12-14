@@ -19,9 +19,10 @@
    <!-- These two work, but require an addition of a <prov:prefix> element -->
    <xsl:variable name="magic2" select="//prov:prefix[@prov:id=$prefix]"/>
    <xsl:variable name="magic3" select="key('prefix',$prefix)"/>
+   <xsl:variable name="magic4" select="namespace-uri-for-prefix($prefix,//prov:entity)"/>
 
    <xsl:value-of select="concat('The full URI of your painting is ',
-                                $magic3,
+                                $magic4,
                                 substring-after(//prov:entity/@prov:ref,':'))"/>
 </xsl:template>
 
