@@ -65,7 +65,7 @@ decl('Inference', 10, 'wasEndedBy-inference',
 
 
 decl('Inference', 11, 'derivation-generation-use-inference',
-     comment('In this inference, none of <math>a</math>, <math>gen_2</math> or <math>use_1</math> can be placeholders -',
+     comment('In this inference, none of <em>a</em>, <em>gen<sub>2</sub></em> or <em>use_1</em> can be placeholders -.',
 	     rule( [id, e_2, e_1, a, gen_2, use_1, attrs],
 		   [wasDerivedFrom(id, e_2,e_1,a,gen_2,use_1,attrs)],
 		   [s, t_1,t_2 ],
@@ -74,7 +74,7 @@ decl('Inference', 11, 'derivation-generation-use-inference',
     
 
 decl('Inference', 12, 'revision-is-alternate-inference', 
-     comment('In this inference, any of <math>a</math>, <math>g</math> or <math>u</math> may be placeholders.',
+     comment('In this inference, any of <em>a</em>, <em>g</em> or <em>u</em> may be placeholders.',
      rule( [id, e_1, e_2, a, g,u],
 	   [wasDerivedFrom(id, e_2,e_1,a,g,u,['prov:type = prov:Revision'])],
 	   [],
@@ -123,12 +123,12 @@ decl('Inference', 15, 'influence-inference',
 		  [wasDerivedFrom(id, e_2, e_1, a, g, u, attrs)],
 		  [],
 		  [wasInfluencedBy(id, e_2, e_1, attrs)]),
-	    comment('In this rule, <math>a</math>, <math>g</math>, <math>u</math> may be placeholders -.',
+	    comment('In this rule, <em>a</em>, <em>g</em>, <em>u</em> may be placeholders -.',
 	    rule( [id, e, ag, attrs],
 		  [wasAttributedTo(id, e,ag,attrs)],
 		  [],
 		  [wasInfluencedBy(id, e, ag, attrs)])),
-	    comment('In this rule, <math>pl</math> may be a placeholder -',
+	    comment('In this rule, <em>pl</em> may be a placeholder -.',
 	    rule( [id, a, ag, pl, attrs],
 		  [wasAssociatedWith(id, a,ag,pl,attrs)],
 		  [],
@@ -269,10 +269,21 @@ latexWiki(Type,Num,Name,Rules) -->
 
 %% Todo: Recognize subscripts and translate to <sub>
 
+emitVar(A) --> {split('_',A,X,I), !},
+	emit(X),
+	emit('<sub>'),
+	emit(I),
+	emit('</sub>').
 emitVar(A) --> emit(A).
 
+split(C,A,A1,A2) :- atom(A),
+	atom_chars(A,L),
+	append(L1,[C|L2],L),
+	atom_chars(A1,L1),
+	atom_chars(A2,L2).
+
 htmlPred(A) --> {atom(A)},
-	emit(A).
+	emitVar(A).
 htmlPred(T) -->
 	{T =.. [F|Ts], Ts \= []},
 	emit(F),
@@ -287,11 +298,11 @@ htmlConj(Ps) --> emitListSep(' &#8743; ', htmlPred, Ps).
 htmlQuantify(_Q,[]) --> [].
 htmlQuantify(forall,Xs) --> {Xs \= []},
 	emit('&#8704; '),
-	emitListSep(',', emit, Xs),
+	emitListSep(',', emitVar, Xs),
 	emit('. ').
 htmlQuantify(exists,Xs) --> {Xs \= []},
 	emit('&#8707; '),
-	emitListSep(',', emit, Xs),
+	emitListSep(',', emitVar, Xs),
 	emit('. ').
 
 htmlRule(Xs,Hyps,Ys,Concls) -->
@@ -354,3 +365,4 @@ main(Target,F) :- open(F,write,Out),
 
 main :- findall(X, decl(_,X,_,_),Xs),
 	writeEach(htmlDecl,user,Xs).
+
