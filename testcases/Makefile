@@ -1,0 +1,16 @@
+TXTFILES = rdf-tests.txt provn-tests.txt xml-tests.txt all-tests.txt
+BASE_URL = http://dvcs.w3.org/hg/prov/raw-file/default/testcases/
+
+all:	$(TXTFILES)
+
+rdf-tests.txt:
+	grep -Eo '[a-z]+/[a-zA-Z0-9-]+\.ttl' process.html | sed "s|^|$(BASE_URL)|" >> $@
+
+provn-tests.txt:
+	grep -Eo '[a-z]+/[a-zA-Z0-9-]+\.provn' process.html | sed "s|^|$(BASE_URL)|" >> $@
+
+xml-tests.txt:
+	grep -Eo '[a-z]+/[a-zA-Z0-9-]+\.provx' process.html | sed "s|^|$(BASE_URL)|" >> $@
+
+all-tests.txt:
+	grep -Eo '[a-z]+/[a-zA-Z0-9-]+\.[ttl|provn|provx]+' process.html | sed "s|^|$(BASE_URL)|" >> $@
