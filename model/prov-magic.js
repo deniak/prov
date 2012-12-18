@@ -14,7 +14,7 @@ function setContributors () {
     })
 }
 
-/* A function to add a link to colored-coded diffs next to previous version URI */
+/* A function to add a link to color-coded diffs next to previous version URI */
 function setColoredDiffs () {
     setColoredDiffsForFile('diff.html');
 }
@@ -24,7 +24,7 @@ function setColoredDiffsForFile (diff_file) {
         var content=$(this).text();
         if (content== "Previous version:") {
             console.log( "content " +  content);
-	    $(this).next().append(" ").append($('<a>').attr('href',diff_file).append("(colored-coded diff)"));
+	    $(this).next().append(" ").append($('<a>').attr('href',diff_file).append("(color-coded diff)"));
         }
     })
 }
