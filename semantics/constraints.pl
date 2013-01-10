@@ -13,6 +13,9 @@
 %% A rule(Xs,Hyps,Ys,Body) is an implication
 %% forall Xs. Hyps ==> exists Ys. Concls
 %% A comment(Comment,Body) is a body with a surrounding comment
+%%  - the body can be an atom or a list of atoms with math() fucntions
+%%     the math() constructors are translated to appropriate
+%%     delimiters of latex environments
 %% A rules(L) is a list of rules, which will be formatted as a list.
 %% Nested rules() are not guaranteed to work, but comments within list
 %% elements are OK.
@@ -66,7 +69,10 @@ decl('Inference', 10, 'wasEndedBy-inference',
 
 
 decl('Inference', 11, 'derivation-generation-use-inference',
-     comment('In this inference, none of <em>a</em>, <em>gen<sub>2</sub></em> or <em>use_1</em> can be placeholders -.',
+     comment(['In this inference, none of ',
+	      math(a), ',', 
+	      math(gen_2), ', or ', 
+	      math(use_1),' can be placeholders -.'],
 	     rule( [id, e_2, e_1, a, gen_2, use_1, attrs],
 		   [notNull(a),
 		    notNull(gen_2),
@@ -78,7 +84,10 @@ decl('Inference', 11, 'derivation-generation-use-inference',
     
 
 decl('Inference', 12, 'revision-is-alternate-inference', 
-     comment('In this inference, any of <em>a</em>, <em>g</em> or <em>u</em> may be placeholders.',
+     comment(['In this inference, any of ',
+	      math(a), ',', 
+	      math(gen_2), ', or ', 
+	      math(use_1),' can be placeholders -.'],
      rule( [id, e_1, e_2, a, g,u],
 	   [wasDerivedFrom(id, e_2,e_1,a,g,u,['prov:type = prov:Revision'])],
 	   [alternateOf(e_2,e_1)]))).
@@ -119,11 +128,14 @@ decl('Inference', 15, 'influence-inference',
 	    rule( [id, e_2, e_1, a, g, u, attrs],
 		  [wasDerivedFrom(id, e_2, e_1, a, g, u, attrs)],
 		  [wasInfluencedBy(id, e_2, e_1, attrs)]),
-	    comment('In this rule, <em>a</em>, <em>g</em>, <em>u</em> may be placeholders -.',
+	    comment(['In this rule, ',
+		    math(a), ',', 
+		    math(g), ', or ', 
+		    math(u),' may be placeholders -.'],
 	    rule( [id, e, ag, attrs],
 		  [wasAttributedTo(id, e,ag,attrs)],
 		  [wasInfluencedBy(id, e, ag, attrs)])),
-	    comment('In this rule, <em>pl</em> may be a placeholder -.',
+	    comment(['In this rule, ',math(pl),' may be a placeholder -.'],
 	    rule( [id, a, ag, pl, attrs],
 		  [wasAssociatedWith(id, a,ag,pl,attrs)],
 		  [wasInfluencedBy(id, a, ag, attrs)])),
@@ -168,6 +180,24 @@ decl('Inference', 21, 'specialization-attributes-inference',
 	  [entity(e_2, attrs)])).
 
 %% Constraints.  Most of these remain to do.
+
+decl('Constraint', 22, 'key-object',
+     rules([key(id,entity(id,attrs)),
+	    key(id,activity(id,t1,t2,attrs)),
+	    key(id,agent(id,attrs))])).
+
+decl('Constraint', 23, 'key-properties',
+     rules([key(id,wasGeneratedBy(id, e,a,t,attrs) ),
+	    key(id,used(id, a,e,t,attrs)),
+	    key(id,wasInformedBy(id, a_2,a_1,attrs) ),
+	    key(id,wasStartedBy(id, a_2,e,a_1,t,attrs) ),
+	    key(id,wasEndedBy(id, a_2,e,a_1,t,attrs) ),
+	    key(id,wasInvalidatedBy(id, e,a,t,attrs) ),
+	    key(id,wasDerivedFrom(id, e_2, e_1, a, g2, u1, attrs) ),
+	    key(id,wasAttributedTo(id, e,ag,attr) ),
+	    key(id,wasAssociatedWith(id, a,ag,pl,attrs) ),
+	    key(id,actedOnBehalfOf(id, ag_2,ag_1,a,attrs) ),
+	    key(id,wasInfluencedBy(id, o2,o1,attrs) ) ])).
 
 decl('Constraint',24,'unique-generation',
      rule([gen_1,gen_2,e,a,t_1,t_2,attrs_1,attrs_2],
@@ -303,7 +333,10 @@ decl('Constraint', 40, 'invalidation-invalidation-ordering',
 	   [ preceq(inv_1,  inv_2)])).
 
 decl('Constraint', 41, 'derivation-usage-generation-ordering',
-     comment('In this constraint, <math>a</math>, <math>gen_2</math>, <math>use_1</math> must not be placeholders.',
+     comment(['In this constraint', 
+	      math(a), ',', 
+	      math(gen_2), ', or ', 
+	      math(use_1),' must not be placeholders -.'],
 	     rule( [ d,e_1,e_2,a,gen_2,use_1,attrs ], 
 		   [ notNull(a) ,  
 		     notNull(gen_2) ,  
@@ -312,7 +345,10 @@ decl('Constraint', 41, 'derivation-usage-generation-ordering',
 		    [ preceq(use_1,  gen_2)]))).
   
 decl('Constraint', 42, 'derivation-generation-generation-ordering',
-     comment('In this constraint, any of <math>a</math>, <math>g</math>, <math>u</math> may be placeholders.',
+     comment(['In this constraint, any of ',
+	      math(a), ',', 
+	      math(g), ', or ', 
+	      math(u),' may be placeholders -.'],
 	     rule( [ d,gen_1,gen_2,e_1,e_2,a,a_1,a_2,g,u,t_1,t_2,attrs,attrs_1,attrs_2 ], 
 		   [ wasDerivedFrom(d, e_2,e_1,a,g,u,attrs)  ,  
 		     wasGeneratedBy(gen_1, e_1,a_1,t_1,attrs_1)  ,  
@@ -354,7 +390,8 @@ decl('Constraint', 46, 'specialization-invalidation-ordering',
 	   [ preceq(inv_1,  inv_2)])).
   
 decl('Constraint', 47, 'wasAssociatedWith-ordering',
-     comment('In the following inferences, pl may be a placeholder -.', 
+     comment(['In the following inferences, ',
+	     math(pl),' may be a placeholder -.'], 
 	     rules([rule([ assoc,start_1,inv_2,ag,e_1,e_2,a_1,a_2,t_1,t_2,attrs_1,attrs_2 ], 
 			 [ wasAssociatedWith(assoc, a,ag,pl,attrs)  ,  
 			   wasStartedBy(start_1, a,e_1,a_1,t_1,attrs_1)  ,  
@@ -422,6 +459,28 @@ decl('Constraint', 52, 'impossible-specialization-reflexive',
 	  [],
 	  ['False'])).
 
+decl('Constraint', 53,'impossible-property-overlap',
+     comment(['For each ',
+	      math(r),'  and  ', 
+	      math('s \\in \\{ used, wasGeneratedBy, wasInvalidatedBy, wasStartedBy, wasEndedBy, wasInformedBy, wasAttributedTo, wasAssociatedWith, actedOnBehalfOf\\}'),
+	      ' such that ',
+	      math(r),'  and  ',
+	      math(s),
+	      ' are different relation names, the following constraint holds:'],
+	     rule([id,a_1,'\\ldots',a_m,b_1,'\\ldots',b_n],
+		  [r(id,a_1,'\\ldots',a_m),s(id,b_1,'\\ldots',b_n)],
+	  [],[ 'False']))).
+     
+decl('Constraint', 54,'impossible-object-property-overlap',
+     comment(['For each ',
+	      math('p \\in \\{entity,activity,agent\\}'),'  and each ', 
+	      math('r \\in \\{ used, wasGeneratedBy, wasInvalidatedBy, wasStartedBy, wasEndedBy, wasInformedBy, wasAttributedTo, wasAssociatedWith, actedOnBehalfOf\\}'),
+	      ', the following constraint holds:'],
+	     rule([id,a_1,'\\ldots',a_m,b_1,'\\ldots',b_n],
+		  [p(id,a_1,'\\ldots',a_m),r(id,b_1,'\\ldots',b_n)],
+	  [],[ 'False']))).
+     
+
 decl('Constraint', 55,'entity-activity-disjoint',
      rule([id],
 	  [typeOf(id,entity), typeOf(id,activity)],
@@ -440,6 +499,15 @@ decl('Constraint',56, 'membership-empty-collection',
 
 emit(X,Y,Z) :- atom(X),atom_concat(Y,X,Z).
 emit(X,Y,Z) :- number(X),number_codes(X,Xc),atom_codes(X2,Xc),atom_concat(Y,X2,Z).
+
+emitComment(A,_) --> {atom(A)}, emit(A).
+emitComment([X|Xs],T) --> emitComments([X|Xs],T).
+emitComment(math(A),latex) --> emit('$'),emit(A),emit('$').
+emitComment(math(A),html) --> emit('<span class="math">'),emit(A),emit('</span>').
+emitComment(math(A),wiki) --> emit('<math>'),emit(A),emit('</math>').
+
+emitComments([],_) --> [].
+emitComments([X|Xs],T) --> emitComment(X,T), emitComments(Xs,T).
 
 emitListSep(_Sep,_Emit,[]) --> [].
 emitListSep(_Sep,Emit,[P]) --> call(Emit,P).
@@ -474,45 +542,57 @@ latexQuantify(Q,Xs) --> {Xs \= []},
 latexRule(Xs,Hyps,Ys,Concls) -->
         latexQuantify('\\forall ',Xs),
 	latexConj(Hyps),
-	emit(' \\Longrightarrow '),
+	emit(' \\Rightarrow '),
 	latexQuantify('\\exists ',Ys),
 	latexConj(Concls).
 
 latexInference(Xs,Hyps,Ys,Concls) -->
         emit('\\begin{array}[t]{l}\n'),
 	latexQuantify('\\forall ',Xs),
+	emit('\n\\\\\n\\qquad '),
 	latexConj(Hyps),
-	emit('\n\\\\\n\\Longrightarrow\n\\\\\n'),
+	emit('\n\\\\\n\\quad\\Rightarrow\n'),
 	latexQuantify('\\exists ',Ys),
 	latexConj(Concls),
 	emit('\n\\end{array}').
 	
-latexRules(rule(Xs,Hyps,Concls)) -->
+wikiRules(key(Id,Formula)) -->
+  emit('The identifier field '),
+  emit('<math>'),
+  emit(Id),
+  emit('</math>'),	
+  emit(' is a KEY for the '),
+  emit('<math>'),
+  latexPred(Formula),
+  emit('</math>'),	
+  emit(' statement.').
+
+wikiRules(rule(Xs,Hyps,Concls)) -->
 	emit('<math>\n'),
 % Change this to change from logical formula to inference rule format
 	latexRule(Xs,Hyps,[],Concls),
 	emit('\n</math>').
 
-latexRules(rule(Xs,Hyps,Ys,Concls)) -->
+wikiRules(rule(Xs,Hyps,Ys,Concls)) -->
 	emit('<math>\n'),
 % Change this to change from logical formula to inference rule format
 	latexRule(Xs,Hyps,Ys,Concls),
 	emit('\n</math>').
 
-latexRules(comment(Comment,Rules)) -->
-	emit(Comment),
-	latexRules(Rules).
-latexRules(rules(L)) -->
-	latexRuleList(L).
+wikiRules(comment(Comment,Rules)) -->
+	emitComment(Comment,wiki),
+	wikiRules(Rules).
+wikiRules(rules(L)) -->
+	wikiRuleList(L).
 
 % only handles one nesting level
-latexRuleList([]) --> [].
-latexRuleList([R|Rs]) -->
+wikiRuleList([]) --> [].
+wikiRuleList([R|Rs]) -->
 	emit('\n#'),
-	latexRules(R),
-	latexRuleList(Rs).
+	wikiRules(R),
+	wikiRuleList(Rs).
 
-latexWiki(Type,Num,Name,Rules) -->
+wikiDecl(Type,Num,Name,Rules) -->
 	emit('=== '),
 	emit(Type),
 	emit(' '),
@@ -520,7 +600,7 @@ latexWiki(Type,Num,Name,Rules) -->
 	emit(' ('),
 	emit(Name),
 	emit(') ===\n'),
-	latexRules(Rules),
+	wikiRules(Rules),
 	emit('\n').
 
 
@@ -572,7 +652,17 @@ htmlRule(Xs,Hyps,Ys,Concls) -->
 	htmlQuantify(exists,Ys),
 	htmlConj(Concls).
 
-	
+htmlRules(key(Id,Formula)) -->
+  emit('The identifier field '),
+  emit('<span class="math">'),
+  emit(Id),
+  emit('</span>'),	
+  emit(' is a <span class="conditional">KEY</span> for the '),
+  emit('<span class="math">'),
+  htmlPred(Formula),
+  emit('</span>'),	
+  emit(' statement.').
+
 htmlRules(rule(Xs,Hyps,Concls)) -->
 	emit('<span class="math">'),
 	htmlRule(Xs,Hyps,[],Concls),
@@ -584,7 +674,7 @@ htmlRules(rule(Xs,Hyps,Ys,Concls)) -->
 	emit('</span>').
 
 htmlRules(comment(Comment,Rules)) -->
-	emit(Comment),
+	emitComment(Comment,html),
 	htmlRules(Rules).
 htmlRules(rules(L)) -->
 	emit('<ol>'),
@@ -613,6 +703,64 @@ htmlDecl('Constraint',_Num,Name,Rules) -->
 	emit('</div>\n').
 
 
+% html wrapping latex/MathJax
+
+htmlLatexRules(key(Id,Formula)) -->
+  emit('The identifier field '),
+  emit('$'),
+  emit(Id),
+  emit('$'),	
+  emit(' is a <span class="conditional">KEY</span> for the '),
+  emit('$'),
+  latexPred(Formula),
+  emit('$'),	
+  emit(' statement.').
+
+htmlLatexRules(rule(Xs,Hyps,Concls)) -->
+	emit('$'),
+	latexInference(Xs,Hyps,[],Concls),
+	emit('$').
+
+htmlLatexRules(rule(Xs,Hyps,Ys,Concls)) -->
+	emit('$'),
+	latexInference(Xs,Hyps,Ys,Concls),
+	emit('$').
+
+htmlLatexRules(comment(Comment,Rules)) -->
+	emitComment(Comment,latex),
+        emit('<br />'),
+	htmlLatexRules(Rules).
+htmlLatexRules(rules(L)) -->
+	emit('<ol>'),
+	htmlLatexRuleList(L),
+	emit('</ol>').
+
+% only handles one nesting level
+htmlLatexRuleList([]) --> [].
+htmlLatexRuleList([R|Rs]) -->
+	emit('<li>'),
+	htmlLatexRules(R),
+	emit('</li>'),
+	htmlLatexRuleList(Rs).
+
+htmlLatexDecl('Inference',Num,Name,Rules) -->
+	emit('<div class="inference" number="'),
+        emit(Num),
+        emit('" id="'),
+	emit(Name),
+	emit('">'),
+	htmlLatexRules(Rules),
+	emit('</div>\n').
+htmlLatexDecl('Constraint',Num,Name,Rules) -->
+	emit('<div class="constraint" number="'),
+        emit(Num),
+        emit('" id="'),
+	emit(Name),
+	emit('">'),
+	htmlLatexRules(Rules),
+	emit('</div>\n').
+
+
 writeEach(_Target,_Out,[]).
 writeEach(Target,Out,[Num|Nums]) :-
 	decl(Type,Num,Name,Rules),
@@ -628,5 +776,5 @@ main(Target,F) :- open(F,write,Out),
 	close(Out).
 
 main :- findall(X, decl(_,X,_,_),Xs),
-	writeEach(latexWiki,user,Xs).
+	writeEach(htmlLatexDecl,user,Xs).
 
