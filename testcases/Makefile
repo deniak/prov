@@ -1,5 +1,5 @@
 TXTFILES = rdf-tests.txt provn-tests.txt xml-tests.txt all-tests.txt
-BASE_URL = http://dvcs.w3.org/hg/prov/raw-file/default/testcases/
+BASE_URL = https://dvcs.w3.org/hg/prov/raw-file/default/testcases/
 
 all:	$(TXTFILES)
 
