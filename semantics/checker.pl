@@ -227,8 +227,6 @@ impos(I,_T) :- member(wasDerivedFrom(_Id,_E2,_E1,null,G,U,_Attrs),I),
 impos(I,_T) :- member(specializationOf(E1,E2),I), E1 == E2.
 
 % Constraint 53.  
-
-
 impos(I,_T) :- member(T1,I),
 	member(T2,I),
 	T1 =.. [R,Id1|_],
