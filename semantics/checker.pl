@@ -1,27 +1,185 @@
 % Some horrible Prolog code for PROV-CONSTRAINTS
 
 remove(X,[Y|J],J) :- X == Y,!.
-remove(X,[Y|J],K) :- X \== Y, remove(X,J,K).
+remove(X,[Y|J],[Y|K]) :- X \== Y, remove(X,J,K).
 	
 multimember(A,B,[A|L]) :- member(B,L).
 multimember(A,B,[_|L]) :- multimember(A,B,L).
 
-ensure(T,T1,T2) :- \+(member(T,T1)), T2 = [T|T1].
+ensure(A,I,J) :- \+(member(A,I)),  J = [A|I].
 
 
 
 % inference 5
 infer(I,J) :- member(wasInformedBy(_Id,A2,A1,_Attrs),I),
-	\+((member(wasGeneratedBy(Gen,E,A1,_T1,_),I),
-	    member(used(Use,A2,E,_T2,_),I))),
+	\+((member(wasGeneratedBy(Gen,E,A1,_,_),I),
+	    member(used(Use,A2,E,_,_),I))),
 	J = [wasGeneratedBy(Gen,E,A1,_T1,[]),
 	     used(Use,A2,E,_T2,[])|I].
 
 % inference 6
-infer(I,J) :- member(wasGeneratedBy(_Gen,E,A1,_T1,_Attrs1),I),
-	      member(used(_Use,A2,E,_T2,_Attrs2),I),
-	   \+(member(wasInformedBy(_Id,A2,A1,_),I)),
+infer(I,J) :- member(wasGeneratedBy(_Gen,E1,A1,_T1,_Attrs1),I),
+	      member(used(_Use,A2,E2,_T2,_Attrs2),I),
+              E1 == E2,
+	   \+(member(wasInformedBy(_,A2,A1,_),I)),
 	   J = [wasInformedBy(_Id,A2,A1,[])|I].
+
+% inference 7a
+infer(I,J) :- member(entity(E,_Attrs),I),
+              \+(member(wasGeneratedBy(_,E,_,_,_),I)),
+              J = [wasGeneratedBy(_,E,_,_,[])|I].
+% inference 7b
+infer(I,J) :- member(entity(E,_Attrs),I),
+              \+(member(wasInvalidatedBy(_,E,_,_,_),I)),
+              J = [wasInvalidatedBy(_,E,_,_,[])|I].
+
+% inference 8a
+infer(I,J) :- member(activity(A,T1,_T2,_Attrs),I),
+              \+(member(wasStartedBy(_,A,_,_,T1,_),I)),
+              J = [wasStartedBy(_,A,_,_,T1,_)|I].
+% inference 8b
+infer(I,J) :- member(activity(A,_T1,T2,_Attrs),I),
+              \+(member(wasEndedBy(_,A,_,_,T2,_),I)),
+              J = [wasEndedBy(_,A,_,_,T2,[])|I].
+
+% inference 9
+infer(I,J) :- member(wasStartedBy(_ID,_A,E1,A1,_T,_Attrs),I),
+              \+(member(wasGeneratedBy(_,E1,A1,_,_),I)),
+              J = [wasGeneratedBy(_,E1,A1,_,[])|I].
+
+% inference 10
+infer(I,J) :- member(wasEndedBy(_ID,_A,E1,A1,_T,_Attrs),I),
+              \+(member(wasGeneratedBy(_,E1,A1,_,_),I)),
+              J = [wasGeneratedBy(_,E1,A1,_,[])|I].
+
+% inference 11a
+infer(I,J) :- member(wasDerivedFrom(_ID,E1,_E2,A,Gen2,Use1,_Attrs),I),
+	      A \== null, Gen2 \== null, Use1 \== null,
+              \+(member(used(Use1,A,E1,_,_),I)),
+              J = [used(Use1,A,E1,_,[])|I].
+% inference 11b
+infer(I,J) :- member(wasDerivedFrom(_ID,_E1,E2,A,Gen2,Use1,_Attrs),I),
+	      A \== null, Gen2 \== null, Use1 \== null,
+              \+(member(wasGeneratedBy(Gen2,E2,A,_,_),I)),
+              J = [wasGeneratedBy(Gen2,E2,A,_,[])|I].
+
+% inference 12
+infer(I,J) :- member(wasDerivedFrom(_ID,E2,E1,_A,_G,_U,Attrs),I),
+              member('prov:type'='prov:Revision', Attrs),
+              \+(member(alternateOf(E2,E1),I)),
+              J = [alternateOf(E2,E1)|I].
+
+% inference 13
+infer(I,J) :- member(wasAttributedTo(_ID,E,Ag,_Attrs),I),
+              \+((member(wasGeneratedBy(_,E,A,_,_),I),
+		 member(wasAssociatedWith(_,A,Ag,_,_),I))),
+              J = [wasGeneratedBy(_,E,A,_,[]),
+		   wasAssociatedWith(_,A,Ag,_,_)|I].
+
+% inference 14a
+infer(I,J) :- member(actedOnBehalfOf(_ID,Ag1,_Ag2,A,_Attrs),I),
+              \+(member(wasAssociatedWith(_,A,Ag1,_,_),I)),
+              J = [wasAssociatedWith(_,A,Ag1,_,[])|I].
+
+% inference 14b
+infer(I,J) :- member(actedOnBehalfOf(_ID,_Ag1,Ag2,A,_Attrs),I),
+              \+(member(wasAssociatedWith(_,A,Ag2,_,_),I)),
+              J = [wasAssociatedWith(_,A,Ag2,_,[])|I].
+
+% inference 15.1
+infer(I,J) :- member(wasGeneratedBy(Id,E,A,_T,Attrs),I),
+              \+(member(wasInfluencedBy(Id,E,A,_),I)),
+              J = [wasInfluencedBy(Id,E,A,Attrs)|I].
+% Tricky because of attribute inheritance
+% Add if no previous influence 
+% Should merge if there is already an influence, but this is tricky to 
+% handle without diverging
+
+% inference 15.2
+infer(I,J) :- member(used(Id,A,E,_T,Attrs),I),
+              \+(member(wasInfluencedBy(Id,A,E,_),I)),
+              J = [wasInfluencedBy(Id,A,E,Attrs)|I].
+
+% inference 15.3
+infer(I,J) :- member(wasInformedBy(Id,Y,X,_T,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 15.4
+infer(I,J) :- member(wasStartedBy(Id,Y,X,_,_T,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 15.5
+infer(I,J) :- member(wasEndedBy(Id,Y,X,_,_T,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 15.6
+infer(I,J) :- member(wasInvalidatedBy(Id,E,A,_T,Attrs),I),
+              \+(member(wasInfluencedBy(Id,E,A,_),I)),
+              J = [wasInfluencedBy(Id,E,A,Attrs)|I].
+
+% inference 15.7
+infer(I,J) :- member(wasDerivedFrom(Id,Y,X,_A,_G,_U,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 15.8
+infer(I,J) :- member(wasAttributedTo(Id,Y,X,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 15.9
+infer(I,J) :- member(wasAssociatedWith(Id,Y,X,_Pl,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 15.9
+infer(I,J) :- member(actedOnBehalfOf(Id,Y,X,_A,Attrs),I),
+              \+(member(wasInfluencedBy(Id,Y,X,_),I)),
+              J = [wasInfluencedBy(Id,Y,X,Attrs)|I].
+
+% inference 16
+
+infer(I,J) :- member(entity(E,_Attrs),I),
+              \+(member(alternateOf(E,E),I)),
+              J = [alternateOf(E,E)|I].
+
+% inference 17
+% careful about unification
+infer(I,J) :- member(alternateOf(E1,E21),I),
+              member(alternateOf(E22,E3),I),
+              E21==E22,
+              \+(member(alternateOf(E1,E3),I)),
+              J = [alternateOf(E1,E3)|I].
+
+% inference 18
+infer(I,J) :- member(alternateOf(E1,E2),I),
+              \+(member(alternateOf(E2,E1),I)),
+              J = [alternateOf(E2,E1)|I].
+
+% inference 19
+% careful about unification
+infer(I,J) :- member(specializationOf(E1,E21),I),
+              member(specializationOf(E22,E3),I),
+              E21==E22,
+              \+(member(specializationOf(E1,E3),I)),
+              J = [specializationOf(E1,E3)|I].
+
+% inference 20
+infer(I,J) :- member(specializationOf(E1,E2),I),
+              \+(member(alternateOf(E1,E2),I)),
+              J = [alternateOf(E1,E2)|I].
+
+% inference 21
+infer(I,J) :- member(entity(E,Attrs),I),
+              member(specializationOf(E2,E1),I),
+              E1 == E,
+              \+(member(entity(E2,Attrs),I)),
+              J = [entity(E2,Attrs)|I].
+
+
 
 % Constraint 22.1: key constraint: entity
 infer(I,J) :- multimember(entity(ID1,Attrs1),
@@ -55,7 +213,7 @@ infer(I,J) :- multimember(agent(ID1,Attrs1),
 	append(Attrs1,Attrs2,Attrs),
 	J = [agent(ID1,Attrs)|J2].
 
-% Constraint 23.1: key constraint: used
+% Constraint 23.1: 
 infer(I,J) :- multimember(wasGeneratedBy(ID1,E1,A1,T1,Attrs1),
 			  wasGeneratedBy(ID2,E2,A2,T2,Attrs2),I),
 	ID1 == ID2, % If keys are equal terms
@@ -63,12 +221,12 @@ infer(I,J) :- multimember(wasGeneratedBy(ID1,E1,A1,T1,Attrs1),
 	((A1 = A2, E1 = E2, T1 = T2)
 	-> (
 	  remove(wasGeneratedBy(ID1,E1,A1,T1,Attrs1),I,J1), % and merge
-	  remove( wasGeneratedBy(ID2,E2,A2,T2,Attrs2),J1,J2),
+	  remove(wasGeneratedBy(ID2,E2,A2,T2,Attrs2),J1,J2),
 	  append(Attrs1,Attrs2,Attrs),
 	  J = [wasGeneratedBy(ID1,E1,A1,T1,Attrs)|J2])
 	; J = invalid).
 
-% Constraint 23.2: key constraint: used
+% Constraint 23.2: 
 infer(I,J) :- multimember(used(ID1,A1,E1,T1,Attrs1),
 			  used(ID2,A2,E2,T2,Attrs2),I),
 	ID1 == ID2, % If keys are equal terms
@@ -81,20 +239,185 @@ infer(I,J) :- multimember(used(ID1,A1,E1,T1,Attrs1),
 	  J = [used(ID1,A1,E1,T1,Attrs)|J2])
 	; J = invalid).
 
+% Constraint 23.3: 
+infer(I,J) :- multimember(wasInformedBy(ID1,A12,A11,Attrs1),
+			  wasInformedBy(ID2,A22,A21,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((A12 = A22, A11=A21)
+	-> (
+	  remove(wasInformedBy(ID1,A12,A11,Attrs1),I,J1), % and merge
+	  remove(wasInformedBy(ID2,A22,A21,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasInformedBy(ID1,A12,A11,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.4: 
+infer(I,J) :- multimember(wasStartedBy(ID1,A12,E1,A11,T1,Attrs1),
+			  wasStartedBy(ID2,A22,E2,A21,T2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((A12 = A22, A11=A21,E1=E2,T1=T2)
+	-> (
+	  remove(wasStartedBy(ID1,A12,E1,A11,T1,Attrs1),I,J1), % and merge
+	  remove(wasStartedBy(ID2,A22,E2,A21,T2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasStartedBy(ID1,A12,E1,A11,T1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.5: 
+infer(I,J) :- multimember(wasEndedBy(ID1,A12,E1,A11,T1,Attrs1),
+			  wasEndedBy(ID2,A22,E2,A21,T2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((A12 = A22, A11=A21,E1=E2,T1=T2)
+	-> (
+	  remove(wasEndedBy(ID1,A12,E1,A11,T1,Attrs1),I,J1), % and merge
+	  remove(wasEndedBy(ID2,A22,E2,A21,T2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasEndedBy(ID1,A12,E1,A11,T1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.6: 
+infer(I,J) :- multimember(wasInvalidatedBy(ID1,E1,A1,T1,Attrs1),
+			  wasInvalidatedBy(ID2,E2,A2,T2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((A1 = A2, E1 = E2, T1 = T2)
+	-> (
+	  remove(wasInvalidatedBy(ID1,E1,A1,T1,Attrs1),I,J1), % and merge
+	  remove(wasInvalidatedBy(ID2,E2,A2,T2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasInvalidatedBy(ID1,E1,A1,T1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.7: 
+infer(I,J) :- multimember(wasDerivedFrom(ID1,E12,E11,A1,G1,U1,Attrs1),
+			  wasDerivedFrom(ID2,E22,E21,A2,G2,U2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((E12=E22,E11=E21,A1 = A2, G1=G2, U1=U2)
+	-> (
+	  remove(wasDerivedFrom(ID1,E12,E11,A1,G1,U1,Attrs1),I,J1), % and merge
+	  remove(wasDerivedFrom(ID2,E22,E21,A2,G2,U2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasDerivedFrom(ID1,E12,E11,A1,G1,U1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.8:
+infer(I,J) :- multimember(wasAttributedTo(ID1,E1,Ag1,Attrs1),
+			  wasAttributedTo(ID2,E2,Ag2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((E1=E2,Ag1=Ag2)
+	-> (
+	  remove(wasAttributedTo(ID1,E1,Ag1,Attrs1),I,J1), % and merge
+	  remove(wasAttributedTo(ID2,E2,Ag2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasAttributedTo(ID1,E1,Ag1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.9:
+infer(I,J) :- multimember(wasAssociatedWith(ID1,A1,Ag1,Pl1,Attrs1),
+			  wasAssociatedWith(ID2,A2,Ag2,Pl2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((A1=A2,Ag1=Ag2,Pl1=Pl2)
+	-> (
+	  remove(wasAssociatedWith(ID1,A1,Ag1,Pl1,Attrs1),I,J1), % and merge
+	  remove(wasAssociatedWith(ID2,A2,Ag2,Pl2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasAssociatedWith(ID1,A1,Ag1,Pl1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.10:
+infer(I,J) :- multimember(actedOnBehalfOf(ID1,Ag12,Ag11,A1,Attrs1),
+			  actedOnBehalfOf(ID2,Ag22,Ag21,A2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((Ag12=Ag22,Ag11=Ag21,A1=A2)
+	-> (
+	  remove(actedOnBehalfOf(ID1,Ag12,Ag11,A1,Attrs1),I,J1), % and merge
+	  remove(actedOnBehalfOf(ID2,Ag22,Ag21,A2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [actedOnBehalfOf(ID1,Ag12,Ag11,A1,Attrs)|J2])
+	; J = invalid).
+
+% Constraint 23.11:
+infer(I,J) :- multimember(wasInfluencedBy(ID1,Y1,X1,Attrs1),
+			  wasInfluencedBy(ID2,Y2,X2,Attrs2),I),
+	ID1 == ID2, % If keys are equal terms
+	 % And non-keys are unifiable, unify them
+	((X1=X2,Y1=Y2)
+	-> (
+	  remove(wasInfluencedBy(ID1,Y1,X1,Attrs1),I,J1), % and merge
+	  remove(wasInfluencedBy(ID2,Y2,X2,Attrs2),J1,J2),
+	  append(Attrs1,Attrs2,Attrs),
+	  J = [wasInfluencedBy(ID1,Y1,X1,Attrs)|J2])
+	; J = invalid).
+
+
+
+
 % Constraint 24: unique-generation
 infer(I,J) :- multimember(wasGeneratedBy(Gen1,E1,A1,_T1,_Attrs1),
 			  wasGeneratedBy(Gen2,E2,A2,_T2,_Attrs2),I),
 	E1 == E2, % If entity and activity are equal terms
 	A1 == A2,
-	Gen1 \== Gen2, % to avoid nontermination if we already got this pair
 	((Gen1 = Gen2)
 	-> (J = I) % And the ids unify, then done.  Key constraint will do the rest.
 	; J = invalid).	% Otherwise invalid.
 
-% todo: duplicate elimination
+% Constraint 25: unique-invalidation
+infer(I,J) :- multimember(wasInvalidatedBy(Inv1,E1,A1,_T1,_Attrs1),
+			  wasInvalidatedBy(Inv2,E2,A2,_T2,_Attrs2),I),
+	E1 == E2, % If entity and activity are equal terms
+	A1 == A2,
+	((Inv1 = Inv2)
+	-> (J = I) % And the ids unify, then done.  Key constraint will do the rest.
+	; J = invalid).	% Otherwise invalid.
+
+
+% Constraint 26: unique-wasStartedBy
+infer(I,J) :- multimember(wasStartedBy(ID1,A1,_E1,A11,_T1,_Attrs1),
+			  wasStartedBy(ID2,A2,_E2,A12,_T2,_Attrs2),I),
+	A1 == A2, % If entity and activity are equal terms
+	A11 == A12,
+	((ID1 = ID2)
+	-> (J = I) % And the ids unify, then done.  Key constraint will do the rest.
+	; J = invalid).	% Otherwise invalid.
+
+% Constraint 27: unique-wasEndedBy
+infer(I,J) :- multimember(wasEndedBy(ID1,A1,_E1,A11,_T1,_Attrs1),
+			  wasEndedBy(ID2,A2,_E2,A12,_T2,_Attrs2),I),
+	A1 == A2, % If entity and activity are equal terms
+	A11 == A12,
+	((ID1 = ID2)
+	-> (J = I) % And the ids unify, then done.  Key constraint will do the rest.
+	; J = invalid).	% Otherwise invalid.
+
+% Constraint 28: unique-startTime
+infer(I,J) :- member(activity(A,T1,_T2,_Attrs),I),
+              member(wasStartedBy(_Start,A2,_E,_A1,T,_Attrs2),I),
+              A==A2,
+              T1 \== T,
+              ((T1=T) 
+	       -> (J = I)
+	       ; J = invalid).
+
+% Constraint 29: unique-endTime
+infer(I,J) :- member(activity(A,_T1,T2,_Attrs),I),
+              member(wasEndedBy(_End,A2,_E,_A1,T,_Attrs2),I),
+              A==A2,
+              T2 \== T,
+              ((T2=T) 
+	       -> (J = I)
+	       ; J = invalid).
 
 normalize(I,I) :- \+(infer(I,_)), !.
 normalize(I,K) :- infer(I,J), !, normalize(J,K).
+
+
 
 % Constraint 30
 ordering_step(I,O1,O2) :-
@@ -108,7 +431,7 @@ ordering_step(I,O1,O2) :-
 ordering_saturate(I,O,O) :- \+(ordering_step(I,O,_)),!.
 ordering_saturate(I,O1,O3) :-
 	ordering_step(I,O1,O2),
-	saturate_ordering(I,O2,O3).
+	ordering_saturate(I,O2,O3).
 
 strict_cycle(_O) :- fail.  % TODO: Search graph for cycles containing a strict edge.  Prolog 101.
 
@@ -158,14 +481,14 @@ typing_step(I) -->
 
 % Constraint 50.10.
 typing_step(I) -->
-	{member(wasDerivedFrom(_id,E2,E1,A,Gen,Use,_Attrs),I),
+	{member(wasDerivedFrom(_Id,E2,E1,A,Gen,Use,_Attrs),I),
 	 A == null, Gen == null, Use == null},
 	(ensure(typeOf(E1,entity)) ;
 	 ensure(typeOf(E2,entity)) ).
 
 % Constraint 50.11.
 typing_step(I) -->
-	{member(wasDerivedFrom(_id,E2,E1,A,Gen,Use,_Attrs),I),
+	{member(wasDerivedFrom(_Id,E2,E1,A,Gen,Use,_Attrs),I),
 	 A \== null, Gen \== null, Use \== null},
 	(ensure(typeOf(E1,entity)) ;
 	 ensure(typeOf(E2,entity)) ;
@@ -175,7 +498,7 @@ typing_step(I) -->
 
 % Constraint 50.13.
 typing_step(I) -->
-	{member(wasAssociatedWith(_id,A,Ag,Pl,_Attrs),I),
+	{member(wasAssociatedWith(_Id,A,Ag,Pl,_Attrs),I),
 	 Pl \== null},
 	(ensure(typeOf(A,activity)) ;
 	 ensure(typeOf(Ag,agent)) ;
@@ -183,7 +506,7 @@ typing_step(I) -->
 
 % Constraint 50.14.
 typing_step(I) -->
-	{member(wasAssociatedWith(_id,A,Ag,Pl,_Attrs),I),
+	{member(wasAssociatedWith(_Id,A,Ag,Pl,_Attrs),I),
 	 Pl == null},
 	(ensure(typeOf(A,activity)) ;
 	 ensure(typeOf(Ag,agent)) ).
@@ -199,7 +522,7 @@ typing(I,T) :- typing_saturate(I,[],T).
 
 % Impossibility constraints
 
-%Some background info
+% Some background info
 object(entity).
 object(activity).
 object(agent).
@@ -223,7 +546,7 @@ impos(I,_T) :- member(wasDerivedFrom(_Id,_E2,_E1,null,G,U,_Attrs),I),
 
 
 
-%Constraint 52.  Have to be careful not to unify.
+% Constraint 52.  Have to be careful not to unify.
 impos(I,_T) :- member(specializationOf(E1,E2),I), E1 == E2.
 
 % Constraint 53.  
