@@ -424,7 +424,7 @@ normalize(I,I) :- \+(infer(I,_)), !.
 normalize(I,K) :- infer(I,J), !, normalize(J,K).
 
 
-constrain(P,O1,O2) :- \+(member(precedes(Start,End),O1)),
+constrain(P,O1,O2) :- \+(member(P,O1)),
 	O2 = [P|O1].
 
 
@@ -433,7 +433,7 @@ constrain(P,O1,O2) :- \+(member(precedes(Start,End),O1)),
 ordering_step(I,O1,O2) :-
 	member(wasStartedBy(Start,A,_E1,_A1,_T1,_Attrs1),I),
 	member(wasEndedBy(End,A,_E2,_A2,_T2,_Attrs2),I),
-	constrain(precedes(Start1,Start2),O1,O2).
+	constrain(precedes(Start,End),O1,O2).
 
 %Constraint 31
 ordering_step(I,O1,O2) :-
@@ -494,7 +494,127 @@ ordering_step(I,O1,O2) :-
 ordering_step(I,O1,O2) :-
 	member(used(Use,_A1,E,_T1,_Attrs1),I),
 	member(wasInvalidatedBy(Inv,E,_A2,_T2,_Attrs2),I),
-	constrain(precedes(Gen,Inv),O1,O2).
+	constrain(precedes(Use,Inv),O1,O2).
+
+% Constraint 39
+ordering_step(I,O1,O2) :-
+	member(wasGeneratedBy(Gen1, E,_A1,_T1,_Attrs1),I),  
+	member(wasGeneratedBy(Gen2, E,_A2,_T2,_Attrs2),I),
+	constrain(precedes(Gen1,Gen2),O1,O2).
+
+%Constraint 40
+ordering_step(I,O1,O2) :-
+	member(wasInvalidatedBy(Inv1, E,_A1,_T1,_Attrs1),I),  
+	member(wasInvalidatedBy(Inv2, E,_A2,_T2,_Attrs2),I),
+	constrain(precedes(Inv1,Inv2),O1,O2).
+
+
+% Constraint 41
+ordering_step(I,O1,O2) :-
+	member(wasDerivedFrom(_ID, _E2,_E1,A,Gen,Use,_Attrs),I),
+	A \== null, Gen \== null, Use \== null,
+	constrain(precedes(Use,Gen),O1,O2).
+
+% Constraint 42
+ordering_step(I,O1,O2) :-
+	member(wasDerivedFrom(_ID, E2,E1,_A,_Gen,_Use,_Attrs),I),
+	member(wasGeneratedBy(Gen1, E1,_A1,_T1,_Attrs1),I),  
+	member(wasGeneratedBy(Gen2, E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Gen1,Gen2),O1,O2).
+
+%Constraint 43.1
+ordering_step(I,O1,O2) :-
+	member(wasGeneratedBy(Gen, E,_A1,_T1,_Attrs1),I),  
+	member(wasStartedBy(Start, _A,E,_A2,_T2,_Attrs2),I),
+	constrain(precedes(Gen,Start),O1,O2).
+
+%Constraint 43.2
+ordering_step(I,O1,O2) :-
+	member(wasStartedBy(Start, _A,E,_A1,_T1,_Attrs1),I),  
+	member(wasInvalidatedBy(Inv, E,_A2,_T2,_Attrs2),I),
+	constrain(precedes(Start,Inv),O1,O2).
+
+%Constraint 44.1
+ordering_step(I,O1,O2) :-
+	member(wasGeneratedBy(Gen, E,_A1,_T1,_Attrs1),I),  
+	member(wasEndedBy(End, _A,E,_A2,_T2,_Attrs2),I),
+	constrain(precedes(Gen,End),O1,O2).
+
+%Constraint 44.2
+ordering_step(I,O1,O2) :-
+	member(wasEndedBy(End, _A,E,_A1,_T1,_Attrs1),I),  
+	member(wasInvalidatedBy(Inv, E,_A2,_T2,_Attrs2),I),
+	constrain(precedes(End,Inv),O1,O2).
+
+%Constraint 45
+ordering_step(I,O1,O2) :-
+	member(specializationOf(E2,E1),I),  
+	member(wasGeneratedBy(Gen1, E1,_A1,_T1,_Attrs1),I),  
+	member(wasGeneratedBy(Gen2, E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Gen1,Gen2),O1,O2).
+
+%Constraint 46
+ordering_step(I,O1,O2) :-
+	member(specializationOf(E1,E2),I),  
+	member(wasInvalidatedBy(Inv1, E1,_A1,_T1,_Attrs1),I),  
+	member(wasInvalidatedBy(Inv2, E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Inv1,Inv2),O1,O2).
+
+% Constraint 47.1
+ordering_step(I,O1,O2) :-
+	member(wasAssociatedWith(_Assoc,A,Ag,_Pl,_Attrs),I),  
+	member(wasStartedBy(Start1, A,_E1,_A1,_T1,_Attrs1),I),  
+	member(wasInvalidatedBy(Inv2, Ag,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Start1,Inv2),O1,O2).
+
+% Constraint 47.2
+ordering_step(I,O1,O2) :-
+	member(wasAssociatedWith(_Assoc,_A,Ag,_Pl,_Attrs),I),  
+	member(wasGeneratedBy(Gen1, Ag,_A1,_T1,_Attrs1),I),  
+	member(wasEndedBy(End2, Ag,_E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Gen1,End2),O1,O2).
+
+% Constraint 47.3
+ordering_step(I,O1,O2) :-
+	member(wasAssociatedWith(_Assoc,A,Ag,_Pl,_Attrs),I),  
+	member(wasStartedBy(Start1, A,_E1,_A1,_T1,_Attrs1),I),  
+	member(wasEndedBy(End2, Ag,_E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Start1,End2),O1,O2).
+
+% Constraint 47.4
+ordering_step(I,O1,O2) :-
+	member(wasAssociatedWith(_Assoc,A,Ag,_Pl,_Attrs),I),  
+	member(wasStartedBy(Start1, Ag,_E1,_A1,_T1,_Attrs1),I),  
+	member(wasEndedBy(End2, A,_E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Start1,End2),O1,O2).
+
+% Constraint 48.1
+ordering_step(I,O1,O2) :-
+	member(wasAttributedTo(_Att,E,Ag,_Attrs),I),  
+	member(wasGeneratedBy(Gen1, Ag,_A1,_T1,_Attrs1),I),  
+	member(wasGeneratedBy(Gen2, E,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Gen1,Gen2),O1,O2).
+
+% Constraint 48.2
+ordering_step(I,O1,O2) :-
+	member(wasAttributedTo(_Att,E,Ag,_Attrs),I),  
+	member(wasStartedBy(Start1, Ag,_E1,_A1,_T1,_Attrs1),I),  
+	member(wasGeneratedBy(Gen2, E,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Start1,Gen2),O1,O2).
+
+% Constraint 49.1
+ordering_step(I,O1,O2) :-
+	member(actedOnBehalfOf(_Del,Ag2,Ag1,_A,_Attrs),I),  
+	member(wasGeneratedBy(Gen1, Ag1,_A1,_T1,_Attrs1),I),  
+	member(wasInvalidatedBy(Inv2, Ag2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Gen1,Inv2),O1,O2).
+
+% Constraint 49.2
+ordering_step(I,O1,O2) :-
+	member(actedOnBehalfOf(_Del,Ag2,Ag1,_A,_Attrs),I),  
+	member(wasStartedBy(Start1, Ag1,_E1,_A1,_T1,_Attrs1),I),  
+	member(wasEndedBy(End2, Ag2,_E2,_A2,_T2,_Attrs2),I),  
+	constrain(precedes(Start1,End2),O1,O2).
 
 
 
