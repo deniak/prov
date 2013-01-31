@@ -19,9 +19,10 @@ ns(prov,'http://www.w3.org/ns/prov#').
 % Read XML from Filename and
 % bind J to a list of Prolog terms like
 %  [activity('ex:a1',_,_,[]), ... ]
-provx_load(Filename,J):-
+provx_load(Filename,K):-
 	load_structure(Filename,X,[dialect(xmlns),space(remove)]),
-	provx(X,J).
+	provx(X,J),
+	postprocess(J,K).
 
 provx([],_).
 provx([element(Prov:document,_,Contents)|Elements],J):-
@@ -30,6 +31,9 @@ provx([element(Prov:document,_,Contents)|Elements],J):-
 	provx(Elements,J).
 
 provx_expressions([],[]):-!.
+
+% This doesn't handle the case of alternate and specialization correctly,
+% since they don't have an id or attributes
 provx_expressions([element(Prov:Name,Attrs,Contents)|Elements],[Expression|J]):-
 	ns(prov,Prov),
 	template(Name,TArgs),
@@ -59,6 +63,16 @@ provx_args([+Name|TArgs],[element(Prov:Name,Attrs,Contents)|Elements],[Value|Val
 	arg_value(Attrs,Contents,Value),
 	provx_args(TArgs,Elements,Values).
 provx_args([+_|TArgs],Elements,[_|Args]):-
+	% optional argument absent
+	!,
+	provx_args(TArgs,Elements,Args).
+provx_args([-Name|TArgs],[element(Prov:Name,Attrs,Contents)|Elements],[Value|Values]):-
+	% optional argument present
+	ns(prov,Prov),
+	!,
+	arg_value(Attrs,Contents,Value),
+	provx_args(TArgs,Elements,Values).
+provx_args([-_|TArgs],Elements,[null|Args]):-
 	% optional argument absent
 	!,
 	provx_args(TArgs,Elements,Args).
@@ -102,10 +116,30 @@ template(wasStartedBy,[activity,+trigger,+starter,+time]).
 template(wasEndedBy,[activity,+trigger,+ender,+time]).
 template(wasInvalidatedBy,[entity,+activity,+time]).
 
-template(wasDerivedFrom,[generatedEntity,usedEntity,+activity,+generation,+usage]).
+template(wasDerivedFrom,[generatedEntity,usedEntity,-activity,-generation,-usage]).
 template(wasAttributedTo,[entity,agent]).
-template(wasAssociatedWith,[activity,+agent]).
+template(wasAssociatedWith,[activity,+agent,-plan]).
 template(actedOnBehalfOf,[delegate,responsible,+activity]).
 template(wasInfluencedBy,[influencee,influencer]).
 template(specializationOf,[specificEntity,generalEntity]).
-template(alternate,[alternate1,alternate2]).
+template(alternateOf,[alternate1,alternate2]).
+
+expand(X,Y) :- (X == null -> Y = _; Y = X).
+
+postprocess([],[]).
+postprocess([specializationOf(_,E1,E2,_)|J],
+	    [specializationOf(E1,E2)|K]) :-
+	!,postprocess(J,K).
+postprocess([alternateOf(_,E1,E2,_)|J],
+	    [alternateOf(E1,E2)|K]) :-
+	!,postprocess(J,K).
+postprocess([wasDerivedFrom(ID,E2,E1,A,G1,U1,Attrs)|J],
+	    [wasDerivedFrom(ID,E2,E1,A,G2,U2,Attrs)|K]) :-
+	!,
+	(A == null
+	-> (G2 = G1, U2 = U1)
+	; (expand(G1,G2),expand(U1,U2))),
+	postprocess(J,K).
+    
+postprocess([A|J],[A|K]) :- postprocess(J,K).
+	    
