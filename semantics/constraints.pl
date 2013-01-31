@@ -356,7 +356,7 @@ decl('Constraint', 42, 'derivation-generation-generation-ordering',
 		   [ prec(gen_1, gen_2)]))).
   
 decl('Constraint', 43, 'wasStartedBy-ordering',
-     rules([rule([ gen,start,e,a_1,a_2,t_1,t_2,attrs_1,attrs_2 ], 
+     rules([rule([ gen,start,e,a,a_1,a_2,t_1,t_2,attrs_1,attrs_2 ], 
 		 [ wasGeneratedBy(gen, e,a_1,t_1,attrs_1)  ,  
 		   wasStartedBy(start, a,e,a_2,t_2,attrs_2) ], 
 		 [ preceq(gen,  start)]),
@@ -366,7 +366,7 @@ decl('Constraint', 43, 'wasStartedBy-ordering',
 		 [ preceq(start,  inv)])])).
   
 decl('Constraint', 44, 'wasEndedBy-ordering',
-     rules([rule([ gen,end,e,a_1,a_2,t_1,t_2,attrs_1,attrs_2 ], 
+     rules([rule([ gen,end,e,a,a_1,a_2,t_1,t_2,attrs_1,attrs_2 ], 
 		 [ wasGeneratedBy(gen, e,a_1,t_1,attrs_1)  ,  
 		   wasEndedBy(end, a,e,a_2,t_2,attrs_2) ], 
 		 [ preceq(gen,   end)]),
@@ -419,7 +419,7 @@ decl('Constraint', 48, 'wasAttributedTo-ordering',
 		   wasGeneratedBy(gen_1, ag,a_1,t_1,attrs_1)  ,  
 		   wasGeneratedBy(gen_2, e,a_2,t_2,attrs_2) ], 
 		 [ preceq(gen_1,  gen_2)]),
-	    rule([ att,start_1,gen_2,e,e_1,a,a_2,ag,t_1,t_2,attrs,attrs_1,attrs_2 ], 
+	    rule([ att,start_1,gen_2,e,e_1,a_1,a_2,ag,t_1,t_2,attrs,attrs_1,attrs_2 ], 
 		 [ wasAttributedTo(att, e,ag,attrs)  ,  
 		   wasStartedBy(start_1, ag,e_1,a_1,t_1,attrs_1)  ,  
 		   wasGeneratedBy(gen_2, e,a_2,t_2,attrs_2) ], 
@@ -434,8 +434,8 @@ decl('Constraint', 49, 'actedOnBehalfOf-ordering',
 	    rule([ del,start_1,end_2, ag_1,ag_2,a,a_1,a_2,e_1,e_2,t_1,t_2,attrs,attrs_1,attrs_2 ], 
 		 [ actedOnBehalfOf(del, ag_2,ag_1,a,attrs)  ,  
 		   wasStartedBy(start_1, ag_1,e_1,a_1,t_1,attrs_1)  ,  
-		   wasEndedBy(end2, ag_2,e_2,a_2,t_2,attrs_2) ], 
-		 [ preceq(start_1,  end2)])])).
+		   wasEndedBy(end_2, ag_2,e_2,a_2,t_2,attrs_2) ], 
+		 [ preceq(start_1,  end_2)])])).
 
 
 decl('Constraint',51,'impossible-unspecified-derivation-generation-use',
