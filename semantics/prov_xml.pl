@@ -19,10 +19,45 @@ ns(prov,'http://www.w3.org/ns/prov#').
 % Read XML from Filename and
 % bind J to a list of Prolog terms like
 %  [activity('ex:a1',_,_,[]), ... ]
-provx_load(Filename,K):-
+% Assumes a single instance with no bundle tags
+provx_load_instance(Filename,K):-
 	load_structure(Filename,X,[dialect(xmlns),space(remove)]),
 	provx(X,J),
 	postprocess(J,K).
+
+provx_load_document(Filename,K):-
+	load_structure(Filename,X,[dialect(xmlns),space(remove)]),
+        preprocess_document(X,D),
+	provx_document(D,J),
+	postprocess_document(J,K).
+
+% Split document into toplevel XML and identified bundles 
+preprocess_document([element(Prov:document,_,Contents)],(X,Bundles)):-
+	ns(prov,Prov),
+	preprocess_contents(Contents,X,Bundles).
+
+preprocess_contents([],[],[]).
+preprocess_contents([element(Prov:bundle,Attrs,X)|Xs],Toplevel,[(ID,X)|Bundles]) :-
+  ns(prov,Prov),
+  attribute_value(Prov:id,Attrs,ID),
+  preprocess_contents(Xs,Toplevel,Bundles).
+
+preprocess_contents([element(NS:Tag,Attrs,X)|Xs],
+		    [element(NS:Tag,Attrs,X)|Toplevel], Bundles) :-
+  Tag \= bundle, 
+  preprocess_contents(Xs,Toplevel,Bundles).
+		    
+
+% Handle a document toplevel instance and bundles.
+provx_document((X,Xs),(J,Bundles)) :-
+  provx_expressions(X,J,[]),
+  provx_bundles(Xs,Bundles).
+
+provx_bundles([],[]).
+provx_bundles([(ID,X)|Xs],
+	      [(ID,J)|Bundles]) :-
+  provx_expressions(X,J,[]), 
+  provx_bundles(Xs,Bundles).
 
 provx([element(Prov:document,_,Contents)|_Elements],J):-
 	ns(prov,Prov),
@@ -172,3 +207,11 @@ postprocess([wasDerivedFrom(ID,E2,E1,A,G1,U1,Attrs)|J],
     
 postprocess([A|J],[A|K]) :- postprocess(J,K).
 	    
+postprocess_document((I,Bundles),(J,Bundles2)) :-
+  postprocess(I,J),
+  postprocess_bundles(Bundles,Bundles2).
+
+postprocess_bundles([],[]).
+postprocess_bundles([(ID,I)|Bundles],[(ID,J)|Bundles2]) :-
+  postprocess(I,J),
+  postprocess_bundles(Bundles,Bundles2).

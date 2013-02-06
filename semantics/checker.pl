@@ -878,3 +878,14 @@ valid(I) :- normalize(I,J),
 	ordering_check(K),
 	typing(J,T),
 	impos_check(J,T).
+
+
+valid_document((I,Bundles)) :- 
+  valid(I),
+  valid_bundles(Bundles).
+
+valid_bundles([],[]).
+valid_bundles([(ID,J)|Bundles]) :- 
+  valid(J),
+  \+(member((ID,_),Bundles)),
+  valid_bundles(Bundles).
