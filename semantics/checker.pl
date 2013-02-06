@@ -1,4 +1,10 @@
-% Some horrible Prolog code for PROV-CONSTRAINTS
+% James Cheney, February 6, 2013
+% Some  Prolog code for PROV-CONSTRAINTS
+
+:- consult(prov_xml).
+
+
+
 
 remove(X,[Y|J],J) :- X == Y,!.
 remove(X,[Y|J],[Y|K]) :- X \== Y, remove(X,J,K).
@@ -75,7 +81,8 @@ infer(I,J) :- member(wasDerivedFrom(_ID,E2,_E1,A,Gen2,Use1,_Attrs),I),
 
 % inference 12
 infer(I,J) :- member(wasDerivedFrom(_ID,E2,E1,_A,_G,_U,Attrs),I),
-              member('prov:type'='prov:Revision', Attrs),
+              member(Prov:'type'='prov:Revision', Attrs),
+              ns(prov,Prov),
               \+(member(alternateOf(E2,E1),I)),
               J = [alternateOf(E2,E1)|I].
 
@@ -792,7 +799,8 @@ typing_step(I) -->
 % Constraint 50.19
 typing_step(I) -->
 	{member(entity(C,Attrs),I),
-	 member('prov:type'='prov:EmptyCollection',Attrs)},
+	 member(Prov:'type'='prov:EmptyCollection',Attrs),
+         ns(prov,Prov)},
 	(ensure(typeOf(C,'prov:Collection')) ;
 	 ensure(typeOf(C,'entity')) ;
 	 ensure(typeOf(C,'prov:EmptyCollection')) ).

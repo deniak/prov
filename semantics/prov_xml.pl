@@ -24,29 +24,56 @@ provx_load(Filename,K):-
 	provx(X,J),
 	postprocess(J,K).
 
-provx([],_).
-provx([element(Prov:document,_,Contents)|Elements],J):-
+provx([element(Prov:document,_,Contents)|_Elements],J):-
 	ns(prov,Prov),
-	provx_expressions(Contents,J),
-	provx(Elements,J).
+	provx_expressions(Contents,J,[]).
 
-provx_expressions([],[]):-!.
-
-% This doesn't handle the case of alternate and specialization correctly,
-% since they don't have an id or attributes
-provx_expressions([element(Prov:Name,Attrs,Contents)|Elements],[Expression|J]):-
+provx_expressions([],Es,Es):-!.
+provx_expressions([element(Prov:hadMember,_Attrs,[Collx|Ents])|Elements],Es0,Es2):-
+	% hadMember is a special case, as it contains multiple members,
+	% and each one is separate PROV-N statement
 	ns(prov,Prov),
-	template(Name,TArgs),
+	Collx=element(Prov:collection,CollAttrx,_),
+	attribute_value(Prov:ref,CollAttrx,CollID),
+	provx_members(Ents,CollID,Es0,Es1),
+	!,
+	provx_expressions(Elements,Es1,Es2).
+provx_expressions([element(Prov:Name,Attrs,Contents)|Elements],[Expression|Es0],Es1):-
+	% template args start with id
+	ns(prov,Prov),
+	template(Name,[id|TArgs]),!,
 	attribute_value(Prov:id,Attrs,ID),
 	provx_args(TArgs,Contents,Args),
 	Expression=..[Name,ID|Args],
 	!,
-	provx_expressions(Elements,J).
-provx_expressions([E|_],_):-
+	provx_expressions(Elements,Es0,Es1).
+provx_expressions([element(Prov:Name,_Attrs,Contents)|Elements],[Expression|Es0],Es1):-
+	% no id expected
+	ns(prov,Prov),
+	template(Name,TArgs),
+	TArgs\=[id|_],
+	provx_args(TArgs,Contents,Args),
+	Expression=..[Name|Args],
+	!,
+	provx_expressions(Elements,Es0,Es1).
+provx_expressions([E|_],_,_):-
 	write('Failing on '),write(E),nl,
 	fail.
 
-provx_args([],Elements,[Attrs]):-
+provx_members([],_,Es,Es).
+provx_members([element(Prov:entity,Attrs,Contents)|Elements],
+	      Collection,
+	      [hadMember(Collection,Entity)|Es0],
+	      Es1):-
+	!,
+	ns(prov,Prov),
+	arg_value(Attrs,Contents,Entity),
+	provx_members(Elements,Collection,Es0,Es1).
+provx_members(X,_,_,_):-
+	write('Failing on collection'),write(X),nl.
+
+provx_args([],_,[]).
+provx_args([attrs],Elements,[Attrs]):-
 	% Additional attributes
 	!,
 	provx_attributes(Elements,Attrs).
@@ -77,13 +104,14 @@ provx_args([-_|TArgs],Elements,[null|Args]):-
 	!,
 	provx_args(TArgs,Elements,Args).
 provx_args(TArgs,Elements,_):-
-	write('Failing on args'),write(Elements),nl,
+	write('Failing on args '),write(Elements),nl,
 	write('Expected '),write(TArgs),nl,
 	fail.
 
 provx_attributes([],[]).
-provx_attributes([element(Key,Attrs,Contents)|Elements],[Key=Value]):-
-	Contents=[Value|_], % Expecting Contents single element list containing atom
+provx_attributes([element(Key,_Attrs,Contents)|Elements],[Key=Value|Attrs]):-
+	% Expecting Contents single element list containing atom
+	Contents=[Value|_], 
 	provx_attributes(Elements,Attrs).
 
 % If no Name=Val pair in Attrs, succeed anyway with Val unbound
@@ -104,35 +132,36 @@ arg_value(_,[Content|_],Content).
 % Arguments for each type of expression
 % '+' prefix indicates optional argument
 %   - we need a placeholder in Prolog term, but value might not be provided
-template(entity,[]).
-template(activity,[+startTime,+endTime]).
-template(agent,[]).
+template(entity,[id,attrs]).
+template(activity,[id,+startTime,+endTime,attrs]).
+template(agent,[id,attrs]).
 
-template(wasGeneratedBy,[entity,+activity,+time]).
-template(used,[activity,entity,+time]).
+template(wasGeneratedBy,[id,entity,+activity,+time,attrs]).
+template(used,[id,activity,+entity,+time,attrs]).
 
-template(wasInformedBy,[informed,informant]).
-template(wasStartedBy,[activity,+trigger,+starter,+time]).
-template(wasEndedBy,[activity,+trigger,+ender,+time]).
-template(wasInvalidatedBy,[entity,+activity,+time]).
+template(wasInformedBy,[id,informed,informant,attrs]).
+template(wasStartedBy,[id,activity,+trigger,+starter,+time,attrs]).
+template(wasEndedBy,[id,activity,+trigger,+ender,+time,attrs]).
+template(wasInvalidatedBy,[id,entity,+activity,+time,attrs]).
 
-template(wasDerivedFrom,[generatedEntity,usedEntity,-activity,-generation,-usage]).
-template(wasAttributedTo,[entity,agent]).
-template(wasAssociatedWith,[activity,+agent,-plan]).
-template(actedOnBehalfOf,[delegate,responsible,+activity]).
-template(wasInfluencedBy,[influencee,influencer]).
+template(wasDerivedFrom,[id,generatedEntity,usedEntity,-activity,-generation,-usage,attrs]).
+template(wasAttributedTo,[id,entity,agent,attrs]).
+template(wasAssociatedWith,[id,activity,+agent,-plan,attrs]).
+template(actedOnBehalfOf,[id,delegate,responsible,+activity,attrs]).
+template(wasInfluencedBy,[id,influencee,influencer,attrs]).
 template(specializationOf,[specificEntity,generalEntity]).
 template(alternateOf,[alternate1,alternate2]).
+
 
 expand(X,Y) :- (X == null -> Y = _; Y = X).
 
 postprocess([],[]).
-postprocess([specializationOf(_,E1,E2,_)|J],
-	    [specializationOf(E1,E2)|K]) :-
-	!,postprocess(J,K).
-postprocess([alternateOf(_,E1,E2,_)|J],
-	    [alternateOf(E1,E2)|K]) :-
-	!,postprocess(J,K).
+%postprocess([specializationOf(_,E1,E2,_)|J],
+%	    [specializationOf(E1,E2)|K]) :-
+%	!,postprocess(J,K).
+%postprocess([alternateOf(_,E1,E2,_)|J],
+%	    [alternateOf(E1,E2)|K]) :-
+%	!,postprocess(J,K).
 postprocess([wasDerivedFrom(ID,E2,E1,A,G1,U1,Attrs)|J],
 	    [wasDerivedFrom(ID,E2,E1,A,G2,U2,Attrs)|K]) :-
 	!,
