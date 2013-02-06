@@ -16,7 +16,7 @@ test2(File,Files,J,PassOrFail):-
 	\+memberchk(File,['.','..']),
 	absolute_file_name(File,AbsFile,[relative_to(Dir)]),
 	exists_file(AbsFile),
-	succeeds(provx_load_instance(AbsFile,J),PassOrFail),
+	succeeds(provx_load_document(AbsFile,J),PassOrFail),
 	write(PassOrFail),write('\t'),write(File),nl,nl.
 
 test_all:-
@@ -26,7 +26,7 @@ test_all.
 
 validate_all:-
 	test2(File,_,J,pass),
-	(valid(J)
+	(valid_document(J)
 	-> ( write('valid\t'),write(File), nl,nl)
 	; (write('invalid\t'),write(File), nl,nl)),
 	fail.
@@ -34,8 +34,8 @@ validate_all.
 
 test3(File,J,K) :- Dir='constraint_test_provx',
 	absolute_file_name(File,AbsFile,[relative_to(Dir)]),
-	succeeds(provx_load_instance(AbsFile,J),_),
-	normalize(J,K).
+	succeeds(provx_load_document(AbsFile,J),_),
+	normalize_document(J,K).
 
 succeeds(Goal,pass):-
 	call(Goal),

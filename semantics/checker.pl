@@ -429,8 +429,6 @@ infer(I,J) :- member(activity(A,_T1,T2,_Attrs),I),
 	       -> (J = I)
 	       ; J = invalid(I)).
 
-normalize(I,I) :- \+(infer(I,_)), !.
-normalize(I,K) :- infer(I,J), !, normalize(J,K).
 
 
 
@@ -872,6 +870,21 @@ impos(I,T,c56) :- member(hadMember(C,_E1),I),
 
 impos_check(I,T) :- \+(impos(I,T,_)).
 
+% Main body of validator: normalization, validation.
+
+normalize(I,I) :- \+(infer(I,_)), !.
+normalize(I,K) :- infer(I,J), !, normalize(J,K).
+
+
+normalize_document((I,Bundles),(J,Bundles2)) :- 
+  normalize(I,J),
+  normalize_bundles(Bundles,Bundles2).
+
+normalize_bundles([],[]).
+normalize_bundles([(ID,J)|Bundles],[(ID,K)|Bundles2]) :- 
+  normalize(J,K),
+  normalize_bundles(Bundles,Bundles2).
+
 valid(I) :- normalize(I,J),
 	J \= invalid(_),
 	freeze(J,K,0,_),
@@ -884,7 +897,7 @@ valid_document((I,Bundles)) :-
   valid(I),
   valid_bundles(Bundles).
 
-valid_bundles([],[]).
+valid_bundles([]).
 valid_bundles([(ID,J)|Bundles]) :- 
   valid(J),
   \+(member((ID,_),Bundles)),
