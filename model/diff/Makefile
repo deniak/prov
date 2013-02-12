@@ -11,7 +11,7 @@ n.diff:
 	./htmldiff ../releases/WD-prov-n-20120724/Overview.html prov-n.html > ../diff-n.html
 
 rel:
-	./htmldiff ../releases/PR-prov-dm-20130312/Overview.html ../releases/CR-prov-dm-20121211/Overview.html  > ../diff.html
+	./htmldiff  ../releases/CR-prov-dm-20121211/Overview.html ../releases/PR-prov-dm-20130312/Overview.html  > ../diff.html
 	cp ../diff.html ../releases/PR-prov-dm-20130312/
 
 
