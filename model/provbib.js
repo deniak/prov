@@ -13,11 +13,12 @@ var provURLs= ["http://www.w3.org/TR/2013/PR-prov-dm-20130312/",
 	       "http://www.w3.org/TR/2013/WD-prov-primer-20130312",
 	       "http://www.w3.org/TR/2013/WD-prov-xml-20130312",
 	       "http://www.w3.org/TR/2013/WD-prov-overview-20130312",
-               "http://www.w3.org/TR/2013/WD-prov-aq-20120619",
+               "http://www.w3.org/TR/2013/WD-prov-aq-20130312",
                "http://www.w3.org/TR/2013/WD-prov-dc-20130312",
                "http://www.w3.org/TR/2013/WD-prov-xml-20130312",
                "http://www.w3.org/TR/2013/WD-prov-links-20130312",
                "http://www.w3.org/TR/2013/WD-prov-dc-20130312",
+               "http://www.w3.org/TR/2013/WD-prov-dictionary-20130312",
 	       "http://www.w3.org/2011/prov/wiki/FormalSemanticsED",
 	       "http://lists.w3.org/Archives/Public/public-prov-comments/" ];
 
@@ -74,9 +75,9 @@ var provReferences = {
 
         "PROV-AQ":
           "Graham Klyne; Paul Groth; eds. "+
-          "<a href=\"http://www.w3.org/TR/2013/WD-prov-aq-20120619/\"><cite>Provenance Access and Query</cite></a>. "+
-          "19 June 2012, Working Draft. "+
-	"URL: <a href=\"http://www.w3.org/TR/2013/WD-prov-aq-20120619/\">http://www.w3.org/TR/2013/WD-prov-aq-20120619/</a>",
+          "<a href=\"http://www.w3.org/TR/2013/WD-prov-aq-20130312/\"><cite>Provenance Access and Query</cite></a>. "+
+          "12 March 2013, Working Draft. "+
+	"URL: <a href=\"http://www.w3.org/TR/2013/WD-prov-aq-20130312/\">http://www.w3.org/TR/2013/WD-prov-aq-20130312/</a>",
 
         "PROV-LINKS":
           "Luc Moreau; Timothy Lebo; eds. "+
