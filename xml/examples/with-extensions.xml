@@ -5,12 +5,9 @@ This is an example showing a mixture of PROV-XML and other XML schemas which
 have been made without any special PROV-XML provisioning. These can be used
 wherever there is a <xsd:any> in the PROV-XML schemas.
 
-Note that (at time of writing) the PROV schema has processContent="strict" on the
-schemas, so therefore elements from  
-
 -
 Stian Soiland-Reyes
-2013-02-08
+2013-02-14
 
 
  -->
@@ -35,22 +32,26 @@ Stian Soiland-Reyes
     
     <prov:entity prov:id="someBook">
         <dcterms:title>A title</dcterms:title>
-        <!-- But not valid: -->
-        <!-- 
-          <dcterms:madeup>No declaration for element dcterms:madeup</dcterms:madeup>
-        -->        
+        <!-- Should perhaps not be valid as we have a schema for dcterms namespace,        
+        but unknown elements are allowed by processContent="lax" -->       
+        <dcterms:madeup>Expected 'No declaration for element dcterms:madeup'</dcterms:madeup>
     </prov:entity>
 
     <prov:person prov:id="fred">
-    	<prov:label>Fred</prov:label>
-        <!-- Can't use  <foaf:name>, as there is no XML Schema! :-( -->
+    	<!-- Valid even without a schema because of processContent="lax" -->
+    	<foaf:name>Fred</foaf:name>
 
         <xhtml:p>
-            A <xhtml:strong>nice</xhtml:strong>    person
+            A <xhtml:strong>nice</xhtml:strong> person
         </xhtml:p>
         <!-- 
-        <prov:location>Not allowed AFTER xs:any</prov:location>
+        <prov:location>prov: not allowed AFTER xs:any inside 
+        	prov:entity and friends</prov:location>
          -->
+         
+         <!-- elements in schema will have to validate, though:
+          <xhtml:p><xhtml:p>Can't nest paragraphs!</p></xhtml:p></xhtml:p>
+          -->
     </prov:person>
 
     <!--  An <xs:any> element from a non-PROV schema -->
@@ -78,27 +79,37 @@ Stian Soiland-Reyes
             <prov:entity prov:ref="formula"></prov:entity>
             <prov:agent prov:ref="fred"/>
             <dcterms:description>We have to play along with the PROV-XSD
-                schema if we reuse a prov:element inside
+                schema if we reuse a prov:element inside, so the above
+				two elements are required.
             </dcterms:description>
         </prov:wasAttributedTo>
     </mathml:annotation-xml>
 
     <!-- prov:elements also allowed AFTER extensions -->
     
+    <prov:bundleContent prov:id="bundle1">
+    	<!--  Mix and match -->
+        <mathml:mi>a</mathml:mi>
+    	<prov:activity prov:id="bunddleEntity" />
+    	<!--  A nested bundle -->
+        <prov:bundle prov:id="bundle2" />
+        <mathml:mo></mathml:mo>
+    </prov:bundleContent>
+	    
+	<!-- The prov:bundle entity 
+	     -->
     <prov:bundle prov:id="bundle1">
         <prov:label>A bundle</prov:label>
-
-        <!--  Inside a prov:bundle <xs:any> elements must be *before* 
-        the prov:activity, but *after* what prov:Entity allows -->
-        <mathml:mi>a</mathml:mi>
-        
-        <prov:activity prov:id="bunddleEntity">
-        </prov:activity>
-        
-        <!--  Not allowed :-( -->
-        <!-- 
-          <mathml:mo></mathml:mo>
-         -->
+        <mathml:mi>a</mathml:mi>       
     </prov:bundle>
+    
+    <!--  Content of nested bundle must be under <prov:document> -->
+    <prov:bundleContent prov:id="bundle2">
+    	<!--  Mix and match -->
+        <mathml:mi>a</mathml:mi>
+    	<prov:activity prov:id="bunddleEntity" />    	
+        <mathml:mo></mathml:mo>
+    </prov:bundleContent>
+    
     
 </prov:document>
