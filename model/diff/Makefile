@@ -12,7 +12,9 @@ n.diff:
 
 rel:
 	./htmldiff  ../releases/CR-prov-dm-20121211/Overview.html ../releases/PR-prov-dm-20130312/Overview.html  > ../diff.html
+	./htmldiff  ../releases/CR-prov-n-20121211/Overview.html ../releases/PR-prov-n-20130312/Overview.html  > ../diff-n.html
 	cp ../diff.html ../releases/PR-prov-dm-20130312/
+	cp ../diff-n.html ../releases/PR-prov-n-20130312/
 
 
 
