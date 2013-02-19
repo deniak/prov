@@ -797,7 +797,7 @@ represented in various representations, and interchanged between systems across 
 	This document provides a mechanism to assert the provenance for these types of data structures, in the most general way, as a collection of key-value pairs, modified through insertions and deletions. Any more specialized structures can be modeled to some extent in terms of these key-value pairs. 
 	Here, we will discuss the provenance of dictionaries structured in terms of key-value pairs. However, how this key-value pair structure is translated to more specialized data structures, is beyond the scope of this document.</p>
 
-<p>In this document, a dictionary is viewed as a snapshot of a data structure with key-value pairs, following a sequence of state-changing insertion and removal operations. These  operations result in new snapshots, each snapshot forming an identifiable dictionary entity. Thus, when the structure of a dictionary changes (through insertions or removals), a new dictionary entity is defined, whereas the older dictionary entity remains the same.</p>
+<p>In this document, a dictionary is viewed as a snapshot of a data structure with key-value pairs, following a sequence of state-changing insertion and removal operations. These  operations result in new snapshots, each snapshot forming a distinct and identifiable dictionary entity. Thus, when the structure of a dictionary changes (through insertions or removals), a new dictionary entity is defined, whereas the older dictionary entity remains the same.</p>
 
 <!--
 <span class="glossary-ref" data-ref="glossary-empty-dictionary"></span>
@@ -1283,7 +1283,7 @@ the dictionary <code>:d1</code> was obtained from the empty dictionary
    prov:qualifiedInsertion [ 
       a prov:Insertion;
       prov:dictionary :d;
-      prov:inserted [ 
+      prov:insertedKeyValuePair [ 
          a prov:KeyValuePair;
          prov:pairKey   &quot;k1&quot;^^xsd:string;
          prov:pairValue :e1;
@@ -1320,7 +1320,7 @@ the dictionary <code>:d1</code> was obtained from the empty dictionary
    prov:qualifiedRemoval [ 
       a prov:Removal;
       prov:dictionary :d2;
-      prov:removed    &quot;k1&quot;^^xsd:string, 
+      prov:removedKey    &quot;k1&quot;^^xsd:string, 
                       &quot;k3&quot;^^xsd:string;
    ];
 .
@@ -1396,16 +1396,19 @@ the dictionary <code>:d1</code> was obtained from the empty dictionary
       <span rel="dcterms:subject" resource="http://www.w3.org/ns/prov#Dictionary"></span>
       <strong>Example</strong>
       <pre rel="prov:wasQuotedFrom" resource="http://dvcs.w3.org/hg/prov/raw-file/tip/examples/eg-24-prov-o-html-examples/rdf/create/rdf/class_Dictionary.ttl"
-           property="prov:pairValue">@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix xsd:  &lt;http://www.w3.org/2001/XMLSchema#&gt; .
-@prefix owl:  &lt;http://www.w3.org/2002/07/owl#&gt; .
-@prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
-@prefix :     &lt;http://example.com/&gt; .
+           property="prov:pairValue">@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix my:     <http://example.org/ontology#> .
+@prefix :     <http://example.org/> .
 
-:studentRegister_2012
-   a prov:Dictionary, prov:Collection, prov:Entity;
-   prov:derivedByInsertionFrom :studentRegister_2011;
-   :hasTotalStudents 45;
+:seating_chart_2012
+   a prov:Dictionary, prov:Collection, prov:Entity, my:SeatingChart;
+   prov:derivedByInsertionFrom :seating_chart_2011;
+   dcterms:date "2012";
+   my:hasTotalStudents 45;
+.
 .
 </pre>
     </div>
@@ -2045,7 +2048,7 @@ the dictionary <code>:d1</code> was obtained from the empty dictionary
       Property: <a href="#hadDictionaryMember"><span class="dotted" title="http://www.w3.org/ns/prov#hadDictionaryMember">prov:hadDictionaryMember</span></a><sup class="type-op" title="object property">op</sup>
       
     </h3>
-    <p><strong>IRI:</strong>http://www.w3.org/ns/prov#member</p>
+    <p><strong>IRI:</strong>http://www.w3.org/ns/prov#hadDictionaryMember</p>
 
     <div about="#example-for-property-member" typeof="prov:Entity" class="example">
       <span rel="dcterms:subject" resource="http://www.w3.org/ns/prov#hadDictionaryMember"></span>
@@ -2064,8 +2067,7 @@ the dictionary <code>:d1</code> was obtained from the empty dictionary
          a prov:KeyValuePair;
          prov:pairKey &quot;first-baseman&quot;^^xsd:string;
          prov:pairValue :george;
-      ],
-      prov:hadDictionaryMember [
+      ], [
          a prov:KeyValuePair;
          prov:pairKey &quot;pitcher&quot;^^xsd:string;
          prov:pairValue :carl;
