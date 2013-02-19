@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/bac6ce25c7c6/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/5bd567e6b3db/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -52,7 +52,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-empty-collection">   ' + 
-'An <dfn id="concept-empty-collection">empty collection</dfn> is a collection without members.  ' + 
+'An <dfn id="concept-empty-collection" title="Empty Collection">empty collection</dfn> is a collection without members.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-dictionary">   ' + 

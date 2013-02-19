@@ -237,3 +237,164 @@ function insertProductionGeneration(doc, content) {  return insertProductionDefi
 
         });
       }
+
+function checkFragments() {
+    $('a').each(function(index) {
+        var myhref=$(this).attr('href');
+        var myid=$(this).attr('id');
+	if (myid!=undefined) {
+	    // all OK!
+	} else {
+	    if (myhref==undefined) {
+		var mytitle=$(this).attr('title');
+		var myname=$(this).attr('data-name');
+		if ((myname==undefined) && (mytitle==undefined)) {
+		    console.log("fragment EMPTY HREF, title " + mytitle + ", id " + myid + ": " + $(this).html());
+		}
+	    } else {
+		if (myhref.startsWith("#")) {
+		    var elem=$(myhref).contents();
+		    if (elem==undefined) {
+			console.log("fragment " + myhref + " " + elem);
+		    } else {
+			// All OK
+		    }
+		}
+	    }
+	}
+    });
+}
+
+
+function updateRules() {
+    var count=1;
+    $('.constraint,.definition,.inference').each(function(index) {
+
+        var myid=$(this).attr('id');
+        var mycount=count++;
+
+        if (myid==undefined) {
+            myid='rule_' + mycount;
+            $(this).attr('id',myid);
+        }
+
+        var myClass=$(this).attr('class');
+
+        var myTitle=capitaliseFirstLetter(myClass) + ' ' + mycount + ' (' + myid + ')';
+        
+        $(this).attr('data-count', mycount)
+            .attr('data-title',myTitle).prepend($('<div>').addClass('ruleTitle')
+						.append($('<a>').attr('id',mycount))
+						.append($('<a>').addClass('internalDFN').attr('href','#'+myid).append(myTitle))
+					       );
+
+        //console.log( "rule for " + myid + " " + mycount);
+
+    });
+    
+    $('.constraint-example,.definition-example,.inference-example').each(function(index) {
+
+        var myid=$(this).attr('id');
+        var mycount='NNN';
+
+        if (myid==undefined) {
+            myid='rule_' + mycount;
+            $(this).attr('id',myid);
+        }
+
+        var myClass=$(this).attr('class');
+
+        var myTitle=capitaliseFirstLetter(myClass) + ' ' + mycount + ' (' + myid + ')';
+        
+        $(this).attr('data-count', mycount)
+            .attr('data-title',myTitle).prepend($('<div>').addClass('ruleTitle')
+                                                .append($('<a>').addClass('internalDFN').attr('href','#'+myid).append(myTitle)));
+
+        //console.log( "rule for " + myid + " " + mycount);
+
+    });
+}
+
+function capitaliseFirstLetter(string)
+{
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+
+function updateRulesRefs() {
+    $('.rule-ref').each(function(index) {
+
+        myhref=$(this).attr('href');
+
+        //console.log( "example ref for " + myhref);
+
+        mytitle=$(myhref).attr('data-title');
+
+        console.log( "rule ref for " + myhref + " " + mytitle);
+
+        $(this).children('span').replaceWith(function(){return $('<span>').append(mytitle)});
+
+    });
+
+    $('.rule-text').each(function(index) {
+
+        myhref=$(this).attr('href');
+        $(this).attr('href', myhref + '_text');
+
+        //console.log( "example ref for " + myhref);
+
+        mytitle=$(myhref).attr('data-title');
+
+        console.log( "rule ref for " + myhref + " " + mytitle);
+
+        $(this).children('span').replaceWith(function(){return $('<span>').append(mytitle)});
+
+    });
+}
+
+
+function removeDataAttributes() {
+
+
+    $('.anexample').each(function(index) {
+        $(this).removeAttr('data-count');
+    });
+
+    $('caption').each(function(index) {
+        $(this).removeAttr('data-count');
+    });
+
+    $('.figcaption').each(function(index) {
+        $(this).removeAttr('data-count');
+    });
+
+    $('.definition').each(function(index) {
+        $(this).removeAttr('data-count');
+        $(this).removeAttr('data-title');
+    });
+
+    $('.inference').each(function(index) {
+        $(this).removeAttr('data-count');
+        $(this).removeAttr('data-title');
+    });
+
+    $('.constraint').each(function(index) {
+        $(this).removeAttr('data-count');
+        $(this).removeAttr('data-title');
+    });
+
+    $('.inference-example').each(function(index) {
+        $(this).removeAttr('data-count');
+        $(this).removeAttr('data-title');
+    });
+
+    $('.constraint-example').each(function(index) {
+        $(this).removeAttr('data-count');
+        $(this).removeAttr('data-title');
+    });
+
+    $('.definition-example').each(function(index) {
+        $(this).removeAttr('data-count');
+        $(this).removeAttr('data-title');
+    });
+}				    
