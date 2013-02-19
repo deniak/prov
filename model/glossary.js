@@ -3,23 +3,23 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/7affb36d9d6b/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/5bd567e6b3db/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
 ' ' + 
 '<div class="glossary" id="glossary-entity">   ' + 
-'An <dfn id="concept-entity">entity</dfn> is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. ' + 
+'An <dfn id="concept-entity" title="Entity">entity</dfn> is a physical, digital, conceptual, or other kind of thing with some fixed aspects; entities may be real or imaginary. ' + 
 '</div>   ' + 
 ' ' + 
 '<span class="glossary" id="glossary-activity">   ' + 
-'An <dfn id="concept-activity">activity</dfn> ' + 
+'An <dfn id="concept-activity" title="Activity">activity</dfn> ' + 
 ' is something that occurs over a period of time and acts upon or with entities;  ' + 
 'it may include consuming, processing, transforming, modifying, relocating, using, or generating entities.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-agent">   ' + 
-'An <dfn id="concept-agent">agent</dfn> is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent\'s activity. ' + 
+'An <dfn id="concept-agent" title="Agent">agent</dfn> is something that bears some form of responsibility for an activity taking place, for the existence of an entity, or for another agent\'s activity. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-generation">   ' + 
@@ -33,17 +33,17 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-derivation">   ' + 
-'A <dfn id="concept-derivation">derivation</dfn>  is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity.</span> ' + 
+'A <dfn id="concept-derivation" title="Derivation">derivation</dfn>  is a transformation of an entity into another, an update of an entity resulting in a new one, or the construction of a new entity based on a pre-existing entity.</span> ' + 
 ' ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-plan">   ' + 
-'A <dfn id="concept-plan">plan</dfn> is an entity that represents a set of ' + 
+'A <dfn id="concept-plan" title="Plan">plan</dfn> is an entity that represents a set of ' + 
 'actions or steps intended by one or more agents to achieve some goals.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-collection">   ' + 
-'A <dfn id="concept-collection">collection</dfn> is an entity that provides a structure to some constituents that must themselves be entities. These constituents are said to be <dfn>member</dfn> of the collections.  ' + 
+'A <dfn id="concept-collection" title="Collection">collection</dfn> is an entity that provides a structure to some constituents that must themselves be entities. These constituents are said to be <dfn>member</dfn> of the collections.  ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
@@ -52,18 +52,13 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-empty-collection">   ' + 
-'An <dfn id="concept-empty-collection">empty collection</dfn> is a collection without members.  ' + 
+'An <dfn id="concept-empty-collection" title="Empty Collection">empty collection</dfn> is a collection without members.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-dictionary">   ' + 
-'A <dfn id="concept-dictionary">dictionary</dfn> is a collection whose members are indexed by keys.  ' + 
+'A <dfn id="concept-dictionary" title="Dictionary">dictionary</dfn> is a collection whose members are indexed by keys.  ' + 
 '</span> ' + 
 ' ' + 
-' ' + 
-'<!-- to disappear ??? ---> ' + 
-'<span class="glossary" id="glossary-account">   ' + 
-'An <dfn id="concept-account">account</dfn> is an entity that contains a bundle of provenance descriptions.  ' + 
-'</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-provenance">   ' + 
 '<dfn>Provenance</dfn> is  a record that describes the people, ' + 
@@ -89,7 +84,7 @@ glossary_string=
 '--> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-association">   ' + 
-'An activity <dfn id="concept-association">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
+'An activity <dfn id="concept-association" title="Association">association</dfn> is an assignment of responsibility to an agent for an activity, indicating that the agent had a role in the activity. It further allows for a plan to be specified, which is the plan ' + 
 'intended by the agent to achieve some goals in the context of this activity. ' + 
 '</span> ' + 
 ' ' + 
@@ -133,13 +128,13 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-quotation">   ' + 
-'A <dfn id="concept-quotation">quotation</dfn> ' + 
+'A <dfn id="concept-quotation" title="Quotation">quotation</dfn> ' + 
 ' is the repeat of (some or all of) an entity, such as text or image, by ' + 
 'someone who may or may not be its original author. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-primary-source">   ' + 
-'A <dfn id="concept-primary-source">primary source</dfn>  ' + 
+'A <dfn id="concept-primary-source" title="Primary Source">primary source</dfn>  ' + 
 'for a topic refers to something produced by some agent ' + 
 'with direct experience and knowledge about the topic, at the time of ' + 
 'the topic\'s study, without benefit from hindsight. ' + 
@@ -152,7 +147,7 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-revision">   ' + 
-'A <dfn id="concept-revision">revision</dfn>  ' + 
+'A <dfn id="concept-revision" title="Revision">revision</dfn>  ' + 
 ' is a derivation for which the resulting entity is a ' + 
 'revised version of some original. ' + 
 '</span> ' + 
@@ -206,11 +201,11 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-alternate">   ' + 
-'Two <dfn id="concept-alternate">alternate</dfn> entities present aspects of the same thing. These aspects may be the same or different, and the alternate entities may or may not overlap in time.  ' + 
+'Two <dfn id="concept-alternate" title="Alternate">alternate</dfn> entities present aspects of the same thing. These aspects may be the same or different, and the alternate entities may or may not overlap in time.  ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-specialization">   ' + 
-'An entity that is a <dfn id="concept-specialization">specialization</dfn> of another shares all aspects of the latter, and additionally presents more specific aspects of the same thing as the latter. In particular, the lifetime of the entity being specialized  contains that of any specialization. ' + 
+'An entity that is a <dfn id="concept-specialization" title="Specialization">specialization</dfn> of another shares all aspects of the latter, and additionally presents more specific aspects of the same thing as the latter. In particular, the lifetime of the entity being specialized  contains that of any specialization. ' + 
 '</span>  ' + 
 ' ' + 
 '<span class="glossary" id="glossary-qualifiedName">   ' + 
@@ -220,7 +215,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-person">   ' + 
-'Agents of type <dfn id="concept-person" title="person">Person</dfn>  are people. ' + 
+'Agents of type <dfn id="concept-person" title="Person">Person</dfn>  are people. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-software-agent">   ' + 
@@ -240,7 +235,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-bundle"> ' + 
-'A <dfn id="concept-bundle">bundle</dfn> is a named set of provenance ' + 
+'A <dfn id="concept-bundle" title="Bundle">bundle</dfn> is a named set of provenance ' + 
 'descriptions, and is itself an entity, so allowing provenance of provenance to be ' + 
 'expressed.  ' + 
 '</span> ' + 
@@ -264,7 +259,7 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-role">   ' + 
-'A <dfn id="concept-role">role</dfn> is the function of an entity or agent with respect to an activity, in the context of a <a>usage</a>, <a>generation</a>, <a>invalidation</a>,  <a>association</a>, <a>start</a>, and  <a>end</a>. ' + 
+'A <dfn id="concept-role">role</dfn> is the function of an entity or agent with respect to an activity, in the context of a <a title="Usage">usage</a>, <a title="Generation">generation</a>, <a title="Invalidation">invalidation</a>,  <a title="Association">association</a>, <a title="Start">start</a>, and  <a title="End">end</a>. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 

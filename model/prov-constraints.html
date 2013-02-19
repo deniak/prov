@@ -534,110 +534,21 @@ table.thinborder td {
 
      </style>
 
-<!--    <script src="http://dev.w3.org/2009/dap/ReSpec.js/js/respec.js" class="remove"></script>  -->
+
     <script src="https://www.w3.org/Tools/respec/respec-w3c-common" class="remove" async></script> 
 
     <script src="https://www.w3.org/2007/OWL/toggles.js" class="remove"></script> 
+
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js" class="remove"></script>
+
+    <script src="prov-magic.js" class="remove"></script>
 
     <script class="remove"> 
 
 function setColoredDiffs () {
-    $('dt').each(function(index) {
-        var content=$(this).text();
-        if (content== "Previous version:") {
-         console.log( "content " +  content);
-	  $(this).next().append(" ").append($('<a>').attr('href','diff-c.html').append("(colored-coded diff)"));
-        }
-    })
+    setColoredDiffsForFile('diff-c.html');
 }
 
-
-      function updateRules() {
-        var count=1;
-        $('.constraint,.definition,.inference').each(function(index) {
-
-          var myid=$(this).attr('id');
-          var mycount=count++;
-
-          if (myid==undefined) {
-            myid='rule_' + mycount;
-            $(this).attr('id',myid);
-          }
-
-          var myClass=$(this).attr('class');
-
-          var myTitle=capitaliseFirstLetter(myClass) + ' ' + mycount + ' (' + myid + ')';
-          
-          $(this).attr('data-count', mycount)
-                 .attr('data-title',myTitle).prepend($('<div>').addClass('ruleTitle')
-		   .append($('<a>').attr('id',mycount))
-		   .append($('<a>').addClass('internalDFN').attr('href','#'+myid).append(myTitle))
-		  );
-
-          //console.log( "rule for " + myid + " " + mycount);
-
-        });
-		   
-        $('.constraint-example,.definition-example,.inference-example').each(function(index) {
-
-          var myid=$(this).attr('id');
-          var mycount='NNN';
-
-          if (myid==undefined) {
-            myid='rule_' + mycount;
-            $(this).attr('id',myid);
-          }
-
-          var myClass=$(this).attr('class');
-
-          var myTitle=capitaliseFirstLetter(myClass) + ' ' + mycount + ' (' + myid + ')';
-          
-          $(this).attr('data-count', mycount)
-                 .attr('data-title',myTitle).prepend($('<div>').addClass('ruleTitle')
-                                                          .append($('<a>').addClass('internalDFN').attr('href','#'+myid).append(myTitle)));
-
-          //console.log( "rule for " + myid + " " + mycount);
-
-        });
-      }
-
-          function capitaliseFirstLetter(string)
-          {
-          return string.charAt(0).toUpperCase() + string.slice(1);
-          }
-
-
-      function updateRulesRefs() {
-        $('.rule-ref').each(function(index) {
-
-          myhref=$(this).attr('href');
-
-          //console.log( "example ref for " + myhref);
-
-          mytitle=$(myhref).attr('data-title');
-
-          console.log( "rule ref for " + myhref + " " + mytitle);
-
-          $(this).children('span').replaceWith(function(){return $('<span>').append(mytitle)});
-
-        });
-
-        $('.rule-text').each(function(index) {
-
-          myhref=$(this).attr('href');
-          $(this).attr('href', myhref + '_text');
-
-          //console.log( "example ref for " + myhref);
-
-          mytitle=$(myhref).attr('data-title');
-
-          console.log( "rule ref for " + myhref + " " + mytitle);
-
-          $(this).children('span').replaceWith(function(){return $('<span>').append(mytitle)});
-
-        });
-      }
       function updateExamples() {
         var count=1;
         $('.anexample').each(function(index) {
@@ -693,7 +604,7 @@ function setColoredDiffs () {
       }
 
         // function to replace figure since not allowed by prov rules, and not transformed by respec.js
-      function updateFigures() {
+      function IGNOREupdateFigures() {
         $('figure').each(function(index) {
 
           var myid=$(this).attr('id');
@@ -719,51 +630,6 @@ function setColoredDiffs () {
       }
 
 
-      function removeDataAttributes() {
-
-
-        $('.anexample').each(function(index) {
-          $(this).removeAttr('data-count');
-        });
-
-        $('caption').each(function(index) {
-          $(this).removeAttr('data-count');
-        });
-
-        $('.figcaption').each(function(index) {
-          $(this).removeAttr('data-count');
-        });
-
-        $('.definition').each(function(index) {
-          $(this).removeAttr('data-count');
-          $(this).removeAttr('data-title');
-        });
-
-        $('.inference').each(function(index) {
-          $(this).removeAttr('data-count');
-          $(this).removeAttr('data-title');
-        });
-
-        $('.constraint').each(function(index) {
-          $(this).removeAttr('data-count');
-          $(this).removeAttr('data-title');
-        });
-
-        $('.inference-example').each(function(index) {
-          $(this).removeAttr('data-count');
-          $(this).removeAttr('data-title');
-        });
-
-        $('.constraint-example').each(function(index) {
-          $(this).removeAttr('data-count');
-          $(this).removeAttr('data-title');
-        });
-
-        $('.definition-example').each(function(index) {
-          $(this).removeAttr('data-count');
-          $(this).removeAttr('data-title');
-        });
-}				    
 
       $(document).ready(function(){
         updateRules();
@@ -914,7 +780,7 @@ function setColoredDiffs () {
           // Add extraReferences to bibliography database
           preProcess: [addExtraReferences, addProvReferences],
 
-          postProcess: [updateFigures, removeDataAttributes, checkLinksToW3CReports, setColoredDiffs],
+          postProcess: [updateFigures, removeDataAttributes, checkLinksToW3CReports, setColoredDiffs, checkFragments],
       };
     </script> 
   </head> 
@@ -959,7 +825,7 @@ compared in order to determine whether two PROV instances are
 <a>equivalent</a>.  Validity and equivalence are also defined for PROV
 bundles (that is, named instances) and documents (that is, a toplevel
 instance together with zero or more bundles).</p>
-<p>The <a href="http://www.w3.org/TR/2012/WD-prov-overview-20121211/">PROV Document Overview</a> describes the overall state of PROV, and should be read before other PROV documents.</p>
+<p>The <a href="http://www.w3.org/TR/2012/WD-prov-overview-20130312/">PROV Document Overview</a> describes the overall state of PROV, and should be read before other PROV documents.</p>
 </section>
 
 <section id="sotd">
@@ -1549,7 +1415,7 @@ be used as a starting point for other implementation strategies.  </p>
  <h4>Constants, Variables and Placeholders</h4>
   <p>
   PROV statements involve identifiers, literals, 
- placeholders, and attribute lists.  Identifiers are, according to PROV-N, expressed as <a href="http://www.w3.org/TR/2012/CR-prov-n-20121211/#prod-QUALIFIED_NAME">qualified names</a> which can be mapped to URIs [[!RFC3987]].
+ placeholders, and attribute lists.  Identifiers are, according to PROV-N, expressed as <a href="http://www.w3.org/TR/2012/PR-prov-n-20130312/#prod-QUALIFIED_NAME">qualified names</a> which can be mapped to URIs [[!RFC3987]].
  However, in order to specify
   constraints over PROV instances, we also need <em>variables</em>
   that represent unknown identifiers, literals, or placeholders.
@@ -2035,23 +1901,23 @@ type or relation involved.
 <div id="prov-constraints-fig" style="text-align: left;">
 <table  class="thinborder" style="margin-left: auto; margin-right: auto; border-color: black;">
 <caption id="prov-constraints">Table 2: Summary of inferences and constraints for PROV Types and Relations</caption>
-<tr><td><a><b>Type or Relation Name</b></a></td><td><b>
+<tr><td><b>Type or Relation Name</b></td><td><b>
   Inferences and Constraints</b></td><td><b>Component</b></td></tr>
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td></tr>
 
 
 <tr class="component1-color">
-	<td class="essential"><a>Entity</a></td>
+	<td class="essential">Entity</td>
 	<td><a class="rule-text" href="#entity-generation-invalidation-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#specialization-attributes-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-object"><span>TBD</span></a><br>
 		<a class="rule-text" href="#impossible-object-property-overlap"><span>TBD</span></a><br>
 		<a class="rule-text" href="#entity-activity-disjoint"><span>TBD</span></a><br>
 	</td>
-	<td rowspan="8" style="text-align: center; "><a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#component1" title="Component 1: Entities/Activities">1</a></td>
+	<td rowspan="8" style="text-align: center; "><a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#component1" title="Component 1: Entities/Activities">1</a></td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>Activity</a></td>
+	<td class="essential">Activity</td>
 	<td><a class="rule-text" href="#activity-start-end-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-object"><span>TBD</span></a><br>
 		<a class="rule-text" href="#unique-startTime"><span>TBD</span></a><br>
@@ -2061,7 +1927,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>Generation</a></td>
+	<td class="essential">Generation</td>
 	<td><a class="rule-text" href="#generation-use-communication-inference"><span>TBD</span></a><br>
 <!--		<a class="rule-text" href="#derivation-use-inference"><span>TBD</span></a><br>-->
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
@@ -2084,7 +1950,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>Usage</a></td>
+	<td class="essential">Usage</td>
 	<td><a class="rule-text" href="#generation-use-communication-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
@@ -2097,7 +1963,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>Communication</a></td>
+	<td class="essential">Communication</td>
 	<td><a class="rule-text" href="#communication-generation-use-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
@@ -2107,7 +1973,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>Start</a></td>
+	<td class="essential">Start</td>
 	<td><a class="rule-text" href="#wasStartedBy-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
@@ -2125,7 +1991,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>End</a></td>
+	<td class="essential">End</td>
 	<td><a class="rule-text" href="#wasEndedBy-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
@@ -2143,7 +2009,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component1-color">
-	<td class="essential"><a>Invalidation</a></td>
+	<td class="essential">Invalidation</td>
 	<td><a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
 		<a class="rule-text" href="#unique-invalidation"><span>TBD</span></a><br>
@@ -2164,7 +2030,7 @@ type or relation involved.
 
 
 <tr class="component2-color">
-	<td class="essential"><a>Derivation</a></td>
+	<td class="essential">Derivation</td>
 	<td><a class="rule-text" href="#derivation-generation-use-inference"><span>TBD</span></a><br>
 <!--		<a class="rule-text" href="#derivation-use-inference"><span>TBD</span></a><br>-->
 <!--		<a class="rule-text" href="#specific-derivation-inference"><span>TBD</span></a><br>-->
@@ -2174,18 +2040,18 @@ type or relation involved.
 		<a class="rule-text" href="#derivation-generation-generation-ordering"><span>TBD</span></a><br>
 		<a class="rule-text" href="#typing"><span>TBD</span></a><br>
 	</td>
-	<td  rowspan="5"  style="text-align: center; "><a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#component2" title="Component 2: Derivations">2</a></td>
+	<td  rowspan="5"  style="text-align: center; "><a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#component2" title="Component 2: Derivations">2</a></td>
 </tr>
 <tr class="component2-color">
-	<td class="provType"><a>Revision</a></td>
+	<td class="provType">Revision</td>
 	<td><a class="rule-text" href="#revision-is-alternate-inference"><span>TBD</span></a><br></td>
 </tr>
 <tr class="component2-color">
-	<td class="provType"><a>Quotation</a></td>
+	<td class="provType">Quotation</td>
 	<td>No specific constraints</td>
 </tr>
 <tr class="component2-color">
-	<td class="provType"><a>Primary Source</a></td>
+	<td class="provType">Primary Source</td>
 	<td>No specific constraints</td>
 </tr>
 <tr class="component2-color">
@@ -2199,10 +2065,10 @@ type or relation involved.
 	<td><a class="rule-text" href="#key-object"><span>TBD</span></a><br>
 		<a class="rule-text" href="#impossible-object-property-overlap"><span>TBD</span></a><br>
 	</td>
-	<td  rowspan="5"  style="text-align: center; "><a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#component3" title="Component 3: Agents/Responsibility">3</a></td>
+	<td  rowspan="5"  style="text-align: center; "><a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#component3" title="Component 3: Agents/Responsibility">3</a></td>
 </tr>
 <tr class="component3-color">
-	<td class="essential"><a>Attribution</a></td>
+	<td class="essential">Attribution</td>
 	<td><a class="rule-text" href="#attribution-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
@@ -2212,7 +2078,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component3-color">
-	<td class="essential"><a>Association</a></td>
+	<td class="essential">Association</td>
 	<td><a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
 		<a class="rule-text" href="#wasAssociatedWith-ordering"><span>TBD</span></a><br>
@@ -2221,7 +2087,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component3-color">
-	<td class="essential"><a>Delegation</a></td>
+	<td class="essential">Delegation</td>
 	<td><a class="rule-text" href="#delegation-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
@@ -2231,7 +2097,7 @@ type or relation involved.
 	</td>
 </tr>
 <tr class="component3-color">
-	<td class="essential"><a>Influence</a></td>
+	<td class="essential">Influence</td>
 	<td><a class="rule-text" href="#influence-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#key-properties"><span>TBD</span></a><br>
 	</td>
@@ -2242,7 +2108,7 @@ type or relation involved.
 	<td><a title="bundle">Bundle constructor</a></td>
 	<td>No specific constraints; see <a href="#bundle-constraints"
 class="sectionRef"></a></td>
-	<td  rowspan="2"  style="text-align: center; "><a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#component4" title="Component 4: Bundles">4</a></td>
+	<td  rowspan="2"  style="text-align: center; "><a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#component4" title="Component 4: Bundles">4</a></td>
 </tr>
 <tr class="component4-color">
 	<td class="provType"><a title="bundle">Bundle type</a></td>
@@ -2253,16 +2119,16 @@ class="sectionRef"></a>
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td></tr>
 
 <tr class="component5-color">
-	<td><a>Alternate</a></td>
+	<td>Alternate</td>
 	<td><a class="rule-text" href="#alternate-reflexive"><span>TBD</span></a><br>
 		<a class="rule-text" href="#alternate-transitive"><span>TBD</span></a><br>
 		<a class="rule-text" href="#alternate-symmetric"><span>TBD</span></a><br>
 		<a class="rule-text" href="#typing"><span>TBD</span></a><br>
 	</td>
-	<td  rowspan="3"  style="text-align: center; "><a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#component5" title="Component 5: Alternate Entities">5</a></td>
+	<td  rowspan="3"  style="text-align: center; "><a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#component5" title="Component 5: Alternate Entities">5</a></td>
 </tr>
 <tr class="component5-color">
-	<td><a>Specialization</a></td>
+	<td>Specialization</td>
 	<td><a class="rule-text" href="#specialization-transitive"><span>TBD</span></a><br>
 		<a class="rule-text" href="#specialization-alternate-inference"><span>TBD</span></a><br>
 		<a class="rule-text" href="#specialization-attributes-inference"><span>TBD</span></a><br>
@@ -2284,12 +2150,12 @@ class="sectionRef"></a>
 <tr><td style="border-width: 0px; "></td><td style="border-width: 0px; "></td></tr>
 
 <tr class="component6-color">
-	<td><a>Collection</a></td>
+	<td>Collection</td>
 	<td> No specific constraints </td>
-	<td  rowspan="2"  style="text-align: center; "><a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#component6" title="Component 6: Collections">6</a></td>
+	<td  rowspan="2"  style="text-align: center; "><a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#component6" title="Component 6: Collections">6</a></td>
 </tr>
 <tr class="component6-color">
-	<td><a>Membership</a></td>
+	<td>Membership</td>
 	<td> <a class="rule-text" href="#membership-empty-collection"><span>TBD</span></a><br>
              <a class="rule-text" href="#typing"><span>TBD</span></a><br>
         </td>
@@ -2743,9 +2609,9 @@ There are no expansion rules for entity, agent, communication,
   the instance.
   The only exceptions to this general rule, where  <span
   class="name">-</span> are to be left
-  in place, are the <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#derivation.activity">activity</a>, <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#derivation.generation">generation</a>, and <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#derivation.usage">usage</a> parameters in <span class="name">wasDerivedFrom</span> and
+  in place, are the <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#derivation.activity">activity</a>, <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#derivation.generation">generation</a>, and <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#derivation.usage">usage</a> parameters in <span class="name">wasDerivedFrom</span> and
   the <a
-  href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#association.plan">plan</a>
+  href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#association.plan">plan</a>
   parameter in <span class="name">wasAssociatedWith</span>.  This is
   further explained in remarks below.
   </p>
@@ -3663,13 +3529,13 @@ validation, then <span class="math">I</span> is invalid, as explained in <a href
   </p>
   <div class='constraint' id='key-object'>
 <p><ol>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#entity.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#entity.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">entity(id,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#activity.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#activity.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the  <span class="name">activity(id,t1,t2,attrs)</span> statement.
    </li>
-<li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#agent.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+<li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#agent.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the  <span class="name">agent(id,attrs)</span> statement.
   </li>
   </ol>
@@ -3684,42 +3550,42 @@ in a valid PROV instance must provide consistent information about
   </p>
   <div class='constraint' id='key-properties'>
 <p><ol>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#generation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#generation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasGeneratedBy(id; e,a,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#usage.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#usage.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">used(id; a,e,t,attrs)</span> statement.
   </li>
- <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#communication.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+ <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#communication.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasInformedBy(id; a2,a1,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#start.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#start.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasStartedBy(id; a2,e,a1,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#end.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#end.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasEndedBy(id; a2,e,a1,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#invalidation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#invalidation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasInvalidatedBy(id; e,a,t,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#derivation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#derivation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasDerivedFrom(id;  e2, e1, a, g2, u1, attrs)</span> statement.
   </li>
- <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#attribution.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+ <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#attribution.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasAttributedTo(id; e,ag,attr)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#association.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#association.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasAssociatedWith(id; a,ag,pl,attrs)</span> statement.
  </li>
 <!--
- <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#association.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+ <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#association.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasAssociatedWith(id; a,ag,-,attrs)</span> statement.
   </li>
 -->
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#delegation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#delegation.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">actedOnBehalfOf(id; ag2,ag1,a,attrs)</span> statement.
   </li>
-  <li>The identifier field <a href="http://www.w3.org/TR/2012/CR-prov-dm-20121211/#influence.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
+  <li>The identifier field <a href="http://www.w3.org/TR/2013/PR-prov-dm-20130312/#influence.id"><span class="name">id</span></a> is a <span class="conditional">KEY</span> for
   the <span class="name">wasInfluencedBy(id; o2,o1,attrs)</span> statement.
   </li>
 </ol>
