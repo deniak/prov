@@ -64,3 +64,29 @@ make.divs.js:
 
 #//	xpath prov-dm.xhtml //div[@class='anexample']
 
+# http://phantomjs.org/download.html
+PHANTOM_JS=$(HOME)/Downloads/phantomjs-1.8.1-linux-x86_64/bin/phantomjs
+
+
+restage.all:
+	$(MAKE) stage.dm
+	$(MAKE) stage.n
+	$(MAKE) stage.constraints
+	cd diff; $(MAKE) rel
+
+stage.dm:
+	$(MAKE) DOCUMENT_TO_STAGE=prov-dm.html  RELEASE_DIR=releases/PR-prov-dm-20130312 stage.document.html
+stage.n:
+	$(MAKE) DOCUMENT_TO_STAGE=prov-n.html  RELEASE_DIR=releases/PR-prov-n-20130312 stage.document.html
+stage.constraints:
+	$(MAKE) DOCUMENT_TO_STAGE=prov-constraints.html  RELEASE_DIR=releases/PR-prov-constraints-20130312 stage.document.html
+
+stage.document.html:
+	$(PHANTOM_JS) respec2html.js $(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html
+
+stage.document.xhtml:
+	$(PHANTOM_JS) respec2xhtml.js $(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html
+
+stage.dm.xhtml:
+	$(MAKE) DOCUMENT_TO_STAGE=prov-dm.html  RELEASE_DIR=releases/PR-dummy-xhtml stage.document.xhtml
+

@@ -18,6 +18,7 @@ var provURLs= ["http://www.w3.org/TR/2013/PR-prov-dm-20130312/",
                "http://www.w3.org/TR/2013/WD-prov-xml-20130312",
                "http://www.w3.org/TR/2013/WD-prov-links-20130312",
                "http://www.w3.org/TR/2013/WD-prov-dc-20130312",
+               "http://www.w3.org/TR/2013/WD-prov-sem-20130312",
                "http://www.w3.org/TR/2013/WD-prov-dictionary-20130312",
 	       "http://www.w3.org/2011/prov/wiki/FormalSemanticsED",
 	       "http://lists.w3.org/Archives/Public/public-prov-comments/" ];
@@ -32,9 +33,9 @@ var provReferences = {
 
         "PROV-SEM":
           "James Cheney; ed. "+
-          "<a href=\"http://www.w3.org/2011/prov/wiki/FormalSemanticsED\"><cite>Formal Semantics of PROV</cite></a>. "+
-          "2011, Work in progress. "+
-          "URL: <a href=\"http://www.w3.org/2011/prov/wiki/FormalSemanticsED\">http://www.w3.org/2011/prov/wiki/FormalSemanticsED</a>.",
+          "<a href=\"http://www.w3.org/TR/2013/WD-prov-sem-20130312\"><cite>Semantics of the PROV Data Model</cite></a>. "+
+          "12 March 2013, Working Draft. "+
+          "URL: <a href=\"http://www.w3.org/TR/2013/WD-prov-sem-20130312\">http://www.w3.org/TR/2013/WD-prov-sem-20130312</a>.",
 
         "PROV-PRIMER":
           "Yolanda Gil; Simon Miles; eds. "+
