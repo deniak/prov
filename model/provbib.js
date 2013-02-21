@@ -33,7 +33,7 @@ var provReferences = {
 
         "PROV-SEM":
           "James Cheney; ed. "+
-          "<a href=\"http://www.w3.org/TR/2013/WD-prov-sem-20130312\"><cite>Formal Semantics of PROV</cite></a>. "+
+          "<a href=\"http://www.w3.org/TR/2013/WD-prov-sem-20130312\"><cite>Semantics of the PROV Data Model</cite></a>. "+
           "12 March 2013, Working Draft. "+
           "URL: <a href=\"http://www.w3.org/TR/2013/WD-prov-sem-20130312\">http://www.w3.org/TR/2013/WD-prov-sem-20130312</a>.",
 
