@@ -183,7 +183,7 @@ decl('Inference', 21, 'specialization-attributes-inference',
 
 decl('Constraint', 22, 'key-object',
      rules([key(id,entity(id,attrs)),
-	    key(id,activity(id,t1,t2,attrs)),
+	    key(id,activity(id,t_1,t_2,attrs)),
 	    key(id,agent(id,attrs))])).
 
 decl('Constraint', 23, 'key-properties',
@@ -193,7 +193,7 @@ decl('Constraint', 23, 'key-properties',
 	    key(id,wasStartedBy(id, a_2,e,a_1,t,attrs) ),
 	    key(id,wasEndedBy(id, a_2,e,a_1,t,attrs) ),
 	    key(id,wasInvalidatedBy(id, e,a,t,attrs) ),
-	    key(id,wasDerivedFrom(id, e_2, e_1, a, g2, u1, attrs) ),
+	    key(id,wasDerivedFrom(id, e_2, e_1, a, g_2, u_1, attrs) ),
 	    key(id,wasAttributedTo(id, e,ag,attr) ),
 	    key(id,wasAssociatedWith(id, a,ag,pl,attrs) ),
 	    key(id,actedOnBehalfOf(id, ag_2,ag_1,a,attrs) ),
@@ -258,7 +258,7 @@ decl('Constraint', 32, 'end-end-ordering',
 	   [ wasEndedBy(end_1, a,e_1,a_1,t_1,attrs_1)  ,  
 	     wasEndedBy(end_2, a,e_2,a_2,t_2,attrs_2) ], 
 	   [],
-	   [ preceq(end_1,  end2)])).
+	   [ preceq(end_1,  end_2)])).
 
 decl('Constraint', 33, 'usage-within-activity',
      rules([rule( 
@@ -437,6 +437,66 @@ decl('Constraint', 49, 'actedOnBehalfOf-ordering',
 		   wasEndedBy(end_2, ag_2,e_2,a_2,t_2,attrs_2) ], 
 		 [ preceq(start_1,  end_2)])])).
 
+decl('Constraint',50,'typing',
+     rules([rule([e,attrs],
+		 [entity(e,attrs)],
+		 [typeOf(e,entity)]),
+	    rule([ag,attrs],
+		 [agent(ag,attrs)],
+		 [typeOf(ag,agent)]),
+	    rule([a,t_1,t_2,attrs],
+		 [activity(a,t_1,t_2,attrs)],
+		 [typeOf(a,activity)]),
+	    rule([u,a,e,t,attrs],
+		 [used(u,a,e,t,attrs)],
+		 [typeOf(a,activity),typeOf(e,entity)]),
+	    rule([g,a,e,t,attrs],
+		 [wasGeneratedBy(g,e,a,t,attrs)],
+		 [typeOf(a,activity),typeOf(e,entity)]),
+	    rule([inf,a_2,a_1,t,attrs],
+		 [wasInformedBy(inf,a_2,a_1,t,attrs)],
+		 [typeOf(a_1,activity),typeOf(a_2,activity)]),
+	    rule([start,a_2,e,a_1,t,attrs],
+		 [wasStartedBy(start,a_2,e,a_1,t,attrs)],
+		 [typeOf(a_1,activity),typeOf(a_2,activity),typeOf(e,entity)]),
+	    rule([end,a_2,e,a_1,t,attrs],
+		 [wasEndedBy(end,a_2,e,a_1,t,attrs)],
+		 [typeOf(a_1,activity),typeOf(a_2,activity),typeOf(e,entity)]),
+	    rule([inv,a,e,t,attrs],
+		 [wasInvalidatedBy(inv,e,a,t,attrs)],
+		 [typeOf(a,activity),typeOf(e,entity)]),
+	    rule([id,e_2,e_1,a,g_2,u_1,attrs],
+		 [notNull(a),notNull(g_2),notNull(u_1),wasDerivedFrom(id,e_2,e_1,a,g_2,u_1,attrs)],
+		 [typeOf(e_2,entity),typeOf(e_1,activity),typeOf(a,activity)]),
+	    rule([id,e_2,e_1,attrs],
+		 [wasDerivedFrom(id,e_2,e_1,-,-,-,attrs)],
+		 [typeOf(e_2,entity),typeOf(e_1,activity)]),
+	    rule([id,e,ag,attrs],
+		 [wasAttributedTo(id,e,ag,attrs)],
+		 [typeOf(e,entity),typeOf(ag,agent)]),
+	    rule([id, a,ag,pl,attrs],
+		 [notNull(pl),wasAssociatedWith(id, a,ag,pl,attrs)],
+		 [typeOf(a,activity),typeOf(ag,agent),typeOf(pl,entity)]),
+	    rule([id, a,ag,attrs],
+		 [wasAssociatedWith(id, a,ag,-,attrs)],
+		 [typeOf(a,activity),typeOf(ag,agent)]),
+	    rule([id, ag_2,ag_1,a,attrs],
+		 [actedOnBehalfOf(id, ag_2,ag_1,a,attrs)],
+		 [typeOf(ag_2,agent),typeOf(ag_1,agent),typeOf(a,activity)]),
+	    rule([e_2,e_1],
+		 [alternateOf(e_2, e_1)],
+		 [typeOf(e_2,entity),typeOf(e_1,entity)]),
+	    rule([e_2,e_1],
+		 [ specializationOf(e_2, e_1)],
+		 [typeOf(e_2,entity),typeOf(e_1,entity)]),
+	    rule([c,e],
+		 [hadMember(c,e)],
+		 [typeOf(c,'prov:Collection'),typeOf(e,entity)]),
+	    rule([c],
+		 [entity(c,['prov:type'='prov:emptyCollection'])],
+		 [typeOf(c,entity),typeOf(c,'prov:Collection'),typeOf(c,'prov:EmptyCollection')])
+	   ])).
+		 
 
 decl('Constraint',51,'impossible-unspecified-derivation-generation-use',
      rules([rule([id,e_1,e_2,g,attrs],
@@ -499,7 +559,6 @@ decl('Constraint',56, 'membership-empty-collection',
 
 emit(X,Y,Z) :- atom(X),atom_concat(Y,X,Z).
 emit(X,Y,Z) :- number(X),number_codes(X,Xc),atom_codes(X2,Xc),atom_concat(Y,X2,Z).
-
 emitComment(A,_) --> {atom(A)}, emit(A).
 emitComment([X|Xs],T) --> emitComments([X|Xs],T).
 emitComment(math(A),latex) --> emit('$'),emit(A),emit('$').
@@ -518,7 +577,7 @@ emitListSep(Sep,Emit,[P,Q|Ps]) -->
 
 
 latexPred(T = U) --> emit(T), emit(' = '), emit(U),!.
-latexPred(typeOf(T,U)) --> emit(U), emit(' \\in typeOf('), emit(T), emit(')'),!.
+latexPred(typeOf(T,U)) --> emit('typeOf('),emit(T),emit(','),emit(U),emit(')'),!.
 latexPred(preceq(T,U)) --> emit(T), emit(' \\preceq '), emit(U),!.
 latexPred(prec(T,U)) --> emit(T), emit(' \\prec '), emit(U),!.
 latexPred(A) --> {atom(A)},emit(A).
@@ -674,7 +733,9 @@ htmlRules(rule(Xs,Hyps,Ys,Concls)) -->
 	emit('</span>').
 
 htmlRules(comment(Comment,Rules)) -->
-	emitComment(Comment,html),
+        emit('<p>'),
+        emitComment(Comment,html),
+        emit('</p>'),
 	htmlRules(Rules).
 htmlRules(rules(L)) -->
 	emit('<ol>'),
@@ -727,8 +788,9 @@ htmlLatexRules(rule(Xs,Hyps,Ys,Concls)) -->
 	emit('$').
 
 htmlLatexRules(comment(Comment,Rules)) -->
+        emit('<p>'),
 	emitComment(Comment,latex),
-        emit('<br />'),
+        emit('</p>'),
 	htmlLatexRules(Rules).
 htmlLatexRules(rules(L)) -->
 	emit('<ol>'),
