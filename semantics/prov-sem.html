@@ -968,9 +968,7 @@ data model (called the <dfn>reference semantics</dfn>), viewing
 PROV-DM statements as atomic formulas in the sense of first-order
 logic, and viewing the constraints and inferences specified in
 PROV-CONSTRAINTS as a first-order theory. It is shown that the
-first-order theory is sound with respect to the semantics; that any
-<em>valid</em> PROV instance corresponds to a <em>satisfiable</em>
-theory, and furthermore that any valid instance has a reference model.
+first-order theory is sound with respect to the reference semantics.
 This information may be useful to researchers or users of PROV to
 understand the intended meaning and use of PROV for modeling
 information about the actual history, derivation or evolution of Web
@@ -1017,7 +1015,7 @@ This document complements
   provenance on the Web, and the PROV-CONSTRAINTS specification
 [[PROV-CONSTRAINTS]] that
 specifies definitions, inferences, and constraints that can be used to
-reason about, or determine the validity, of PROV documents.  It
+reason about PROV documents, or determine their validity.  This document
 provides a reference formal semantics of PROV, providing a formal
 counterpart to the informal descriptions and motivations given
 elsewhere in PROV specifications.</p>
@@ -1046,8 +1044,8 @@ elsewhere in PROV specifications.</p>
 </section>
 <p>The PROV-DM and PROV-CONSTRAINTS give motivating examples that
 provide an intuition about the meaning of the constructs.  For some
-concepts, such as use, start, end, generation/invaludation, and
-derivation, the meaning is either obvious or implementation-dependent.
+concepts, such as use, start, end, generation/invalidation, and
+derivation, the meaning is either obvious or situation-dependent.
 However, during the development of PROV, the importance of additional
 concepts became evident, but the intuitive meaning or correct use of
 these concepts were not clear.  For example, the $alternateOf$ and
@@ -1063,8 +1061,7 @@ not captured in PROV specifications at all.
 
 <p>The purpose of this document is to present the working group's
 consensus view of the semantics of PROV, using tools from mathematical
-logic, principally model theory (though our use of these tools is not
-deep).  This information may be useful to users for understanding the
+logic, principally model theory (though our use of these tools is lightweight).  This information may be useful to users for understanding the
 intent behind certain features of PROV, to researchers investigating
 richer forms of reasoning over provenance, or to future efforts
 building upon PROV.  It is intended as an exploration of a <b>reference</b>
@@ -1075,14 +1072,13 @@ semantics of PROV.  </p>
 properties.  Specifically, it provides a declarative counterpart to
 the operational definition of validity taken in PROV-CONSTRAINTS.  In
 the specification, validity is defined via a normalization process
-followed by constraint checking on the normal form.  This approach is
+followed by constraint checking on the normal form.  This approach was adopted
 to keep the specification closer to implementations, although other
 implementations are possible and allowed.  In addition to providing a
 reference semantics, this document shows that the operational
-presentation of PROV validity checking is equivalent to the
-declarative presentation adopted here, and any other algorithm for
-deciding satisfiability of first-order theories could also be used for
-PROV.</p>
+presentation of PROV validity checking is sound with respect to
+declarative presentation adopted here.  This could help justify
+alternative approaches to validity checking.</p>
 
 <section> <h4>Structure of this document</h4> <p>
 
@@ -1209,9 +1205,8 @@ Identifiers may or may not be URIs.  Identifiers are viewed as variables in logi
 
 <p>We assume a set $Attributes$ of attribute labels and a set $Values$
 of possible values of attributes.  To allow for the fact that some
-attributes have undefined values, we sometimes use the set
-$Value_\bot$, that is, $Values \uplus \{\bot\}$, the set of values
-with an additional element $\bot \notin Values$.
+attributes can have undefined or multiple values, we sometimes use the set
+$P(Value)$, that is, the set of sets of values.
 </p> </section>
 
 <section id="formulas">
@@ -1253,6 +1248,7 @@ $$
           & | & x \preceq y\\
           & | & notNull(x)\\
           & | & typeOf(x,ty)\\
+attrs &::=& [attr_1 = v_1, \ldots,attr_n = v_n]\\
  ty &{::=}& entity \\
 &|& activity\\
 &|& agent\\
@@ -1284,6 +1280,7 @@ $$
 
 
 </section>
+<!--
 <section>
 <h3>Instances as Theories</h3>
 <p>A PROV-DM
@@ -1292,7 +1289,7 @@ $\phi_1$...$\phi_n$, often called a <em>theory</em>.  A theory is
 viewed as a conjunction, that is, the overall instance is considered
 to hold in a given structure if each atomic formula in it holds.</p>
 </section>
-
+-->
 
 
 </section>
@@ -1308,20 +1305,19 @@ to hold in a given structure if each atomic formula in it holds.</p>
 <div class="note">TODO: Containment of things / collections? (for hadMember).</div>
 <p><em>Things</em> are things in the world.  Each thing has a lifetime during which it exists and attributes whose values can change over time.
 </p>
-<p>To model this, a structure $W$ includes 
+<p>To model this, a structure $W$ includes:
 </p>
 <div class="component" id="things"><ol>
   <li> a set $Things$ of things</li>
   <li> a function $lifetime : Things \to Intervals$ from objects to time intervals</li>
-  <li>a function $value : Things \times Attributes \times Times \to Values_\bot$
+  <li>a function $value : Things \times Attributes \times Times \to P(Values)$
 </li>
 </ol>
 </div>
 <p>
-The range of $value$ is the set $Values_\bot$, indicating that $value$
-is essentially a partial function that returns either a value or
-$\bot$.    When $value(x,a,t) =
-\bot$, we say that attribute $a$ is undefined for $x$ at time $t$.</p>
+The range of $value$ is the set $P(Values)$, indicating that $value$
+is essentially a multi-valued that returns a set of values (possibly empty).    When $value(x,a,t) =
+\emptyset$, we say that attribute $a$ is undefined for $x$ at time $t$.</p>
 
 <p>Note that this description does not say what the structure of a
 $Thing$ is, only how it may be described in terms of its time interval
@@ -1349,14 +1345,16 @@ To model this, a structure includes:
 <div class="component" id="objects">
   <ol><li> a set $Objects$ 
 </li><li> a function $lifetime : Objects \to Intervals$ from objects to time intervals
-</li><li> a function $value : Objects \times Attributes \to Values_\bot$
+</li><li> a function $value : Objects \times Attributes \to P(Values)$
 </li></ol>
 </div>
 
-<p>Intuitively, $lifetime(e)$ is the time interval during which object $e$ exists.  The value $value(e,a)$ is the value of attribute $a$ during the object's lifetime.
+<p>Intuitively, $lifetime(e)$ is the time interval during which object
+$e$ exists.  The set $value(e,a)$ is the set of values of attribute $a$ during the object's lifetime.
 </p>
 
-<p>As with <em>Things</em>, the range of $value$ includes the special undefined value $\bot$, making $value$ effectively a partial function.  It is also possible to have two different objects that are indistinguishable by their attributes and time intervals.  Objects are not things, and the sets of $Objects$ and $Things$ are disjoint; however, certain objects, namely entities, are linked to things.
+<p>As with <em>Things</em>, the range of $value$ is sets of values,
+making $value$ effectively a multivalued function.  It is also possible to have two different objects that are indistinguishable by their attributes and time intervals.  Objects are not things, and the sets of $Objects$ and $Things$ are disjoint; however, certain objects, namely entities, are linked to things.
 
 </p>
 <section>
@@ -1366,12 +1364,26 @@ An <em>entity</em> is a kind of object that describes a time-slice of a thing, d
 
 <div class="component" id="entities">
   <ol><li> a set $Entities \subseteq Objects$ of entities, disjoint from $Activities$ and $Events$ below.
-</li><li> a function $thingOf : Entities \to Things$ that associates each Entity with a Thing, such that for each $t \in lifetime(obj)$, and for each attribute $a$ such that $value(obj,a) \neq \bot$, we have $value(obj,a) = value(thingOf(obj),a,t)$.
+</li><li> a function $thingOf : Entities \to Things$ that associates each $Entity$ with a $Thing$, such that for each $t \in lifetime(obj)$, and for each attribute $a$ we have $value(obj,a) \subseteq value(thingOf(obj),a,t)$.
 </li><li> $lifetime(e) \subseteq lifetime(t)$.
 </li></ol>
 </div>
 
-<div class="remark"><p> Although both entities and things can have undefined attribute values, their meaning is slightly different: for a thing, $value(x,a,t) = \bot$ means that the attribute $a$ has no value at time $t$, whereas for an entity, $value(x,a) = \bot$ only means that the entity does not record a fixed value for $a$.  This does not imply that $value(thingOf(e),a,t) = \bot$ when $t \in lifetime(e)$.  In particular, if the $value(x,a,t)$ has multiple values during the lifetime of $e$, then $value(e,a)$ <b>must</b> be $\bot$, since assigning a value to $value(e,a)$ would violate condition (2) above.
+<div class="remark"><p> Although both entities and things can have
+  undefined or multiple attribute values, their meaning is slightly
+  different: for a thing, $value(x,a,t) = \emptyset$ means that the
+  attribute $a$ has no value at time $t$, whereas for an entity,
+  $value(x,a) = \emptyset$ only means that the entity does not record
+  a fixed value for $a$ forthe associated thing.  This does not imply
+  that $value(thingOf(e),a,t) = \emptyset$ when $t \in lifetime(e)$.
+</p>
+  <p>Furthermore, all of the attribute values of the entity must be
+  present in the associated thing throughout the lifetime of the entity.
+For example, suppose $value(thingOf(e),a,t)$ is $\{1\}$ at some
+time in $lifetime(e)$ and $value(thingOf(e),a,t') = \{2\}$ at some
+  other time $t'$.  Then $value(e,a)$ must be $\emptyset$ because
+  there is no other set of values that is simultaneously contained in
+  both $\{1\}$ and $\{2\}$.
 </p>
   </div>
 
@@ -1417,7 +1429,7 @@ An <em>entity</em> is a kind of object that describes a time-slice of a thing, d
 <section>
 <h4> Interactions </h4>
 
-<p>We consider a $Interactions \subseteq Objects$ which are split into
+<p>We consider a set $Interactions \subseteq Objects$ which are split into
   <em>Events</em> connecting entities and activities,
   <em>Associations</em> between agents and activities,
   <em>Communications</em> between pairs of activities,
@@ -1457,7 +1469,7 @@ agent).  Events have types including usage, generation, invalidation, starting a
 
 <h5> Associations </h5>
 
-<p>An <em>Association</em> is an interaction relating an agent to an activity.  Associations can overlap with events; for example, a start event is also an association. To model associations, we introduce:
+<p>An <em>Association</em> is an interaction relating an agent to an activity.  To model associations, we introduce:
 </p>
 <div class="component" id="associations">
   <p>A set $Associations \subseteq Interactions$, such that
@@ -1482,7 +1494,7 @@ agent).  Events have types including usage, generation, invalidation, starting a
   
   <h5> Derivations </h5>
 
-<p>A <em>Derivation</em> is an interaction chaining one or more generation and use steps.  Derivations can also carry attributes, so we introduce an explicit kind of interaction for them that can carry attributes.  
+<p>A <em>Derivation</em> is an interaction chaining one or more generation and use steps.  
 </p>
 <div class="component" id="derivations">
 <p>  A set $Derivations \subseteq Interactions$, such that
@@ -1513,6 +1525,15 @@ agent).  Events have types including usage, generation, invalidation, starting a
   TODO: Communication, start, end relations
   </div>
 
+  <div class="note">
+  TODO: Specialization relation
+  </div>
+
+  <div class="note">
+    TODO: Explicit axioms concerning the relations
+  </div>
+
+  
 <section>
 <h4> Derivation paths and DerivedFrom </h4>
 
@@ -1533,7 +1554,6 @@ Events \cdot Entities)^+$$
 <li>for each substring $ent\cdot g \cdot act$ we have $(g,ent) \in Generated$  and $(g,act) \in EventActivities$, and
 </li>
 <li>for each substring $act \cdot u \cdot ent$ we have $(u,ent) \in Used$ and $(u,act) \in EventActivities$.
-and we use this language to give meaning to derivations:
 </li>
 </ul>
 <p>We also consider a function $derivedFrom : Derivations \to
@@ -1553,8 +1573,7 @@ more than one structure then we may write $W_1.Objects$, $W_1.Things$,
 etc.; otherwise, to
 decrease notational clutter, when we consider a fixed structure then the names of the sets, relations and functions above refer to the components of that model.
 </p>
-<p><b>TODO: List the components.</b>
-</p>
+
 </section>
 <section>
 <h3> Interpretations </h3>
@@ -1631,7 +1650,7 @@ We define notation $W,\rho \models \phi$ which means that $\phi$ is
 
 
 <p>We say that an object $obj$ matches attributes $[attr_1=val_1,...]$ in structure $W$ provided:
-for each attribute $attr_i$, we have $W.value(obj,attr_i) = val_i$.
+for each attribute $attr_i$, we have $val_i \in W.value(obj,attr_i)$.
 This is sometimes abbreviated as: $match(W,obj,attrs)$.
 </p>
     
@@ -1657,13 +1676,24 @@ This is sometimes abbreviated as: $match(W,obj,attrs)$.
 </li>
 </ol>
 
-</div>
 
-<p>For example, the following formulas both hold if $x$ denotes an entity $e$ such that $value(e,a) = 4, value(e,b) = 5, value(e,c) = 6$ hold:
+</div>
+<div class="remark">
+<p>For example, the following formulas all hold if $x$ denotes an entity $e$ such that $value(e,a) = \{4,5\}, value(e,b) = \{6\}$ hold:
 </p><pre>
- entity(x,[a=4,b=5])
- entity(x,[a=4,b=5,c=6])
+ entity(x,[])
+ entity(x,[a=5])
+ entity(x,[a=4,a=5])
+ entity(x,[a=4,b=6])
 </pre>
+<p>Note that PROV-CONSTRAINTS normalization will merge these formulas
+to a single one:
+</p>
+<pre>
+  entity(x,[a=4,a=5,b=6])
+</pre>
+  </div>
+
   </section>
 <section>
 
@@ -1715,27 +1745,30 @@ activity $id$.
 <section>
 <h5> Generation </h5>
 
-<p>The generation formula is of the form $wasGeneratedBy(id,e,a,t,attrs)$ where $id$ is an event identifier, $e$ is an entity identifier, $a$ is an activity identifier, $attrs$ is a set of attribute-value pairs, and $t$ is an optional time.
+<p>The generation formula is of the form
+$wasGeneratedBy(id,e,a,t,attrs)$ where $id$ is an event identifier,
+$e$ is an entity identifier, $a$ is an activity identifier, $attrs$ is
+a set of attribute-value pairs, and $t$ is a time.
 </p>
 <div class="formalism">
- <p>A generation formula $W,\rho \models
+ <p>$W,\rho \models
   wasGeneratedBy(id,e,a,t,attrs)$  holds if and only if:</a>
 <ol>
-<li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$
+<li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$.
 </li>
-<li>[WF] The identifier $e$ denotes an entity $ent = \rho(e) \in Entities$
+<li>[WF] The identifier $e$ denotes an entity $ent = \rho(e) \in Entities$.
 </li>
 <li>[WF] The identifier $a$ denotes an activity $act = \rho(a) \in Activities$.
 </li>
-<li>The event $evt$ is involved in $act$, that is, such that $(evt,act) \in EventActivities$.
+<li>The event $evt$ is involved in $act$, that is, $(evt,act) \in EventActivities$.
 </li>
-<li>The type of $evt$ is $generation$, i.e. $type(evt) = generation$
+<li>The type of $evt$ is $generation$, i.e. $type(evt) = generation$.
 </li>
-<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$
+<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$.
 </li>
 <li>The event $evt$ generated $ent$, i.e. $(evt,ent) \in Generated$.
 </li>
-<li>The attribute values match: $match(W,evt,attrs)$
+<li>The attribute values match: $match(W,evt,attrs)$.
 </li>
 </ol>
 </div>
@@ -1749,21 +1782,21 @@ activity $id$.
 <div class="formalism">
   <p>$W,\rho \models used(id,a,e,t,attrs)$ holds if and only if:</p>
 </li>
-<li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$
+<li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$.
 </li>
-<li>[WF] The identifier $a$ denotes an activity $act = \rho(id) \in Activities$
+<li>[WF] The identifier $a$ denotes an activity $act = \rho(id) \in Activities$.
 </li>
-<li>[WF] The identifier $e$ denotes an entity $ent = \rho(e) \in Entities$
+<li>[WF] The identifier $e$ denotes an entity $ent = \rho(e) \in Entities$.
 </li>
 <li>The event $evt$ is part of $act$, i.e. $(evt,act) \in EventActivities$.
 </li>
 <li>The type of $evt$ is $use$, i.e., $type(evt) = use$.
 </li>
-<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$
+<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$.
 </li>
 <li>The event $evt$ used $obj$, i.e. $(evt,ent) \in Used$.
 </li>
-<li>The attribute values match: $match(W,evt,attrs)$
+<li>The attribute values match: $match(W,evt,attrs)$.
 </li></ol></div>
 
 </section>
@@ -1775,21 +1808,21 @@ activity $id$.
 <div class="formalism"> <p>An invaliation formula $W,\rho \models
   wasInvalidatedBy(id,e,a,t,attrs)$ holds  if and only if:</p>
 <ol>
-<li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$
+<li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$.
 </li>
-<li>[WF] The identifier $e$ denotes an entity $ent = \rho(e) \in Entities$
+<li>[WF] The identifier $e$ denotes an entity $ent = \rho(e) \in Entities$.
 </li>
 <li>[WF] The identifier $a$ denotes an activity $act = \rho(a) \in Activities$.
 </li>
 <li>The event $evt$ is involved in $act$, that is, $(evt,act) \in EventActivities$.
 </li>
-<li>The type of $evt$ is $invalidation$, i.e. $type(evt) = invalidation$
+<li>The type of $evt$ is $invalidation$, i.e. $type(evt) = invalidation$.
 </li>
-<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$
+<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$.
 </li>
 <li>The event $evt$ invalidated $ent$, i.e. $(evt,ent) \in Invalidated$.
 </li>
-<li>The attribute values match: $match(W,evt,attrs)$
+<li>The attribute values match: $match(W,evt,attrs)$.
 </li></ol></div>
 </section>
 
@@ -1823,19 +1856,22 @@ activity $id$.
 <div class="formalism">
   <p>$W,\rho \models wasStartedBy(id,a_2,e,a_1,attrs)$ holds if and only if:</p>
 <ol>
-<li>[WF] $id$ denotes an event $evt = \rho(id) \in Events$
+<li>[WF] $id$ denotes an event $evt = \rho(id) \in Events$.
 </li>
-<li>[WF] $a_2$ denotes an activity $act_2 = \rho(a_2)$
+<li>[WF] $a_2$ denotes an activity $act_2 = \rho(a_2) \in Activities$.
 </li>
-<li>[WF] $e$ denotes an entity $ent = \rho(e)$
+<li>[WF] $e$ denotes an entity $ent = \rho(e) \in Entities$.
 </li>
-<li>[WF] $a_1$ denotes an activity $act_1 = \rho(a_1)$
+<li>[WF] $a_1$ denotes an activity $act_1 = \rho(a_1) \in Activities$.
 </li>
 <li>The event $evt$ has type $start$, i.e. $type(evt) = start$.
 </li>
-<li>The event happened at the start of $act_2$, that is, $(act_2,evt) \in ActivitiesEvents$, and $min(lifetime(act_2)) = time(evt)$.
+<li>The event happened at the start of $act_2$, that is, $(evt,act_2)
+  \in EventsActivities$, and $min(lifetime(act_2)) = time(evt)$.
 </li>
-<li>The event happened during $act_1$, that is, $(act_1,evt) \in ActivitiesEvents$.
+<li>TODO: The entity $e$ was generated by $act_1$ and started $act_2$.
+<li>The event happened during $act_1$, that is, $(evt,act_1)
+  \in EventsActivities$.
 </li>
 <li>The attributes match: $match(W,evt,attrs)$.
 </li></ol></div>
@@ -1851,13 +1887,16 @@ activity $id$.
   if:</p>
   
 <ol>
-  <li>[WF] $id$ denotes an event $evt = \rho(id) \in Events$</li>
-<li> [WF] $a_2$ denotes an activity $act_2 = \rho(a_2)$</li>
-<li> [WF] $e$ denotes an entity $ent = \rho(e)$</li>
-<li>[WF] $a_1$ denotes an activity $act_1 = \rho(a_1)$</li>
+  <li>[WF] $id$ denotes an event $evt = \rho(id) \in Events$.</li>
+<li> [WF] $a_2$ denotes an activity $act_2 = \rho(a_2)\in Activities$.</li>
+<li> [WF] $e$ denotes an entity $ent = \rho(e)\in Entities$.</li>
+<li>[WF] $a_1$ denotes an activity $act_1 = \rho(a_1)\in Activities$.</li>
 <li>The event $evt$ has type $end$, i.e. $type(evt) = end$.</li>
-<li>The event happened at the end of $act_2$, that is, $(act_2,evt) \in ActivitiesEvents$, and $max(lifetime(act_2)) = time(evt)$.</li>
-<li>The event happened during $act_1$, that is, $(act_1,evt) \in ActivitiesEvents$.</li>
+<li>The event happened at the end of $act_2$, that is, $(evt,act_2)
+  \in EventsActivities$, and $max(lifetime(act_2)) = time(evt)$.</li>
+  <li>TODO: The entity $e$ was generated by $act_1$ and ended $act_2$.</li>
+
+<li>The event happened during $act_1$, that is, $(evt,act_1) \in EventActivities.</li>
 <li>The attributes match: $match(W,evt,attrs)$.</li>
 </ol>
 </div>
@@ -1875,13 +1914,13 @@ An attribution formula $wasAttributedTo(id,e,ag,attrs)$ is interpreted as follow
   holds if and only if:
   </p>
 <ol>
-<li>[WF] $id$ denotes an association $assoc = \rho(id) \in Associations$
+<li>[WF] $id$ denotes an association $assoc = \rho(id) \in Associations$.
 </li>
-<li>[WF] $e$ denotes an entity $ent = \rho(e)$
+<li>[WF] $e$ denotes an entity $ent = \rho(e) \in Entities$.
 </li>
-<li>[WF] $ag$ denotes an agent $agent = \rho(ag)$
+<li>[WF] $ag$ denotes an agent $agent = \rho(ag) \in Agents$.
 </li>
-<li>The entity was attributed to the agent, i.e. $(assoc,ent,agent) \in AttributedTo$
+<li>The entity was attributed to the agent, i.e. $(assoc,ent,agent) \in AttributedTo$.
 </li>
 <li>The attributes match: $match(W,evt,attrs)$.
 </li></ol>
@@ -1907,9 +1946,9 @@ An attribution formula $wasAttributedTo(id,e,ag,attrs)$ is interpreted as follow
 <ol>
 <li>[WF] $id$ denotes an association $deleg=\rho(id) \in Delegations$.
 </li>
-<li>[WF] $a$ denotes an activity $act=\rho(a) \in Activities$ is an activity.
+<li>[WF] $a$ denotes an activity $act=\rho(a) \in Activities$.
 </li>
-<li>[WF] $ag_1,ag_2$ denote agents $agent_1=\rho(ag_1), agent_2=\rho(ag_2) \in Agents$ are agents.
+<li>[WF] $ag_1,ag_2$ denote agents $agent_1=\rho(ag_1), agent_2=\rho(ag_2) \in Agents$.
 </li>
 <li>The agent $agent_2$ acts for the agent $agent_1$ with respect to the activity $act$, i.e. $(deleg,agent_2,agent_1,act) \in ActsFor$.
 </li>
@@ -1930,17 +1969,18 @@ An attribution formula $wasAttributedTo(id,e,ag,attrs)$ is interpreted as follow
 <div class="formalism">
   <p>$W,\rho \models wasDerivedFrom(id,e_2,e_1,act,g,u,attrs)$ holds if and only if:</p>
 <ol>
-<li>[WF] $id$ denotes a derivation $deriv = \rho(id) \in Derivations$
+<li>[WF] $id$ denotes a derivation $deriv = \rho(id) \in Derivations$.
 </li>
-<li>[WF] $e_1,e_2$ denote entities $ent_1 = \rho(e_1), ent_2=\rho(e_2)  \in Entities$ 
+<li>[WF] $e_1,e_2$ denote entities $ent_1 = \rho(e_1), ent_2=\rho(e_2)  \in Entities$ .
 </li>
-<li>[WF] $a$ denotes an activity $act = \rho(a) \in Activities$
+<li>[WF] $a$ denotes an activity $act = \rho(a) \in Activities$.
 </li>
-<li>[WF] $g$ denotes a generation event $gen = \rho(g) \in Events$ and $type(\rho(g)) = generation$
+<li>[WF] $g$ denotes a generation event $gen = \rho(g) \in Events$ and $type(\rho(g)) = generation$.
 </li>
-<li>[WF] $u$ denotes a use event $\rho(u) \in Events$ and $type(\rho(u)) = use$
+<li>[WF] $u$ denotes a use event $\rho(u) \in Events$ and $type(\rho(u)) = use$.
 </li>
-<li>The derivation denotes a valid one-step derivation $derivedFrom(deriv) = \rho(e_2) \cdot \rho(g) \cdot \rho(act) \cdot \rho(u) \cdot \rho(e_1)$
+<li>The derivation denotes a one-step derivation $derivedFrom(deriv) =
+ent_2 \cdot gen \cdot act \cdot use \cdot ent_1$.
 </li>
 <li>The attribute values match: $match(W,deriv,attrs)$.</li>
 </ol>
@@ -1978,6 +2018,12 @@ An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,at
 
 <p>The $specializationOf(e_1,e_2)$ relation indicates when one entity formula presents more specific aspects of another.  
 </p>
+  <div class="note">
+    <p>TODO: The content of this definition may be moved into the
+    structure W via an irreflexive/transitive specialization relation, since by
+    itself this definition is not transitive.</p>
+    </div>
+    
 <div class="formalism">  <p>
   $W,\rho \models specializationOf(e_1,e_2)$ holds if and only if:</p>
 <ol>
@@ -1988,12 +2034,16 @@ An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,at
 </li>
 <li>The two Entities refer to the same Thing, that is, $thingOf(ent_1) = thingOf(ent_2)$.
 </li>
-<li>The lifetime of $obj_1$ is contained in that of $ent_2$,i.e. $lifetime(ent_1) \subseteq lifetime(ent_2)$.
+<li>The lifetime of $obj_1$ is contained in that of $ent_2$, i.e. $lifetime(ent_1) \subseteq lifetime(ent_2)$.
 </li>
-<li>For each attribute such that $value(obj_2,a) \neq \bot$ we have $value(obj_1,attr) = value(obj_2,attr)$.
+<li>For each attribute $attr$ we have $value(obj_1,attr) \supseteq value(obj_2,attr)$.
 </li></ol></div>
 
-<p>The second criterion says that the two Entities present aspects of the same Thing. Note that the third criterion allows $obj_1$ and $obj_2$ to have the same lifetime (or that of $obj_2$ can be larger).  The last criterion allows $obj_1$ to have more defined attributes than $obj_2$, but they must agree on the attributes defined by $obj_2$.
+<p>The second criterion says that the two Entities present aspects of
+the same Thing. Note that the third criterion allows $obj_1$ and
+$obj_2$ to have the same lifetime (or that of $obj_2$ can be larger).
+The last criterion allows $obj_1$ to have more defined attributes than
+$obj_2$, but they must include the attributes defined by $obj_2$.
 </p>
 
 </section>
@@ -2062,18 +2112,18 @@ collection   structure of entities/things.</p>
   <section>
   <h4>Precedes and Strictly Precedes</h4>
   <p>The precedes relation $x \preceq y$ holds between two events, one taking
-  place before (or simultaneouslt with) another.  Since the
+  place before (or simultaneously with) another.  Since the
   reference semantics assumes that times are linearly ordered and
   event times are 
   mapped to a single time line, this amounts to
   comparing the event times.  The semantics of strictly precedes ($x
-  \prec y$ is similar, only $x$ must take place strictly before $y$.</p>
+  \prec y$ is similar, only $x$ must take place strictly before $y$).</p>
   <div class="formalism" id="precedes">
     <ol>
       <li>$W,\rho \models x \preceq y$ holds if and only if
-      $time(\rho(x)) \leq time(\rho(y))$.</li>
+      $\rho(x),\rho(y) \in Events$ and $time(\rho(x)) \leq time(\rho(y))$.</li>
       <li>$W,\rho \models x \prec y$ holds if and only if
-      $time(\rho(x)) < time(\rho(y))$.</li>
+       $\rho(x),\rho(y) \in Events$ and $time(\rho(x)) < time(\rho(y))$.</li>
     </ol>
   </div>
   </section>
@@ -2101,9 +2151,9 @@ collection   structure of entities/things.</p>
     <ol><li>$W,\rho\models typeOf(e,entity)$ holds if and only if
       $\rho(e) \in Entities$.</li>
       <li>$W,\rho\models typeOf(a,activity)$ holds if and only if
-      $\rho(a) \in Activities.</li>
-      <li>$W,\rho\models typeOf(ag,activity)$ holds if and only if
-      $\rho(ag) \in Agents.</li>
+      $\rho(a) \in Activities$.</li>
+      <li>$W,\rho\models typeOf(ag,agent)$ holds if and only if
+      $\rho(ag) \in Agents$.</li>
       <li>$W,\rho\models typeOf(c,prov:Collection)$ holds if and only if
       TODO.</li>
       <li>$W,\rho\models typeOf(c,prov:EmptyCollection)$ holds if and only if
@@ -2308,7 +2358,7 @@ alternateOf(e_1,e_3)
   <p> Suppose $ent_1 = rho(e_1)$ and $ent_2 = \rho(e_2)$ and $ent_3 = \rho(e_3)$.  Then  by
   assumption $ent_1$, $ent_2$, and $ent_3$ are in $Entities$ and
   $thingOf(e_1) = thingOf(e_2)$ and $thingOf(e_2) = thingOf(e_3)$, so
-  $thingOf(e_1) = thingOf(e_3), as required to conclude $W,\rho
+  $thingOf(e_1) = thingOf(e_3)$, as required to conclude $W,\rho
   \models alternateOf(e_2,e_1)$.</p>
   </div>
 <div class="inference" number="18" id="alternate-symmetric">$\begin{array}[t]{l}
@@ -2338,10 +2388,11 @@ specializationOf(e_1,e_3)
   <p> Suppose the conditions for specialization hold of $ent_1$ and
   $ent_2$ and for $ent_2$ and $ent_3$, where $ent_1 = \rho(e_1)$ and $ent_2 = \rho(e_2)$ and $ent_3 =
   \rho(e_3)$. Then $lifetime(e_1) \subseteq lifetime(e_2) \subseteq
-  lifetime(e_3)$.  Moreover, suppose $value(obj_3) \neq \bot$. Then
-  $value(obj_2,attr) = value(obj_3,attr) \neq \bot$, and similarly
-  $value(obj_1,attr) = value(obj_2,attr) = value(obj_1,attr)$.  (TODO:
-  How do we know $e_3 \neq e_1$?)
+  lifetime(e_3)$.  Moreover, 
+  $value(obj_2,attr) \supseteq value(obj_3,attr)$, and similarly
+  $value(obj_1,attr)\supseteq value(obj_2,attr)$ so $value(obj_1,attr)
+  \supseteq value(obj_3,attr)$.  (TODO:
+  How do we know $e_3 \neq e_1$?  Need strict ordering on entities in semantics.)
 </p>
 </div>
 
@@ -2371,8 +2422,8 @@ entity(e_2,attrs)
 <div class="proof">
   <p> Suppose $ent_1 = \rho(e_1)$ and $ent_2 = \rho(e_2)$.  Suppose
   $(att,v)$ is an attribute-value pair in $attrs$.  Since
-  $entity(e_1,attrs)$ holds, we know that $value(ent_1,att) = v \neq
-  \bot$.  Thus $value(ent_2,att) = value(ent_1,att) = v$ also.  Since
+  $entity(e_1,attrs)$ holds, we know that $v \in value(ent_1,att)$.
+  Thus $v \in value(ent_2,att)$ since $value(ent_2,att) \supseteq value(ent_1,att)$.  Since
   this is the case for all attribute-value pairs in $attrs$, and since
   $e_2$ obviously denotes an entity, we can conclude $W,\rho \models entity(e,attrs$).
   </p>
@@ -2383,8 +2434,49 @@ entity(e_2,attrs)
 <section>
 <h3>Uniqueness constraints</h3>
 
-<div class="constraint" number="22" id="key-object"><ol><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $entity(id,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $activity(id,t_1,t_2,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $agent(id,attrs)$ statement.</li></ol></div>
-<div class="constraint" number="23" id="key-properties"><ol><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasGeneratedBy(id,e,a,t,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $used(id,a,e,t,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasInformedBy(id,a_2,a_1,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasStartedBy(id,a_2,e,a_1,t,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasEndedBy(id,a_2,e,a_1,t,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasInvalidatedBy(id,e,a,t,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasDerivedFrom(id,e_2,e_1,a,g_2,u_1,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasAttributedTo(id,e,ag,attr)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasAssociatedWith(id,a,ag,pl,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $actedOnBehalfOf(id,ag_2,ag_1,a,attrs)$ statement.</li><li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $wasInfluencedBy(id,o2,o1,attrs)$ statement.</li></ol></div>
+<div class="constraint" number="22" id="key-object">
+  <ol><li>The
+  identifier field $id$ is a <span class="conditional">KEY</span> for
+  the $entity(id,attrs)$ statement.</li>
+  <li>The identifier field $id$
+  is a <span class="conditional">KEY</span> for the
+  $activity(id,t_1,t_2,attrs)$ statement.</li>
+  <li>The identifier field $id$ is a <span class="conditional">KEY</span> for the $agent(id,attrs)$ statement.</li></ol></div>
+<div class="constraint" number="23" id="key-properties">
+  <ol><li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasGeneratedBy(id,e,a,t,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the $used(id,a,e,t,attrs)$
+    statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasInformedBy(id,a_2,a_1,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasStartedBy(id,a_2,e,a_1,t,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasEndedBy(id,a_2,e,a_1,t,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasInvalidatedBy(id,e,a,t,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasDerivedFrom(id,e_2,e_1,a,g_2,u_1,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasAttributedTo(id,e,ag,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasAssociatedWith(id,a,ag,pl,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $actedOnBehalfOf(id,ag_2,ag_1,a,attrs)$ statement.</li>
+    <li>The identifier field $id$ is a <span
+    class="conditional">KEY</span> for the
+    $wasInfluencedBy(id,o2,o1,attrs)$ statement.</li></ol>
+  </div>
 <div class="constraint" number="24" id="unique-generation">$\begin{array}[t]{l}
 \forall gen_1,gen_2,e,a,t_1,t_2,attrs_1,attrs_2.~
 \\
@@ -2541,7 +2633,8 @@ gen_1 \preceq gen_2
 \quad\Rightarrow
 inv_1 \preceq inv_2
 \end{array}$</div>
-<div class="constraint" number="41" id="derivation-usage-generation-ordering"><p>In this constraint$a$,$gen_2$, or $use_1$ must not be placeholders -.</p>$\begin{array}[t]{l}
+<div class="constraint" number="41"
+  id="derivation-usage-generation-ordering"><p>In this constraint, $a$,$gen_2$, or $use_1$ must not be placeholders -.</p>$\begin{array}[t]{l}
 \forall d,e_1,e_2,a,gen_2,use_1,attrs.~
 \\
 \qquad notNull(a) \wedge notNull(gen_2) \wedge notNull(use_1) \wedge wasDerivedFrom(d,e_2,e_1,a,gen_2,use_1,attrs)
@@ -2797,11 +2890,16 @@ typeOf(c,prov:Collection) \wedge typeOf(e,entity)
 \end{array}$</li><li>$\begin{array}[t]{l}
 \forall c.~
 \\
-\qquad entity(c,.(prov:type = prov:emptyCollection,[]))
+\qquad entity(c,[prov:type = prov:emptyCollection]))
 \\
 \quad\Rightarrow
 typeOf(c,entity) \wedge typeOf(c,prov:Collection) \wedge typeOf(c,prov:EmptyCollection)
 \end{array}$</li></ol></div>
+<div class="proof">
+  <p>Each typing constraint follows immediately from well-formedness
+  criteria marked [WF] in the corresponding semantics for formulas.
+  </p> 
+  </div>
 </section>
 
 <section>
@@ -2829,6 +2927,11 @@ False
 \quad\Rightarrow
 False
 \end{array}$</li></ol></div>
+<div class="proof">
+  <p>Each part follows from the fact that the semantics of
+  $wasDerivedFrom$ only allows formulas to hold when either all three
+  of $a,g,u$ are $-$ (denoting $\bot$) or none of them are.</p>
+  </div>
 <div class="constraint" number="52" id="impossible-specialization-reflexive">$\begin{array}[t]{l}
 \forall e.~
 \\
@@ -2837,6 +2940,12 @@ False
 \quad\Rightarrow
 False
 \end{array}$</div>
+<div class="proof">
+  <p>This follows from the fact that in the semantics of
+  $specializationOf$, the two entities denoted by the first and second
+  arguments are required to be distinct.
+  </p>
+  </div>
 <div class="constraint" number="53" id="impossible-property-overlap"><p>For each $r$  and  $s \in \{ used, wasGeneratedBy, wasInvalidatedBy, wasStartedBy, wasEndedBy, wasInformedBy, wasAttributedTo, wasAssociatedWith, actedOnBehalfOf\}$ such that $r$  and  $s$ are different relation names, the following constraint holds:</p>$\begin{array}[t]{l}
 \forall id,a_1,\ldots,a_m,b_1,\ldots,b_n.~
 \\
@@ -2845,6 +2954,11 @@ False
 \quad\Rightarrow
 False
 \end{array}$</div>
+<div class="proof">
+  <p>This follows from the assumption that the different classes of
+  interactions are disjoint sets, characterized by their types.
+  </p>
+  </div>
 <div class="constraint" number="54" id="impossible-object-property-overlap"><p>For each $p \in \{entity,activity,agent\}$  and each $r \in \{ used, wasGeneratedBy, wasInvalidatedBy, wasStartedBy, wasEndedBy, wasInformedBy, wasAttributedTo, wasAssociatedWith, actedOnBehalfOf\}$, the following constraint holds:</p>$\begin{array}[t]{l}
 \forall id,a_1,\ldots,a_m,b_1,\ldots,b_n.~
 \\
@@ -2853,6 +2967,11 @@ False
 \quad\Rightarrow
 False
 \end{array}$</div>
+<div class="proof">
+  <p>This follows from the assumption that interactions are distinct
+  from other objects (entities, activities or agents).
+  </p>
+  </div>
 <div class="constraint" number="55" id="entity-activity-disjoint">$\begin{array}[t]{l}
 \forall id.~
 \\
@@ -2861,6 +2980,10 @@ False
 \quad\Rightarrow
 False
 \end{array}$</div>
+<div class="proof">
+  <p>This follows from the assumption that entities and activities are disjoint.
+  </p>
+  </div>
 <div class="constraint" number="56" id="membership-empty-collection">$\begin{array}[t]{l}
 \forall c,e.~
 \\
@@ -2903,7 +3026,7 @@ This implies the following:
   fail on $I$ and $W \models I'$.</p>
 <p>
   For part 3, the arguments are as
-  in the previous section for each constraints. </p>
+  in the previous section for each constraint. </p>
   <p>Finally, for part 4,
   suppose $W \models I$.  Then $W \models I'$ where $I'$ is the normal
   form of $I$ by part 2.  By part 3, $I'$ satisfies all of the
@@ -2918,7 +3041,7 @@ This implies the following:
       <h2>Acknowledgements</h2> 
       <p> 
 
-This  document has been produced by the PROV Working Group, and its contents reflect extensive discussion within the Working Group as a whole. The editors extend special thanks to Ivan Herman (W3C/ERCIM), Paul Groth, Tim Lebo, Simon Miles, Stian Soiland-Reyes,  for their thorough reviews.
+This  document has been produced by the PROV Working Group, and its contents reflect extensive discussion within the Working Group as a whole.
       </p>
 <p>Thanks also to Robin Berjon for the ReSPec.js specification writing
 tool and to MathJax for their LaTeX-to-HTML conversion tools, both of
