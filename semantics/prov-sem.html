@@ -70,7 +70,7 @@
     background: #fff;
 }
 
-.formalism {
+.semantics {
     padding:    1em;
     margin: 1em 0em 0em;
     border: 1px solid #0f0;
@@ -96,7 +96,7 @@
 .proof {
     padding:    1em;
     margin: 1em 0em 0em;
-    border: 1px solid #888;
+    border: 1px dotted #888;
     background: #FFFFFF;
 }
 .proof::before {
@@ -110,7 +110,13 @@
     padding:    3px 1em;
 }
 
-
+.proof::after {
+    content:    "QED";
+    display:    block;
+    text-align: right;
+    font-weight:    bold;
+    padding:    3px 1em;
+}
 
 /* .inference[id]::before { */
 /*     content:    "Inference: " attr(id); */
@@ -614,7 +620,7 @@ MathJax.Hub.Config({
 
       function updateRules() {
         var count=1;
-        $('.constraint,.definition,.inference,.formalism,.component,.theorem').each(function(index) {
+        $('.constraint,.definition,.inference,.semantics,.component,.theorem').each(function(index) {
 
           var myid=$(this).attr('id');
           var mycount=$(this).attr('number');
@@ -1255,9 +1261,7 @@ $P(Value)$, that is, the set of sets of values.
 </p>
 <p>Each parameter is either an identifier, a constant (e.g. a time or
   other literal value in an attribute list), or a null symbol "-".
-  Time parameters ($st,et$ in $activity$, and $t$ in generation,
-  usage, invalidation, start and end) are always constant time
-  literals.  Placeholder symbols $-$ can only appear in the specified arguments
+  Placeholder symbols $-$ can only appear in the specified arguments
   $pl$ in $wasAssociatedWith$ and $a,g,u$ in $wasDerivedFrom$, as shown in the grammar below.
 </p>
 $$
@@ -1384,7 +1388,7 @@ our point of view is that we know how to map the $Thing$ to its time interval an
 
 
 <p>The identity of a Thing is not observable through its attributes or
-lifetime, so it is possible for two different Things to be indistinguishable by their
+lifetime, so it is possible for two different $Things$ to be indistinguishable by their
 attribute values and lifetime.  That is, if the set of $Things = \{T_0,T_1\}$ and the attributes are
 specified as $value(T_0,a,t) = value(T_1,a,t)$ for each $t\in
 Times$ and $a \in Attributes$, this does not imply that $T_0 = T_1$.
@@ -1731,7 +1735,7 @@ We define notation $W,\rho \models \phi$ which means that $\phi$ is
  the standard definition of the semantics of the other formulas:
 </p>
 
-<div class="formalism" id="first-order-logic">
+<div class="semantics" id="first-order-logic-semantics">
 <ol>
   <li>$W,\rho \models True$ always holds.</li>
   <li>$W,\rho \models False$ never holds.</li>
@@ -1794,7 +1798,7 @@ This is sometimes abbreviated as: $match(W,obj,attrs)$.
 </p>
 <p>Entity formulas $entity(id,attrs)$ can be interpreted as follows:
 </p>
-<div class="formalism">
+<div class="semantics" id="entity-semantics">
  <p>$W,\rho \models entity(id,attrs)$ holds if and only if:</p>
 <ol>
 <li>[WF] $id$ denotes an entity $ent = \rho(id) \in Entities$
@@ -1832,15 +1836,15 @@ where $id$ is a identifier referring to the activity, $st$ is a start
 time and $et$ is an end time, and $attrs$ are the attributes of
 activity $id$.
 </p>
-<div class="formalism">
+<div class="semantics" id="activity-semantics">
   <p>$W,\rho \models activity(id,st,et,attrs)$
   holds if and only if:</p>
 <ol>
 <li>[WF] The identifier $id$ maps to an activity $act = \rho(id) \in Activities$
 </li>
-<li>$st$ is the activity's start time, that is: $min(lifetime(id)) = st$
+<li>$\rho(st) \in Times$ is the activity's start time, that is: $min(lifetime(id)) = \rho(st)$
 </li>
-<li>$et$ is the activity's end time, that is: $max(lifetime(id)) = et$
+<li>$\rho(et)$ is the activity's end time, that is: $max(lifetime(id)) = \rho(et)$
 </li>
 <li>The attributes match: $match(W,act,attrs)$.
 </li>
@@ -1853,7 +1857,7 @@ activity $id$.
 
 <p>An agent formula is of the form $agent(id,attrs)$ where $id$ denotes the agent and $attrs$ describes additional attributes.
 </p>
-<div class="formalism">
+<div class="semantics" id="agent-semantics">
   <p>$W,\rho \models agent(id,attrs)$ holds if and only if:
   </p>
   <ol>
@@ -1878,7 +1882,7 @@ $wasGeneratedBy(id,e,a,t,attrs)$ where $id$ is an event identifier,
 $e$ is an entity identifier, $a$ is an activity identifier, $attrs$ is
 a set of attribute-value pairs, and $t$ is a time.
 </p>
-<div class="formalism">
+<div class="semantics" id="generation-semantics">
  <p>$W,\rho \models
   wasGeneratedBy(id,e,a,t,attrs)$  holds if and only if:</a>
 <ol>
@@ -1892,7 +1896,7 @@ a set of attribute-value pairs, and $t$ is a time.
 </li>
 <li>The type of $evt$ is $generation$, i.e. $type(evt) = generation$.
 </li>
-<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$.
+<li>The event $evt$ occurred at time $\rho(t) \in Times$, i.e. $time(evt) = \rho(t)$.
 </li>
 <li>The event $evt$ generated $ent$, i.e. $(evt,ent) \in Generated$.
 </li>
@@ -1907,7 +1911,7 @@ a set of attribute-value pairs, and $t$ is a time.
 
 <p>The use formula is of the form $used(id,a,e,t,attrs)$ where $id$ denotes an event, $a$ is an activity identifier, $e$ is an object identifier, $attrs$ is a set of attribute-value pairs, and $t$ is an optional time.
 </p>
-<div class="formalism">
+<div class="semantics" id="usage-semantics">
   <p>$W,\rho \models used(id,a,e,t,attrs)$ holds if and only if:</p>
   <ol>
 </li>
@@ -1921,7 +1925,8 @@ a set of attribute-value pairs, and $t$ is a time.
 </li>
 <li>The type of $evt$ is $use$, i.e., $type(evt) = use$.
 </li>
-<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$.
+<li>The event $evt$ occurred at time $\rho(t) \in Times$,
+i.e. $time(evt) = \rho(t)$.
 </li>
 <li>The event $evt$ used $obj$, i.e. $(evt,ent) \in Used$.
 </li>
@@ -1934,7 +1939,7 @@ a set of attribute-value pairs, and $t$ is a time.
 
 <p>The invalidation formula is of the form $wasInvalidatedBy(id,e,a,t,attrs)$ where $id$ is an event identifier, $e$ is an entity identifier, $a$ is an activity identifier, $attrs$ is a set of attribute-value pairs, and $t$ is an optional time.</p>
 
-<div class="formalism"> <p>An invaliation formula $W,\rho \models
+<div class="semantics" id="invalidation-semantics"> <p>An invalidation formula $W,\rho \models
   wasInvalidatedBy(id,e,a,t,attrs)$ holds  if and only if:</p>
 <ol>
 <li>[WF] The identifier $id$ denotes an event $evt = \rho(id) \in Events$.
@@ -1947,7 +1952,8 @@ a set of attribute-value pairs, and $t$ is a time.
 </li>
 <li>The type of $evt$ is $invalidation$, i.e. $type(evt) = invalidation$.
 </li>
-<li>The event $evt$ occurred at time $t$, i.e. $time(evt) = t$.
+<li>The event $evt$ occurred at time $\rho(t) \in Times$,
+  i.e. $time(evt) = \rho(t)$.
 </li>
 <li>The event $evt$ invalidated $ent$, i.e. $(evt,ent) \in Invalidated$.
 </li>
@@ -1961,7 +1967,7 @@ a set of attribute-value pairs, and $t$ is a time.
 
 <p>An association formula has the form $wasAssociatedWith(id,a,ag,pl,attrs)$.</p>
 
-<div class="formalism"><p>
+<div class="semantics" id="association-plan-semantics"><p>
   $W,\rho \models wasAssociatedWith(id,a,ag,pl,attrs)$ holds if and only if:</p>
 <ol>
 <li>[WF] $assoc$ denotes an association $assoc = \rho(id) \in Associations$.
@@ -1977,7 +1983,7 @@ a set of attribute-value pairs, and $t$ is a time.
 <li>The attributes match: $match(W,assoc,attrs)$.
 </li></ol></div>
 
-<div class="formalism"><p>
+<div class="semantics" id="assocation-semantics"><p>
   $W,\rho \models wasAssociatedWith(id,a,ag,-,attrs)$ holds if and only if:</p>
 <ol>
 <li>[WF] $assoc$ denotes an association $assoc = \rho(id) \in Associations$.
@@ -1996,7 +2002,7 @@ a set of attribute-value pairs, and $t$ is a time.
 
 <p>A start formula $wasStartedBy(id,a_2,e,a_1,t,attrs)$ is interpreted as follows:</p>
 
-<div class="formalism">
+<div class="semantics" id="start-semantics">
   <p>$W,\rho \models wasStartedBy(id,a_2,e,a_1,t,attrs)$ holds if and only if:</p>
 <ol>
 <li>[WF] $id$ denotes an event $evt = \rho(id) \in Events$.
@@ -2010,7 +2016,7 @@ a set of attribute-value pairs, and $t$ is a time.
 <li>The event $evt$ has type $start$, i.e. $type(evt) = start$.
 </li>
 <li>The event happened at the start of $act_2$, that is, $(evt,act_2)
-  \in EventsActivities$, and $t = min(lifetime(act_2)) = time(evt)$.
+  \in EventsActivities$, and $\rho(t) = min(lifetime(act_2)) = time(evt)$.
 </li>
 <li>TODO: The entity $e$ was generated by $act_1$ and started $act_2$.
 <li>The event happened during $act_1$, that is, $(evt,act_1)
@@ -2024,7 +2030,7 @@ a set of attribute-value pairs, and $t$ is a time.
 
 <p>An activity end formula $wasEndedBy(id,a_2,e,a_1,t,attrs)$ is interpreted as follows:</p>
 
-<div class="formalism">
+<div class="semantics" id="end-semantics">
 <p>
   $W,\rho \models wasEndedBy(id,a_2,e,a_1,t,attrs)$ holds if and only
   if:</p>
@@ -2036,7 +2042,7 @@ a set of attribute-value pairs, and $t$ is a time.
 <li>[WF] $a_1$ denotes an activity $act_1 = \rho(a_1)\in Activities$.</li>
 <li>The event $evt$ has type $end$, i.e. $type(evt) = end$.</li>
 <li>The event happened at the end of $act_2$, that is, $(evt,act_2)
-  \in EventsActivities$, and $t = max(lifetime(act_2)) = time(evt)$.</li>
+  \in EventsActivities$, and $\rho(t) = max(lifetime(act_2)) = time(evt)$.</li>
   <li>TODO: The entity $e$ was generated by $act_1$ and ended $act_2$.</li>
 
 <li>The event happened during $act_1$, that is, $(evt,act_1) \in EventActivity.</li>
@@ -2051,7 +2057,7 @@ a set of attribute-value pairs, and $t$ is a time.
 <p>
 An attribution formula $wasAttributedTo(id,e,ag,attrs)$ is interpreted as follows:
 </p>
-<div class="formalism">
+<div class="semantics" id="attribution-semantics">
   <p>
   $W,\rho \models wasAttributedTo(id,e,ag,attrs)$
   holds if and only if:
@@ -2084,11 +2090,11 @@ An attribution formula $wasAttributedTo(id,e,ag,attrs)$ is interpreted as follow
 
 <section>
 
-<h5> Responsibility </h5>
+<h5> Delegation </h5>
 
 <p>The $actedOnBehalfOf(id,ag_2,ag_1,act,attrs)$ relation is interpreted using the $ActsFor$ relation as follows:</p>
 
-<div class="formalism">
+<div class="semantics" id="delegation-semantics">
   <p>
   $W,\rho \models actedOnBehalfOf(id,ag_2,ag_1,act,attrs)$ holds if and only if:</p>
 <ol>
@@ -2124,7 +2130,7 @@ Derivation formulas can be of one of two forms:</p>
 
 <p>A precise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,a,g,u,attrs)$.
 </p>
-<div class="formalism">
+<div class="semantics" id="derivation-precise-semantics">
   <p>$W,\rho \models wasDerivedFrom(id,e_2,e_1,act,g,u,attrs)$ holds if and only if:</p>
 <ol>
 <li>[WF] $id$ denotes a derivation $deriv = \rho(id) \in Derivations$.
@@ -2150,7 +2156,7 @@ ent_2 \cdot gen \cdot act \cdot use \cdot ent_1$.
 <p>
 An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,attrs)$.</p>
 
-<div class="formalism">
+<div class="semantics" id="derivation-imprecise-semantics">
   <p>$W,\rho \models wasDerivedFrom(id,e_2,e_1,-,-,-,attrs)$ holds if and only if:</p>
 <ol>
 <li>[WF] $id$ denotes a derivation $deriv = \rho(id) \in Derivations$
@@ -2182,7 +2188,7 @@ An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,at
     itself this definition is not transitive.</p>
     </div>
     
-<div class="formalism">  <p>
+<div class="semantics" id="specialization-semantics">  <p>
   $W,\rho \models specializationOf(e_1,e_2)$ holds if and only if:</p>
 <ol>
 <li>[WF] Both $e_1$ and $e_2$ are entity identifiers, denoting
@@ -2211,7 +2217,7 @@ $ent_2$, but they must include the attributes defined by $ent_2$.
 
 <p>The $alternateOf$ relation indicates when two entity formulas present (possibly different) aspects of the same thing.  The two entities may or may not overlap in time.
 </p>
-<div class="formalism">
+<div class="semantics" id="alternate-semantics">
   <p>
   $W,\rho \models alternateOf(e_1,e_2)$ holds if and only if:</p>
 <ol>
@@ -2231,7 +2237,7 @@ $ent_2$, but they must include the attributes defined by $ent_2$.
 
 <p>The $hadMember$ relation relates a collection to an element of the collection.
 </p>
-<div class="formalism">
+<div class="semantics" id="membership-semantics">
   <p>
   $W,\rho \models hadMember(c,e)$ holds if and only if:</p>
 <ol>
@@ -2262,7 +2268,7 @@ collection   structure of entities/things.</p>
   <h4>Equals</h4>
   <p>As usual, an equality formula means that two expressions denote
   the same value.  Identifiers always denote $Objects$.</p>
-  <div class="formalism" id="equality">
+  <div class="semantics" id="equals-semantics">
     <p>$W,\rho \models x = y$ holds if and only if $\rho(x) =
     \rho(y)$.</p>
   </div>
@@ -2276,7 +2282,7 @@ naive semantics assumes that times are linearly ordered and
   mapped to a single time line, this amounts to
   comparing the event times.  The semantics of strictly precedes ($x
   \prec y$ is similar, only $x$ must take place strictly before $y$).</p>
-  <div class="formalism" id="precedes">
+  <div class="semantics" id="precedes-semantics">
     <ol>
       <li>$W,\rho \models x \preceq y$ holds if and only if
       $\rho(x),\rho(y) \in Events$ and $time(\rho(x)) \leq time(\rho(y))$.</li>
@@ -2308,12 +2314,14 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
   <p>The $notNull(x)$ formula is used to specify that a value may not
   be the null value $\bot$.  The symbol $-$ always denotes the null
   value (i.e. $\rho(-) = \bot$).
-  <div class="formalism" id="notNull">
+  <div class="semantics" id="notNull-semantics">
     <p>$W,\rho\models notNull(e)$ holds if and only if $e \neq
   \bot$.
       </p>
   </div> 
-  
+
+  <div class="note">
+    This can be defined as $\neg (x=\bot)$.
   </section>
   
   <section>
@@ -2322,7 +2330,7 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
   <p>The typing formula $typeOf(x,t)$ constrains the type of the value of
   $x$.  </p>
 
-  <div class="formalism" id="typeOf">
+  <div class="semantics" id="typeOf-semantics">
     <ol><li>$W,\rho\models typeOf(e,entity)$ holds if and only if
       $\rho(e) \in Entities$.</li>
       <li>$W,\rho\models typeOf(a,activity)$ holds if and only if
