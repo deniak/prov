@@ -1088,11 +1088,13 @@ consensus view of the semantics of PROV, using tools from mathematical
 logic, principally model theory (though our use of these tools is lightweight).  This information may be useful to users for understanding the
 intent behind certain features of PROV, to researchers investigating
 richer forms of reasoning over provenance, or to future efforts
-building upon PROV.  It is intended as an exploration of a <b>reference</b>
-semantics for PROV, not a definitive specification of the  <b>only</b>
-semantics of PROV.  </p>
+building upon PROV.  It is intended as an exploration of <b>one</b> semantics for PROV, not a definitive specification of the  <b>only</b>
+semantics of PROV.  We intend to provide an intuitive semantics that satisfies all
+of the constraints on valid PROV instances, which ensures that no
+invalid PROV instance has a model.  The current naive semantics, however, is
+not complete in the sense that some valid PROV instances lack models.</p>
 <div class="note">
-  <p>Clarify role of the semantics - too defensive?</p>
+  <p>TODO: Revise this to reflect future improvements in the semantics.</p>
   </div>
 
 <p> Although it is a work in progress, the naive semantics has some appealing
@@ -1103,7 +1105,7 @@ followed by constraint checking on the normal form.  This approach was adopted
 to keep the specification closer to implementations, although other
 implementations are possible and allowed.  In addition to providing a
 naive semantics, this document shows that the operational
-presentation of PROV validity checking is sound with respect to
+presentation of PROV validity checking is sound with respect to the
 declarative presentation adopted here.  This could help justify
 alternative approaches to validity checking.</p>
 
@@ -1137,12 +1139,15 @@ alternative approaches to validity checking.</p>
   constraints from PROV-CONSTRAINTS as first-order formulas, and gives
   brief justifications for their soundness.</li>
   <li><a href="#soundness">Section 6</a> summarizes the main result: soundness of
-the theory introduced in section 5 with respect to reference
-  semantics.  Completeness does not hold for the naive semantics</li>
+the theory introduced in section 5 with respect to the naive
+  semantics.  Completeness does not hold for the naive semantics.  The
+  theory is, however, sound and complete with respect to a larger
+  class of <em>syntactic models</em>, which implies that a PROV
+  instance is valid if and only if it has a syntactic model.</li>
 </ul>
 <div class="note">
 <p>TODO: We would like to say something stronger here, such as a
-  completeness result, but this will take more work.</p>
+  completeness result for naive models, but this will take more work.</p>
   </div>
 
 </section>
@@ -1237,8 +1242,14 @@ set of identifiers present in the PROV instance of interest).
 
 <p>We assume a linearly ordered set $(Times,\leq)$ of time instants.  For convenience we assume the order is total or linear order, corresponding to a linear timeline; however, PROV does not assume that time is linear and events could be partially ordered and not necessarily reconciled to a single global clock.  
 </p>
-<div class="note">
-  Discuss implications of restricting attention to a linear order.
+<div class="remark">
+<p>Restricting attention to linearly-ordered times, and imposing this
+  order on events, is a simplifying assumption; it is more restrictive than required to model the
+  constraints. As a result, there are currently some valid PROV
+  instances that do not have naive models.  It is intended that the
+  final version of the semantics will provide a more general class of
+  models such that every valid instance has a model.
+  </p>
   </div>
 
 <p>We also consider a set $Intervals$ of closed intervals of the form $\{t \mid t_1 \leq t \leq t_2\}$.
@@ -1300,22 +1311,35 @@ attrs &::=& [attr_1 = v_1, \ldots,attr_n = v_n]\\
  ty &{::=}& entity \\
 &|& activity\\
 &|& agent\\
-&|& prov:Collection\\
-&|& prov:EmptyCollection
+&|& Collection\\
+&|& EmptyCollection
 \end{array}
 $$
-<div class="note">
-  Remove prefixes from prov:Collection and prov:EmptyCollection?
-  </div>
 
-  <div class="note">
-    Restate that we are not modeling documents/bundles, however eachi
-    instance can be modeled separately.
-    </div>
+<div class="remark">
+  <p>We include the standard PROV collection types ($Collection$ and
+  $EmptyCollection$) and the membership relation $hadMember$; however,
+  we do not model dictionaries or the insertion or deletion relations
+  in the PROV-DICTIONARY [[PROV-DICTIONARY]], since these are not part
+  of the PROV recommendations.  If these features are incorporated
+  into future standards, their semantics (and the soundness of the
+  associated constraints) should be modeled.
+  We omit the $prov$ prefixes from the $Collection$ and
+  $EmptyCollection$ types.
+  </p>
 
-    <div class="note">
-      similar question: can we try to handle mentionOf?
-      </div>
+  <p>As stated in the Introduction, we do not explicitly model
+  bundles or PROV documents; however, each instance can be viewed as
+  a set of formulas and can be modeled separately.  The semantics of
+  the standard features of PROV can be defined without talking about
+  multiple instances; however, the $mentionOf$ relation in
+  PROV-LINKS [[PROV-LINKS]] is intended to support linking across
+  bundles.  Future editions of PROV may incoporate $mentionOf$ or
+  other cross-instance assertions, and this semantics should be
+  generalized in order to provide a rationale for such an
+  extension and to establish the soundness of constaints associated
+  with $memberOf$. </p>
+</div>
 </section>
 
 <section>
@@ -1361,7 +1385,7 @@ to hold in a given structure if each atomic formula in it holds.</p>
 
 <h3> Things </h3> 
 
-<div class="note">TODO: Containment of things / collections? (for hadMember).</div>
+<div class="note">TODO: Add semantic structure for collections and membership.</div>
 <p><em>Things</em>  is a set of things in the situation being modeled.  Each thing has a lifetime during which it exists and attributes whose values can change over time.
 </p>
 <p>To model this, a structure $W$ includes:
@@ -1400,10 +1424,20 @@ Times$ and $a \in Attributes$, this does not imply that $T_0 = T_1$.
 <section>
 <h3> Objects </h3>
 
-<div class="note">
-  TODO: Add text explaining the relationship between Things and
-  Objects.
-</div>
+
+<p>$Things$ are things in the world that have attributes that
+  can change over time.  $Things$ may not have distinguishing features
+  that are readily observable and permanent.  In PROV, we do not talk
+  explicitly about $Things$, but instead we talk about various objects
+  that have discrete, fixed features,  and relationships among these
+  objects. Some objects, called $Entities$, are associated with
+  $Things$, and their fixed attributes need to match those of the
+  associated $Thing$ during their common lifetime.</p>  
+
+<p>In this section, we detail the different subsets $Objects$, and
+give disjointness constraints and associated functions.  Generally, these constraints are necessary to validate
+disjointness constraints from PROV-CONSTRAINTS [[PROV-CONSTRAINTS]].
+</p>
 
 <p>
 An <em>Object</em> is described by a time interval and attributes with
@@ -1431,11 +1465,14 @@ sets of $Objects$ and $Things$ are disjoint; however, certain objects,
 namely entities, are associated with things.
 </p>
 
-<div class="note">
-  Disjointness between object and thing is not necessary but is
+<div class="remark">
+  <p>
+  Disjointness between $Objects$ and $Things$ is not necessary but is
   assumed in order to avoid confusion between the different categories
-  (time-varying vs fixed); nothing changes if we allow them to overlap.
+  (time-varying $Things$ vs fixed $Objects$).
+  </p>
   </div>
+  
 <section>
 <h4> Entities </h4>
 
@@ -1466,15 +1503,31 @@ namely entities, are associated with things.
   there is no other set of values that is simultaneously contained in
   both $\{1\}$ and $\{2\}$.  </p> </div>
 
-<div class="note">
-  Can we give further intuiton for the $value(obj,a) \subseteq
-  value(thingOf(obj),a,t)$ and what it tells us about objects
-  vs. things?
-  </div>
-  
-<div class="note">
-TODO:   Is there a reason why only Entities are assciated with Things,
-  rather than allowing all Objects to be associated with Things?
+
+
+<div class="remark">
+  <p>
+  In the above description of how $Entities$ relate to $Things$, we
+  require  $value(e,a) \subseteq
+  value(thingOf(e),a,t)$ whenever $t \in lifetime(e)$.  Intuitively, this means that if we are
+  talking about a $Thing$ indirectly by describing an $Entity$, then
+  any attributes we ascribe to the $Entity$ must also describe the
+  associated $Thing$ during their common lifetime.  Attributes of both
+  $Entities$ and $Things$ are multi-valued, so there is no
+  inconsistency in saying that an entity has two different values for
+  some attribute.  In some
+  situations, further uniqueness constraints or range constraints
+  could be imposed on attributes, for example by extending the PROV-O
+  ontology.
+  </p>
+  <p>Only $Entities$ are associated with $Things$, and this is
+  necessary to provide an interpretation for the $alternateOf$ and
+  $specializationOf$ relations.  It might also make sense
+  to associate $Agents$, $Activities$, and $Interactions$ with
+  $Things$, or with some other structures; however, this is not
+  necessary to model any of the current features of PROV, so in the
+  interest of simplicity we do not do this.
+  </p>
   </div>
   
 <section>  
@@ -1546,10 +1599,6 @@ activities:  $Interactions \cap (Entities \cup Activities \cup Agents) = \emptys
 </li></ol>
 </div>
 
-<div class="note">
-  Explain why the different subsets of interactions are disjoint.
-  This is necessary in order for constraint 53 to hold.
-  </div>
 
 <section>
 <h5> Events </h5>
@@ -1605,8 +1654,17 @@ agent).  Events have types including usage, generation, invalidation, starting a
 </p></div>
 <p>See below for the associated derivation path and DerivedFrom relation.
 </p>
-<div class="note">TODO: Clarify that existence of a chained generation
-  and use step does not necessarily imply derivation</div>
+
+<div class="remark">
+  <p>A derivation path implies the existence of at least one chained generation
+  and use step.  However, not all such potential derivation paths are associated
+  with derivations; there can (and in general will) be many such paths
+  that are not associated with derivation steps.  In other words, because we require derivations to be
+  explicitly assocated with derivation paths, it is not sound to infer
+  the existence of a derivation from the existence of an 
+  alternating generation/use chain.
+  </p>
+</div>
   
 </section>
 </section>
@@ -1634,13 +1692,11 @@ agent).  Events have types including usage, generation, invalidation, starting a
   TODO: Specialization relation
   </div>
 
-<div class="note">
-  EventActivity allows an event not to be associated with any
-  activity.  Is this OK?
-  </div>
-  
   <div class="note">
-    TODO: Explicit axioms concerning the relations
+    TODO: Additional axioms concerning the relations; for example:
+    clarify that every Event is associated with an Activity and
+    Entity; ensure that for attribution the agent's lifetime  must
+  start before that of the entity.
   </div>
 
   
@@ -1909,7 +1965,9 @@ a set of attribute-value pairs, and $t$ is a time.
 <section>
 <h5> Use </h5>
 
-<p>The use formula is of the form $used(id,a,e,t,attrs)$ where $id$ denotes an event, $a$ is an activity identifier, $e$ is an object identifier, $attrs$ is a set of attribute-value pairs, and $t$ is an optional time.
+<p>The use formula is of the form $used(id,a,e,t,attrs)$ where $id$
+denotes an event, $a$ is an activity identifier, $e$ is an object
+identifier, $attrs$ is a set of attribute-value pairs, and $t$ is a time.
 </p>
 <div class="semantics" id="usage-semantics">
   <p>$W,\rho \models used(id,a,e,t,attrs)$ holds if and only if:</p>
@@ -1937,7 +1995,7 @@ i.e. $time(evt) = \rho(t)$.
 <section>
 <h5> Invalidation </h5>
 
-<p>The invalidation formula is of the form $wasInvalidatedBy(id,e,a,t,attrs)$ where $id$ is an event identifier, $e$ is an entity identifier, $a$ is an activity identifier, $attrs$ is a set of attribute-value pairs, and $t$ is an optional time.</p>
+<p>The invalidation formula is of the form $wasInvalidatedBy(id,e,a,t,attrs)$ where $id$ is an event identifier, $e$ is an entity identifier, $a$ is an activity identifier, $attrs$ is a set of attribute-value pairs, and $t$ is a time.</p>
 
 <div class="semantics" id="invalidation-semantics"> <p>An invalidation formula $W,\rho \models
   wasInvalidatedBy(id,e,a,t,attrs)$ holds  if and only if:</p>
@@ -2076,10 +2134,6 @@ An attribution formula $wasAttributedTo(id,e,ag,attrs)$ is interpreted as follow
 </div>
 </section>
 
-<div class="note">
-  TODO: Ensure that the semantics requires the agent's lifetime to
-  start before that of the entity.
-</div>
 
 <section>
 <h4>Communication</h4>
@@ -2135,7 +2189,7 @@ Derivation formulas can be of one of two forms:</p>
 <ol>
 <li>[WF] $id$ denotes a derivation $deriv = \rho(id) \in Derivations$.
 </li>
-<li>[WF] $e_1,e_2$ denote entities $ent_1 = \rho(e_1), ent_2=\rho(e_2)  \in Entities$ .
+<li>[WF] $e_1,e_2$ denote entities $ent_1 = \rho(e_1), ent_2=\rho(e_2)  \in Entities$.
 </li>
 <li>[WF] $a$ denotes an activity $act = \rho(a) \in Activities$.
 </li>
@@ -2183,8 +2237,9 @@ An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,at
 <p>The $specializationOf(e_1,e_2)$ relation indicates when one entity formula presents more specific aspects of another.  
 </p>
   <div class="note">
-    <p>TODO: The content of this definition may be moved into the
-    structure W via an irreflexive/transitive specialization relation, since by
+    <p>TODO: The content of this definition may need to be moved into the
+ semantic structure via an irreflexive/transitive specialization
+    relation on Entities, since by
     itself this definition is not transitive.</p>
     </div>
     
@@ -2320,9 +2375,6 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
       </p>
   </div> 
 
-  <div class="note">
-    This can be defined as $\neg (x=\bot)$.
-  </section>
   
   <section>
   <h4>typeOf</h4>
@@ -2337,9 +2389,9 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
       $\rho(a) \in Activities$.</li>
       <li>$W,\rho\models typeOf(ag,agent)$ holds if and only if
       $\rho(ag) \in Agents$.</li>
-      <li>$W,\rho\models typeOf(c,prov:Collection)$ holds if and only if
+      <li>$W,\rho\models typeOf(c,Collection)$ holds if and only if
       TODO.</li>
-      <li>$W,\rho\models typeOf(c,prov:EmptyCollection)$ holds if and only if
+      <li>$W,\rho\models typeOf(c,EmptyCollection)$ holds if and only if
       TODO.</li>
       </ol>
       
@@ -3069,14 +3121,14 @@ typeOf(e_2,entity) \wedge typeOf(e_1,entity)
 \qquad hadMember(c,e)
 \\
 \quad\Rightarrow
-typeOf(c,prov:Collection) \wedge typeOf(e,entity)
+typeOf(c,Collection) \wedge typeOf(e,entity)
 \end{array}$</li><li>$\begin{array}[t]{l}
 \forall c.~
 \\
 \qquad entity(c,[prov:type = prov:emptyCollection]))
 \\
 \quad\Rightarrow
-typeOf(c,entity) \wedge typeOf(c,prov:Collection) \wedge typeOf(c,prov:EmptyCollection)
+typeOf(c,entity) \wedge typeOf(c,Collection) \wedge typeOf(c,EmptyCollection)
 \end{array}$</li></ol></div>
 <div class="proof">
   <p>Each typing constraint follows immediately from well-formedness
@@ -3170,7 +3222,7 @@ False
 <div class="constraint" number="56" id="membership-empty-collection">$\begin{array}[t]{l}
 \forall c,e.~
 \\
-\qquad hasMember(c,e) \wedge typeOf(c,prov:EmptyCollection)
+\qquad hasMember(c,e) \wedge typeOf(c,EmptyCollection)
 \\
 \quad\Rightarrow
 False
@@ -3218,7 +3270,20 @@ Our main observation is:</p>
   remaining constraints, so $I$ is valid.</p>
   </div>
 
+<section id="syntactic">
+  <h3>Syntactic Models and Completeness</h3>
 
+  <p>In this section we relate PROV instances and validation as
+  specified in PROV-CONSTRAINTS to certain models, which we call
+  <dfn>syntactic models</dfn>.  We will show that valid PROV instances
+  correspond to syntactic models of the first-order theory of
+  PROV.</p>
+
+  <div class="note">
+    Explain how to translate PROV formulas to purely relational
+    formulas.
+  </div>
+  </section>
   
 </section>
 
