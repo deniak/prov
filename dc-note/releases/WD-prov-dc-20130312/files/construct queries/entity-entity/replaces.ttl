@@ -1,0 +1,24 @@
+ PREFIX prov: <http://www.w3.org/ns/prov#>
+ PREFIX dct: <http://purl.org/dc/terms/>
+ PREFIX owl: <http://www.w3.org/2002/07/owl#>
+ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+ 
+CONSTRUCT{
+ ?document           a                         prov:Entity .
+ ?document2          a                         prov:Entity.
+					
+ _:activity          a                         prov:Activity, prov:Replace ;
+					 prov:used                 _:old_entity.
+				 
+ # The “input”
+ _:old_entity        a                         prov:Entity ;
+                     prov:specializationOf     ?document2 ;
+ # The “output”
+ _:new_entity        a                         prov:Entity ;
+                     prov:specializationOf     ?document ;
+                     prov:wasGeneratedBy       _:activity;
+                     prov:wasDerivedFrom       _:old_entity .
+                     
+ } WHERE { 
+  ?document dct:replaces ?document2.
+ }
