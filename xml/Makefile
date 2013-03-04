@@ -14,4 +14,4 @@ stage.xml:
 
 
 stage.document.html:
-	$(PHANTOM_JS) respec2html.js $(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html
+	$(PHANTOM_JS) ../model/respec2html.js $(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html
