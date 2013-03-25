@@ -11,12 +11,12 @@ n.diff:
 	./htmldiff ../releases/WD-prov-n-20120724/Overview.html prov-n.html > ../diff-n.html
 
 rel:
-	./htmldiff  ../releases/CR-prov-dm-20121211/Overview.html ../releases/PR-prov-dm-20130312/Overview.html  > ../diff.html
-	./htmldiff  ../releases/CR-prov-n-20121211/Overview.html ../releases/PR-prov-n-20130312/Overview.html  > ../diff-n.html
-	./htmldiff  ../releases/CR-prov-constraints-20121211/Overview.html ../releases/PR-prov-constraints-20130312/Overview.html  > ../diff-c.html
-	cp ../diff.html ../releases/PR-prov-dm-20130312/
-	cp ../diff-n.html ../releases/PR-prov-n-20130312/
-	cp ../diff-c.html ../releases/PR-prov-constraints-20130312/
+	./htmldiff  ../releases/PR-prov-dm-20130312/Overview.html  ../releases/REC-prov-dm-20130430/Overview.html > ../diff.html
+	./htmldiff  ../releases/PR-prov-n-20130312/Overview.html  ../releases/REC-prov-n-20130430/Overview.html  > ../diff-n.html
+	./htmldiff  ../releases/PR-prov-constraints-20130312/Overview.html  ../releases/REC-prov-constraints-20130430/Overview.html  > ../diff-c.html
+	cp ../diff.html ../releases/REC-prov-dm-20130430/
+	cp ../diff-n.html ../releases/REC-prov-n-20130430/
+	cp ../diff-c.html ../releases/REC-prov-constraints-20130430/
 
 
 

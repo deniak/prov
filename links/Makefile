@@ -5,9 +5,9 @@ PHANTOM_JS=$(HOME)/Downloads/phantomjs-1.8.1-linux-x86_64/bin/phantomjs
 
 
 stage.links:
-	$(MAKE) DOCUMENT_TO_STAGE=prov-links.html  RELEASE_DIR=releases/WD-prov-links-20130312 stage.document.html
-	../model/diff/htmldiff  releases/WD-prov-links-20121211/Overview.html releases/WD-prov-links-20130312/Overview.html  > diff.html
-	cp diff.html releases/WD-prov-links-20130312/
+	$(MAKE) DOCUMENT_TO_STAGE=prov-links.html RELEASE_DIR=releases/NOTE-prov-links-20130430 stage.document.html
+	../model/diff/htmldiff  releases/WD-prov-links-20130312/Overview.html releases/NOTE-prov-links-20130430/Overview.html   > diff.html
+	cp diff.html releases/NOTE-prov-links-20130430/
 
 
 stage.document.html:
