@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/0ff2dc0bbac3/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/b96152c3ff64/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -141,11 +141,6 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 ' ' + 
-'<span class="glossary" id="glossary-primary-source-old">   ' + 
-'A <dfn id="concept-primary-source">primary source</dfn> refers to the ' + 
-'source material that is closest to the person, information, period, or idea being studied. ' + 
-'</span> ' + 
-' ' + 
 '<span class="glossary" id="glossary-revision">   ' + 
 'A <dfn id="concept-revision" title="Revision">revision</dfn>  ' + 
 ' is a derivation for which the resulting entity is a ' + 
@@ -153,14 +148,14 @@ glossary_string=
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-start">   ' + 
-'<dfn id="concept-start">Start</dfn> is when an activity is deemed to have been started by an entity, known as <dfn id="concept-start-trigger">trigger</dfn>. ' + 
+'<dfn id="concept-start">Start</dfn> is when an activity is deemed to have been started by an entity, known as <dfn id="concept-start-trigger" title="start trigger">trigger</dfn>. ' + 
 ' The activity did not exist before its start. Any usage, generation, or invalidation involving an activity follows the activity\'s start. ' + 
 'A start may refer to a trigger entity that set off the activity, or to an activity, known as <dfn id="concept-start-starter">starter</dfn>, that generated the trigger. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-end">   ' + 
-'<dfn id="concept-end">End</dfn> is when an activity is deemed to have been ended by an entity, known as <dfn id="concept-end-trigger">trigger</dfn>. ' + 
+'<dfn id="concept-end">End</dfn> is when an activity is deemed to have been ended by an entity, known as <dfn id="concept-end-trigger" title="end trigger">trigger</dfn>. ' + 
 ' The activity no longer exists after its end. Any usage, generation, or invalidation involving an activity precedes the activity\'s end. ' + 
 'An end may refer to a trigger entity that terminated the activity, or to an activity, known as <dfn id="concept-end-ender">ender</dfn> that generated the trigger. ' + 
 '</span> ' + 
@@ -209,7 +204,7 @@ glossary_string=
 '</span>  ' + 
 ' ' + 
 '<span class="glossary" id="glossary-qualifiedName">   ' + 
-'A <dfn id="concept-qualifiedName">qualified name</dfn> is a name subject to <a>namespace</a> interpretation. It consists of a <a>namespace</a>, denoted by an optional prefix, and a local name. ' + 
+'A <dfn id="concept-qualifiedName">qualified name</dfn> is a name subject to namespace interpretation. It consists of a namespace, denoted by an optional prefix, and a local name. ' + 
 '</span>  ' + 
 ' ' + 
 ' ' + 
@@ -280,7 +275,7 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-provenance-service">   ' + 
 'A <dfn id="concept-provenance-service">provenance service</dfn>   ' + 
-'is a service that provides provenance information or a <a>provenance-URI</a> given an <a>identifier</a>. ' + 
+'is a service that provides provenance information or a <a>provenance-URI</a> given an identifier. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-service-uri">   ' + 
@@ -295,7 +290,7 @@ glossary_string=
 '<span class="glossary" id="glossary-contextualization">   ' + 
 '<!-- Within a bundle (referred to as current bundle),--> ' + 
 'An entity that is a <dfn id="concept-contextualiation">contextualization</dfn> of another entity presents all ' + 
-'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of <a>specialization</a> of the latter entity. ' + 
+'aspects of the latter as per the latter\'s description in another bundle (referred to as remote bundle), and therefore constitutes a particular case of <a title="Specialization">specialization</a> of the latter entity. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
@@ -306,6 +301,6 @@ glossary_string=
 ' ' + 
 '<span class="glossary" id="glossary-contextualization2">   ' + 
 'Something that is a <dfn id="concept-contextualiation2">contextualization</dfn> of another presents all aspects of the  ' + 
-'latter as per its description in a bundle, and therefore constitutes a <a>specialization</a> of the latter. ' + 
+'latter as per its description in a bundle, and therefore constitutes a <a title="Specialization">specialization</a> of the latter. ' + 
 '</span> ' + 
 ' ' ;

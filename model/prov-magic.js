@@ -44,7 +44,11 @@ function updateGlossaryRefs() {
         if (span) {
             $(this).children('dfn').replaceWith(function(){return $('<span>').addClass('dfn').append($(this).contents())});
         }
+
     });
+
+    // now, discard all definitions
+    $('#glossary_div').html("ignore");
 }
 
 // function to replace figcaption since not allowed by prov rules, and not transformed by respec.js
