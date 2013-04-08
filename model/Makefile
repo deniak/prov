@@ -67,6 +67,7 @@ make.divs.js:
 # http://phantomjs.org/download.html
 PHANTOM_JS=$(HOME)/Downloads/phantomjs-1.8.1-linux-x86_64/bin/phantomjs
 
+LOCATION=https://dvcs.w3.org/hg/prov/raw-file/default/model
 
 restage.all:
 	$(MAKE) stage.dm
@@ -82,7 +83,7 @@ stage.constraints:
 	$(MAKE) DOCUMENT_TO_STAGE=prov-constraints.html  RELEASE_DIR=releases/REC-prov-constraints-20130430 stage.document.html
 
 stage.document.html:
-	$(PHANTOM_JS) respec2html.js $(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html 15
+	$(PHANTOM_JS) respec2html.js $(LOCATION)/$(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html 15
 
 stage.document.xhtml:
 	$(PHANTOM_JS) respec2xhtml.js $(DOCUMENT_TO_STAGE) $(RELEASE_DIR)/Overview.html
