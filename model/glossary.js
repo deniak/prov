@@ -3,7 +3,7 @@
 //  with <script src="glossary.js" class="remove"></script>
 //Insert glossary definitions with the following 
 // <div class="glossary-ref" ref="glossary-generation"></div>
-glossary_hg='http://dvcs.w3.org/hg/prov/file/d16df58e7b74/model/glossary.html';
+glossary_hg='http://dvcs.w3.org/hg/prov/file/c2142a33726d/model/glossary.html';
 glossary_string= 
 ' ' + 
 '<html> ' + 
@@ -210,16 +210,16 @@ glossary_string=
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-person">   ' + 
-'Agents of type <dfn id="concept-person" title="Person">Person</dfn>  are people. ' + 
+'<dfn id="concept-person" title="Person">Person</dfn> agents  are people. ' + 
 '</span> ' + 
 ' ' + 
 '<span class="glossary" id="glossary-software-agent">   ' + 
-'A <dfn id="concept-software-agent" title="software-agent">SoftwareAgent</dfn>  is running software. ' + 
+'A <dfn id="concept-software-agent" title="software-agent">software agent</dfn>  is running software. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
 '<span class="glossary" id="glossary-organization">   ' + 
-'Agents of type <dfn id="concept-organization">Organization</dfn>  are social or legal institutions such as companies, societies, etc. ' + 
+'An <dfn id="concept-organization">organization</dfn> is a social or legal institution such as a company, society, etc. ' + 
 '</span> ' + 
 ' ' + 
 ' ' + 
