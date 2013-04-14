@@ -92,6 +92,12 @@
     border: 1px solid #888;
     background: #fff;
 }
+.lemma {
+    padding:    1em;
+    margin: 1em 0em 0em;
+    border: 1px solid #888;
+    background: #fff;
+}
 
 .proof {
     padding:    1em;
@@ -620,7 +626,7 @@ MathJax.Hub.Config({
 
       function updateRules() {
         var count=1;
-        $('.constraint,.definition,.inference,.semantics,.component,.theorem').each(function(index) {
+        $('.constraint,.definition,.inference,.semantics,.component,.theorem,.lemma').each(function(index) {
 
           var myid=$(this).attr('id');
           var mycount=$(this).attr('number');
@@ -911,8 +917,6 @@ MathJax.Hub.Config({
 
           // if you wish the publication date to be other than today, set this
            publishDate:  "2013-04-30",
-          previousPublishDate:  "2013-03-12",
-          previousMaturity:  "WD",
 
           // if the specification's copyright date is a range of years, specify
           // the start date here:
@@ -920,9 +924,11 @@ MathJax.Hub.Config({
  
           // if there is a previously published draft, uncomment this and set its YYYY-MM-DD date
           // and its maturity status
-          
+          previousPublishDate:  "2013-03-12",
+          previousMaturity:  "WD",
+         
           // if there a publicly available Editor's Draft, this is the link
-          edDraftURI:           "http://dvcs.w3.org/hg/prov/raw-file/default/semantics/prov-sem.html",
+//edDraftURI:           "http://dvcs.w3.org/hg/prov/raw-file/default/semantics/prov-sem.html",
 
 
 
@@ -937,7 +943,7 @@ MathJax.Hub.Config({
           // only "name" is required
           editors:  [
               { name: "James Cheney", url:
-          "http://homepages.inf.ed.ac.uk/jcheney", company:
+          "http://homepages.inf.ed.ac.uk/jcheney/", company:
           "University of Edinburgh" },
          ],
  
@@ -985,10 +991,10 @@ basis for the W3C provenance (PROV) family of specifications.
 
 
 <p> This document presents a model-theoretic semantics for the PROV
-data model (called the <dfn>naive semantics</dfn>), viewing
+data model, viewing
 PROV-DM statements as atomic formulas in the sense of first-order
 logic, and viewing the constraints and inferences specified in
-PROV-CONSTRAINTS as a first-order theory. It is shown that valid PROv
+PROV-CONSTRAINTS as a first-order theory. It is shown that valid PROV
 instances (in the sense of PROV-CONSTRAINTS) correspond to satisfiable
 theories.
 This information may be useful to researchers or users of PROV to
@@ -1020,13 +1026,23 @@ data model [[PROV-CONSTRAINTS]];</li>
 <li> <a href="http://www.w3.org/TR/2013/NOTE-prov-xml-20130430/">PROV-XML</a> (Note),  an XML schema for the PROV data model [[PROV-XML]];</li>
 <li> <a href="http://www.w3.org/TR/2013/NOTE-prov-aq-20130430/">PROV-AQ</a> (Note), the mechanisms for accessing and querying provenance [[PROV-AQ]]; </li>
 <li> <a href="http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/">PROV-DICTIONARY</a> (Note) introduces a specific type of collection, consisting of key-entity pairs [[PROV-DICTIONARY]];</li>
-<li> <a href="http://www.w3.org/TR/2013/NOTE-prov-dc-20130430/">PROV-DC</a> (Note) provides a mapping between PROV and Dublic Core Terms [[PROV-DC]];</li>
+<li> <a href="http://www.w3.org/TR/2013/NOTE-prov-dc-20130430/">PROV-DC</a> (Note) provides a mapping between PROV and Dublin Core Terms [[PROV-DC]];</li>
 <li> <a
 href="http://www.w3.org/TR/2013/NOTE-prov-sem-20130430/">PROV-SEM</a>
 (Note), a declarative specification in terms of
 first-order logic of the PROV data model (this document);</li>
 <li> <a href="http://www.w3.org/TR/2013/NOTE-prov-links-20130430/">PROV-LINKS</a> (Note) introduces a mechanism to link across bundles [[PROV-LINKS]].</li>
 </ul>
+
+<h4>Implementations Encouraged</h4>
+<p>
+The Provenance Working Group encourages implementations that make use
+of or extend the semantics in this document.
+Although work on this document by the Provenance Working Group is complete, 
+errors may be recorded in the  <a href="http://www.w3.org/2011/prov/errata.html">errata</a> or and these may be addressed in future revisions. 
+</p>
+
+<h4>Please Send Comments</h4>
 
 </section>
 
@@ -1037,14 +1053,16 @@ first-order logic of the PROV data model (this document);</li>
       <h2>Introduction</h2> 
 
 <p>
-Provenance is a record that describes the people, institutions, entities, and activities involved in producing, influencing, or delivering a piece of data or a thing.
+Provenance is a record that describes the people, institutions,
+entities, and activities involved in producing, influencing, or
+delivering a piece of data or a thing. [[PROV-DM]]
 This document complements
   the PROV-DM specification [[PROV-DM]] that defines a data model for
   provenance on the Web, and the PROV-CONSTRAINTS specification
 [[PROV-CONSTRAINTS]] that
 specifies definitions, inferences, and constraints that can be used to
 reason about PROV documents, or determine their validity.  This document
-provides a naive formal semantics of PROV, providing a formal
+provides a formal semantics of PROV, providing a formal
 counterpart to the informal descriptions and motivations given
 elsewhere in PROV specifications.</p>
 
@@ -1072,7 +1090,7 @@ elsewhere in PROV specifications.</p>
 </section>
 <p>The PROV-DM and PROV-CONSTRAINTS specifications give motivating examples that
 provide an intuition about the meaning of the constructs.  For some
-concepts, such as use, start, end, generation/invalidation, and
+concepts, such as use, start, end, generation, invalidation, and
 derivation, the meaning is either obvious or situation-dependent.
 However, during the development of PROV, the importance of additional
 concepts became evident, but the intuitive meaning or correct use of
@@ -1092,27 +1110,27 @@ consensus view of the semantics of PROV, using tools from mathematical
 logic, principally model theory (though our use of these tools is lightweight).  This information may be useful to users for understanding the
 intent behind certain features of PROV, to researchers investigating
 richer forms of reasoning over provenance, or to future efforts
-building upon PROV.  It is intended as an exploration of <b>one</b> semantics for PROV, not a definitive specification of the  <b>only</b>
+building upon PROV.  It is intended as an exploration of <b>one</b> semantics for PROV, <b>not</b> a definitive specification of the  <b>only</b>
 semantics of PROV.  We provide a semantics that satisfies all
 of the constraints on valid PROV instances, and such that valid PROV
 instances correspond to satisfiable theories: every valid instance has
 a model, and vice versa.</p>
 
-<p> Although it is a work in progress, the naive semantics has some appealing
+<p> The semantics has some appealing
 properties.  Specifically, it provides a declarative counterpart to
 the operational definition of validity taken in PROV-CONSTRAINTS.  In
 the specification, validity is defined via a normalization process
 followed by constraint checking on the normal form.  This approach was adopted
 to keep the specification closer to implementations, although other
 implementations are possible and allowed.  In addition to providing a
-naive semantics, this document shows that the operational
+semantics, this document shows that the operational
 presentation of PROV validity checking is equivalent to the
 declarative presentation adopted here.  This could help justify
 alternative approaches to validity checking.</p>
 
 <p>This document mostly considers the semantics of PROV statements and
   instances.  PROV documents can consist of multiple instances, such
-  as named bundles. The semantics does not (as yet) cover general PROV documents, but the
+  as named bundles. The semantics do not cover general PROV documents, but the
   semantics can be used on each instance in a document separately,
   just as PROV-CONSTRAINTS specifies that each instance in a document
   is to be validated separately.
@@ -1121,7 +1139,16 @@ alternative approaches to validity checking.</p>
   The semantics of extensions of PROV, such as dictionaries
   [[PROV-DICTIONARY]] and linking across bundles [[PROV-LINKS]], are
   beyond the scope of this document.  </p>
-  
+
+
+<p>This document has been reviewed by the Working Group, but the
+theorems and proofs have not been
+formally peer-reviewed in the sense of an academic paper.  Thus, 
+the Working Group believes this document is an appropriate starting
+point for future study of the semantics of PROV, but further work may
+be needed.
+</p>
+
 <section> <h4>Structure of this document</h4> <p>
 
 </p>
@@ -1143,7 +1170,7 @@ alternative approaches to validity checking.</p>
   <li><a href="#soundness-completeness">Section 6</a> summarizes the
   main results relating PROV-CONSTRAINTS validation to the semantics,
   including soundness and a weak form of completeness: a PROV
-  instance is valid if and only if it has a naive model.</li>
+  instance is valid if and only if it has a model.</li>
 </ul>
 
 
@@ -1224,7 +1251,7 @@ theory; this sense of "model" does not mean "data model".</p>
 <h3> Identifiers </h3>
 
 <p>A lowercase symbol $x,y,...$ on its own denotes an identifier.
-Identifiers may or may not be URIs.  Identifiers are viewed as
+ Identifiers are viewed as
 variables from the point of view of logic.  Identifiers denote objects, and
 two different identifiers $x$ and $y$ may denote equal or different objects.  We write $Identifiers$ for the
 set of identifiers of interest in a given situation (typically, the
@@ -1238,7 +1265,9 @@ set of identifiers present in the PROV instance of interest).
 <p>We assume a set $Attributes$ of attribute labels and a set $Values$
 of possible values of attributes.  To allow for the fact that some
 attributes can have undefined or multiple values, we sometimes use the set
-$P(Value)$, that is, the set of sets of values.
+$P(Values)$, that is, the set of sets of values.  Thus, we can use the
+empty set to stand for an undefined value and $\{a,b\}$ to stand for
+the set of values of a two-valued attribute.
 </p> </section>
 
 
@@ -1247,7 +1276,7 @@ $P(Value)$, that is, the set of sets of values.
 <h3> Times </h3>
 
 <p>We assume an ordered set $(Times,\leq)$ of time instants, where
-$Times \subseteq Val$ and $\leq$ is a linear order.
+$Times \subseteq Values$ and $\leq$ is a linear order.
 </p>
 
 <!--
@@ -1255,7 +1284,7 @@ $Times \subseteq Val$ and $\leq$ is a linear order.
 <p>Restricting attention to linearly-ordered times, and imposing this
   order on events, is a simplifying assumption; it is more restrictive than required to model the
   constraints. As a result, there are currently some valid PROV
-  instances that do not have naive models.  It is intended that the
+  instances that do not have models.  It is intended that the
   final version of the semantics will provide a more general class of
   models such that every valid instance has a model.
   </p>
@@ -1280,8 +1309,8 @@ $Times \subseteq Val$ and $\leq$ is a linear order.
 <p>The following atomic formulas correspond to the statements of PROV-DM.  We assume that definitions 1-4 of PROV-CONSTRAINTS have been applied in order to expand all optional parameters; thus, we use uniform notation $r(id,a_1,\ldots,a_n)$ instead of the semicolon notation $r(id;a_1,\ldots,a_n)$.
 </p>
 <p>Each parameter is either an identifier, a constant (e.g. a time or
-  other literal value in an attribute list), or a null symbol "-".
-  Placeholder symbols $-$ can only appear in the specified arguments
+  other literal value in an attribute list), or a null symbol "$-$".
+  Placeholder symbols "$-$" can only appear in the specified arguments
   $pl$ in $wasAssociatedWith$ and $a,g,u$ in $wasDerivedFrom$, as shown in the grammar below.
 </p>
 $$
@@ -1396,14 +1425,20 @@ to hold in a given structure if each atomic formula in it holds.</p>
 interpret PROV formulas and instances.  A structure consists of a
 collection of sets, functions and relations.  The components of a
 structure $W$ are given in the rest of the section in
-<em>components</em>, highlighted in boxes.
+<em>components</em>, highlighted in boxes.</p>
 
+<div class="remark">
+  <p>We use the term "component" here in a different sense than in
+  PROV-DM.  Here, the components are parts of a large definition,
+  whereas PROV-DM defines six components that group different parts of
+  the PROV data model.</p>
+  </div>
 
 <section>
 <h3> Things </h3> 
 
 <p><em>Things</em>  is a set of things in the situation being modeled.
-Each thing has an associates set of $Events$ and attributes whose
+Each thing has an associated set of $Events$ and attributes whose
 values can change over time.  Different kinds of $Events$ are specified further below.
 </p>
 <p>To model this, a structure $W$ includes:
@@ -1412,7 +1447,7 @@ values can change over time.  Different kinds of $Events$ are specified further 
   <li> a set $Things$ of things</li>
   <li> a set $Events$ of events</li>
   <li> a function $events : Things \to P(Events)$ from things to
-  sets of events.</li>
+associated   sets of events.</li>
   <li>a function $value : Things \times Attributes \times Events \to
   P(Values)$ giving the possible values of each attribute of a
   $Thing$ at the instant of a given event.
@@ -1442,6 +1477,10 @@ specified as $value(T_0,a,evt) = value(T_1,a,evt)$ for each $evt\in
 Events$ and $a \in Attributes$, this does not imply that $T_0 = T_1$.
 </p>
 
+<p>$Things$ are associated with certain kinds of $Objects$ called $Entities$, defined in
+the next subsection.  Specifically, the function $thingOf$ associates
+an $Entity$ to a $Thing$.
+</p>
 
 </section>
 
@@ -1485,7 +1524,7 @@ To model this, a structure includes:
 <p>As with <em>Things</em>, the range of $value$ is sets of values,
 making $value$ effectively a multivalued function.  It is also
 possible to have two different objects that are indistinguishable by
-their attributes and time intervals.  Objects are not things, and the
+their attributes and associated events.  Objects are not things, and the
 sets of $Objects$ and $Things$ are disjoint; however, certain objects,
 namely entities, are associated with things.
 </p>
@@ -1587,9 +1626,8 @@ namely entities, are associated with things.
   <em>collections</em>, with the following associated structure:</p>
   <div class="component" id="collections">
     <ul><li>A set $Collections \subseteq Entities$</li>
-    <li>A membership relation $Contains\subseteq Collections \times Entities$
-  indicating when an entity is a member of another (collection)
-  entity.</li>
+    <li>A membership function $members : Collections \to P( Entities)$
+mapping each collection to its set of members.</li>
   </ul>
     </div>
   </section>
@@ -1599,7 +1637,8 @@ namely entities, are associated with things.
 <h4> Activities </h4>
 
 
-<p>An <em>activity</em> is an object that encompasses a set of events.  We introduce:
+<p>An <em>activity</em> is an object corresponding to a continuing
+    process rather than an evolving thing.  We introduce:
 </p>
 <div class="component" id="activities">
   <ol><li>A set $Activities \subseteq Objects$ of activities.</li>
@@ -1661,8 +1700,8 @@ activities:  $Influences \cap (Entities \cup Activities \cup Agents) = \emptyset
 <section>
 <h5> Events </h5>
 
-<p>An $Event$ is an influence whose events is a single time
-instant, and relates an activity to an entity (which could be an
+<p>An $Event$ is an instantaneous influence that relates an activity
+to an entity (either of which could also be an
 agent).  Events have types including usage, generation, invalidation, starting and ending.  Events are instantaneous.  We introduce:
 </p>
 <div class="component" id="events">
@@ -1676,7 +1715,7 @@ Events$.  We write $e \prec e'$ when $e \preceq e'$ and $e'
 \not\preceq e$ hold.
 </li>
 <li>A function $started : Starts \to Activities \times Entities \times
-Activities$, such that $started(st) = (a,e,a')$ implies $start \in
+Activities$, such that $started(start) = (a,e,a')$ implies $start \in
 events(a) \cap events(e) \cap events(a')$.
 </li>
 <li>A function $ended : Ends \to Activities \times Entities \times Activities$, such that $ended(end) = (a,e,a')$ implies $end \in
@@ -1797,7 +1836,7 @@ DerivationPaths$  linking each derivation to a derivation path.  </p>
   and use step.  However, not all such potential derivation paths are associated
   with derivations; there can (and in general will) be many such paths
   that are not associated with derivation steps.  In other words, because we require derivations to be
-  explicitly assocated with derivation paths, it is not sound to infer
+  explicitly associated with derivation paths, it is not sound to infer
   the existence of a derivation from the existence of an 
   alternating generation/use chain.
   </p>
@@ -1805,8 +1844,8 @@ DerivationPaths$  linking each derivation to a derivation path.  </p>
   The reason why we need paths and not just individual derivation
   steps is to reflect that $wasDerivedFrom(id,e_2,e_1,-,-,-,attrs)$ formulas can
   represent multiple derivation steps.  However, there is no way to
-  express a multi-step derivation path in PROV: any valid PROV
-  instance turns out to have a model in which all derivation paths are
+  force a derivation to take multiple steps.  Any valid PROV
+  instance has a model in which all derivation paths are
   one-step.</p></div>
   
 </section>
@@ -1841,11 +1880,13 @@ DerivationPaths$  linking each derivation to a derivation path.  </p>
     </li>
     <li id="axiom5">
     If $d \in Derivations$ and $prov:Revision \in
-    value(d,prov:type)$ and $derivationPath(deriv) = e_2 \cdot w \cdot
-    e_1$ then $thingOf(e_1) = thingOf(e_2)$.
+    value(d,prov:type)$ and there exists $w \in (Generations \cup
+    Activities \cup Uses \cup Entities)^* $ such that $derivationPath(deriv) = e_2 \cdot w \cdot
+    e_1 \in DerivationPaths$  then $thingOf(e_1) = thingOf(e_2)$.
     </li>
     <li id="axiom6">
-    If $attributedTo(att) = (e,ag)$ then there exist $gen$ and $assoc$
+    If $attributedTo(att) = (e,ag)$ then there exist $gen$, $assoc$
+    and $a$
     such that $generated(gen) = (e,a)$ and $associatedWith(assoc) = (a,ag)$.
     </li>
     <li id="axiom7">
@@ -1957,8 +1998,7 @@ DerivationPaths$  linking each derivation to a derivation path.  </p>
     </li>
     <li id="axiom36">
     If $e \in Entity$ and $prov:emptyCollection \in
-    value(e,prov:type)$ then $e \in Collections$ and there exists no
-    $e'$ such that $(e,e') \in Contains$.
+    value(e,prov:type)$ then $e \in Collections$ and $members(e) = \emptyset$.
     </ol>
 </div>
 
@@ -1975,7 +2015,11 @@ DerivationPaths$  linking each derivation to a derivation path.  </p>
   should be a constraint analogous to Constraint 34 that specifies
   that any invalidation event in which an activity participates must
   follow the activity's start event(s) and precede its end
-  event(s).</p>
+  event(s).
+  </p>
+  <p>Here, we exempt invalidations from axioms 22 and 23 in order to
+  simplify the proof of weak completeness.</p>
+  
   </div>
   </section>
   
@@ -2157,14 +2201,14 @@ activity $id$.
 <li>[WF] The identifier $id$ maps to an activity $act = \rho(id) \in Activities$.
 </li>
 <li>$\rho(st) \in Times$ is the activity's start time, that is:
-$startTime(id) = \rho(st)$.
+$startTime(act) = \rho(st)$.
 </li>
-<li>$\rho(et)$ is the activity's end time, that is: $endTime(id) = \rho(et)$.
+<li>$\rho(et)$ is the activity's end time, that is: $endTime(act) = \rho(et)$.
 </li>
 <li>There exists $start,e,a$ such that $started(start) = (act,e,a)$,
-and for all such start events $startTime(a) = time(start).</li>
+and for all such start events $startTime(act) = time(start).</li>
 <li>There exists $end,e',a'$ such that $ended(end) = (act,e',a')$, and
-for all such end events $endTime(a) = time(end)$.</li>
+for all such end events $endTime(act) = time(end)$.</li>
 <li>The attributes match: $match(W,act,attrs)$.
 </li>
 </ol>
@@ -2534,7 +2578,7 @@ An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,at
 <!--<li>$(ent_1,ent_2) \in SpecializationOf$.-->
   <li>The two entities present aspects of the same thing, that is, $thingOf(ent_1) = thingOf(ent_2)$.
 </li>
-<li>The events of $ent_1$ is contained in that of $ent_2$, i.e. $events(ent_1) \subseteq events(ent_2)$.
+<li>The events of $ent_1$ are contained in those of $ent_2$, i.e. $events(ent_1) \subseteq events(ent_2)$.
 </li>
 <li>For each attribute $attr$ we have $value(ent_1,attr) \supseteq value(ent_2,attr)$.</li>
 <li>At least one of these inclusions is strict: that is, either
@@ -2557,7 +2601,7 @@ An imprecise derivation formula has the form $wasDerivedFrom(id,e_2,e_1,-,-,-,at
 -->
 <p>The second criterion says that the two Entities present (possibly different) aspects of
 the same Thing. Note that the third criterion allows $ent_1$ and
-$ent_2$ to have the same events (or that of $ent_2$ can be larger).
+$ent_2$ to have the same events (or $events(ent_2)$ can be larger).
 The last criterion allows $ent_1$ to have more defined attributes than
 $ent_2$, but they must include the attributes defined by $ent_2$.  Two
   different entities that have the same attributes can also be related
@@ -2600,7 +2644,7 @@ $ent_2$, but they must include the attributes defined by $ent_2$.  Two
   = \rho(c) \in Collections$ and $ent = \rho(e) \in Entities$.
 </li>
 <li>The entity $ent$ is a member of the collection $coll$: that is,
-$(coll,ent) \in Contains$.
+$ent \in members(coll)$.
 </li></ol>
 </div>
 
@@ -2658,7 +2702,7 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
   <section>
   <h4>notNull</h4>
   <p>The $notNull(x)$ formula is used to specify that a value may not
-  be the null value $\bot$.  The symbol $-$ always denotes the null
+  be the null value $\bot$.  The symbol "$-$" always denotes the null
   value (i.e. $\rho(-) = \bot$).
   <div class="semantics" id="notNull-semantics">
     <p>$W,\rho\models notNull(e)$ holds if and only if $\rho(e) \neq
@@ -2684,8 +2728,7 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
       <li>$W,\rho\models typeOf(c,Collection)$ holds if and only if
       $\rho(c) \in Collections$.</li>
       <li>$W,\rho\models typeOf(c,EmptyCollection)$ holds if and only if
-      $\rho(c) \in Collections$ and there is no $e \in Entities$ such
-    that $(\rho(c),e) \in  Contains$.</li>
+      $\rho(c) \in Collections$ and $members(\rho(c)=\emptyset$.</li>
       </ol>
       
     </div>
@@ -2702,7 +2745,7 @@ wasGeneratedBy(gen2; e, a2, 2012-11-16T16:05:00) //different date
     In this section we restate all of the inferences and constraints
     of PROV-CONSTRAINTS in terms of first-order logic.  For each, we
     give a proof sketch showing why the inference or constraint is
-    sound for reasoning about the naive semantics.  We exclude the
+    sound for reasoning about the semantics.  We exclude the
     definitional rules in PROV-CONSTRAINTS because they are only
     needed for expanding the abbreviated forms of PROV-N statements to
     the logical formulas used here.</p>
@@ -3729,7 +3772,7 @@ False
 <div class="proof">
   <p>Each part follows from the fact that the semantics of
   $wasDerivedFrom$ only allows formulas to hold when either all three
-  of $a,g,u$ are $-$ (denoting $\bot$) or none of them are.</p>
+  of $a,g,u$ are "$-$" (denoting $\bot$) or none of them are.</p>
   </div>
 <div class="constraint" number="52" id="impossible-specialization-reflexive">$\begin{array}[t]{l}
 \forall e.~
@@ -3812,7 +3855,7 @@ False
   <h2>Soundness and Completeness</h2>
 
   <p>Above we have presented arguments for the soundness of the
-constraints and inferences with respect to the naive semantics.
+constraints and inferences with respect to the semantics.
 Here, we relate the notions of <dfn>validity</dfn> and <dfn>normal
 form</dfn> defined in PROV-CONSTRAINTS to the semantics.  
 </p>
@@ -3863,8 +3906,31 @@ form</dfn> defined in PROV-CONSTRAINTS to the semantics.
   <h3>Weak Completeness</h3>
 
 <p> In this section we give a translation from valid PROV instances to
-  structures, and show that a valid PROV instance has a model.</p>
+  structures, and show that a valid PROV instance has a model.  We
+  call this property <em>weak completeness</em>. 
 
+  </p>
+
+  <div class="remark">
+    <p> The term <em>weak</em> refers to the fact that
+    there are still some inferences that are sound in the semantics but not
+    enforced by validation.  For example, consider the following
+    (valid) PROV instance fragment:</p>
+    <pre>
+entity(e,[a=1])
+agent(e,[b=2])
+    </pre>
+    <p>This instance is valid and has a model, but in every model
+    satisfying the instance, it is also true that:</p>
+    <pre>
+entity(e,[a=1,b=2])
+agent(e,[a=1,b=2])
+    </pre>
+    <p>Thus, weak completeness captures the fact that every valid
+    instance has a model, but does not imply that a valid instance
+    satisfies all of the deductions possible in that model.
+    </p>
+    </div>
   
   <p> Let $I$ be a valid PROV instance that is in normal form.
   We define a structure $M(I)$ as follows, by giving the sets,
@@ -3874,49 +3940,71 @@ form</dfn> defined in PROV-CONSTRAINTS to the semantics.
 
   <p>First, without loss of generality, we assume that all times
   specified in activity or event formulas in $I$ are ground values.
-  If not, set each variable in such a position to some dummy value.</p>
+  If not, set each variable in such a position to some dummy value.
+  This is justified by the following fact:</p>
 
+<div class="lemma" id="time-grounding">
+  <p>
+  If $I$ is valid then $S(I)$ is valid, where $S$ is any 
+  substitution that maps time variables to time constants.
+  </p>
+  </div>
+  <div class="proof">
+    <p>
+    First, consider a substitution $S = [t:=c]$ that maps a
+  single time variable to a constant.  It is straightforward to check
+  that if $I$ is in normal form, then $S(I)$ is in normal form, since
+  none of the inferences or uniqueness constraints can be enabled by
+  changing a time variable uniformly in $I$.  Similarly, the remaining
+  constraints are insensitive to the time values, so $S(I)$ is in
+  normal form and satisfies all of the remaining constraints just as
+  $I$ does.  The general case of a substitution that replaces multiple time variables
+  with constants is a straightforward generalization since we can view
+  such a substitution as a composition of single-variable substitutions.
+    </p>
+    </div>
+    
   <section>
 <h4>Sets</h4>
   <p> The sets of structure $M(I)$ are: </p>
 \[
   \begin{eqnarray*}
   Entities &=& \{id \mid I \models typeOf(id,entity)\}\\
-  Plans &=& \{pl \mid wasAssociatedWith(id,ag,act,pl,attrs) \in I, pl
+  Plans &=& \{pl \mid \exists id,ag,ac,attrs.~ wasAssociatedWith(id,ag,act,pl,attrs) \in I, pl
   \neq -\}\\
   Collections &=& \{c \mid I \models typeOf(c,prov:Collection) \text{
   or } I \models typeOf(c,prov:EmptyCollection)\} \\
   
   Activities &=& \{id \mid I \models typeOf(id, activity)\}\\
   &\cup& \{a_{id},a'_{id} \mid id \in Entities\}\\
-  &\cup& \{a_{id} \mid wasDerivedFrom(id,e_2,e_1,-,-,-,attrs) \in I\}\\
+  &\cup& \{a_{id} \mid \exists id,e_2,e_1.~wasDerivedFrom(id,e_2,e_1,-,-,-,attrs) \in I\}\\
   Agents &=& \{id \mid I \models typeOf(id,agent)\}\\
   \\
-  Usages &=&  \{id \mid used(id,a,e,t,attrs) \in I\}\\
-  &\cup& \{u_{id} \mid wasDerivedFrom(id,e_2,e_1,-,-,-,attrs) \in
+  Usages &=&  \{id \mid \exists a,e,t,attrs.~used(id,a,e,t,attrs) \in I\}\\
+  &\cup& \{u_{id} \mid \exists id,e_2,e_1,attrs.~wasDerivedFrom(id,e_2,e_1,-,-,-,attrs) \in
   I\}\\
-  Generations &=&  \{id \mid wasGeneratedBy(id,e,a,t,attrs) \in I\}\\
-  &\cup& \{g_{id} \mid wasDerivedFrom(id,e_2,e_1,-,-,-,attrs) \in
+  Generations &=&  \{id \mid \exists e,a,t,attrs.~wasGeneratedBy(id,e,a,t,attrs) \in I\}\\
+  &\cup& \{g_{id} \mid \exists id,e_2,e_1,attrs.~wasDerivedFrom(id,e_2,e_1,-,-,-,attrs) \in
   I\}\\
  & \cup & \{g_{id} \mid id \in Entities\}\\
-   Invalidations &=&  \{id \mid wasInvalidatedBy(id,e,a,t,attrs) \in
+   Invalidations &=&  \{id \mid \exists e,a,t,attrs.~wasInvalidatedBy(id,e,a,t,attrs) \in
   I\}\\
   & \cup & \{i_{id} \mid id \in Entities\}\\
-  Starts &=&  \{id \mid wasStartedBy(id,a,e,a',t,attrs) \in I\}\\
-  Ends &=&  \{id \mid wasEndedBy(id,a,e,a',t,attrs) \in I\}\\
+  Starts &=&  \{id \mid \exists a,e,a',t,attrs.~wasStartedBy(id,a,e,a',t,attrs) \in I\}\\
+  Ends &=&  \{id \mid \exists a,e,a',t,attrs.~wasEndedBy(id,a,e,a',t,attrs) \in I\}\\
   Events &=& Usages \cup Generations \cup Invalidations \cup Starts
   \cup Ends\\
   \\
-  Associations &=& \{id \mid wasAssociatedWith(id,ag,act,pl,attrs) \in
+  Associations &=& \{id \mid \exists ag,act,pl,attrs.~ wasAssociatedWith(id,ag,act,pl,attrs) \in
   I\}\\
-  Attributions &=&  \{id \mid wasAttributedTo(id,e,ag,attrs) \in I\}\\
-  Delegations &=&  \{id \mid actedOnBehalfOf(id,ag_2,ag_1,act,attrs) \in I\}\\
-  Communications &=&  \{id \mid wasInformedBy(id,a_2,a_1,attrs) \in I\}\\
-  Derivations &=&  \{id \mid wasDerivedFrom(id,e_2,e_1,a,g,u,attrs) \in I\}\\
+  Attributions &=&  \{id \mid \exists e,ag,attrs.~wasAttributedTo(id,e,ag,attrs) \in I\}\\
+  Delegations &=&  \{id \mid \exists ag_2,ag_1,attrs.~ actedOnBehalfOf(id,ag_2,ag_1,act,attrs) \in I\}\\
+  Communications &=&  \{id \mid \exists a_2,a_1,attrs.~wasInformedBy(id,a_2,a_1,attrs) \in I\}\\
+  Derivations &=&  \{id \mid \exists e_2,e_1,a,g,u,attrs.~wasDerivedFrom(id,e_2,e_1,a,g,u,attrs) \in I\}\\
 \\
   Influences &=& Events \cup Associations \cup Attributions \cup
   Communications \cup Delegations\\
-  &\cup & \{id \mid wasInfluencedBy(id,o_2,o_1,attrs) \in I\}\\
+  &\cup & \{id \mid \exists o_2,o_1,attrs.~ wasInfluencedBy(id,o_2,o_1,attrs) \in I\}\\
   \\
   Objects &=& Entities \cup Activities \cup Agents \cup Influences\\
   \end{eqnarray*}
@@ -3986,7 +4074,7 @@ in $I$ then the specialization relationship will hold in $M(I)$.  We
 also define the set of all events involved in $e$ as the set of events
 immediately involved in $e$ or any specialization of $e$.  Similarly,
 the values of attributes of $e$ are those immediately declared for $e$
-along with those of $e'$ that $e$ specializes.  We also introduce dummy
+along with those of any $e'$ that $e$ specializes.  We also introduce dummy
 generation and invalidation events for each entity $e$, along with
 activities $a_e,a'_e$ to perform them.
 </p>
@@ -4059,7 +4147,7 @@ time(id) &=& t \text{ where }wasEndedBy(id,a,e,a',t,attrs) \in I\\
   <p>This definition is deterministic because the sets of identifiers
   of different $Events$ are disjoint, and the associated times are unique.</p>
   
-  <p>Finally, the functions giving the interpretations of the
+  <p>The functions giving the interpretations of the
   different identified influences are as follows:
   </p>
 \[\begin{eqnarray*}
@@ -4116,6 +4204,11 @@ is possible to assert an unspecified influence in $I$.</p>
 <p> It is straightforward to verify (by their definitions) that the
 event sets associated with entities and activities satisfy the
 side-conditions in <a href="#events">Component 9</a>.</p>
+
+    <p> Finally, the collection membership function $members$ is
+    defined as follows:</p>
+    \[members(c) = \{e \mid hadMember(c,e) \in I\]
+
 </section>
 <section>
 <h4>Relations</h4>
@@ -4126,11 +4219,8 @@ side-conditions in <a href="#events">Component 9</a>.</p>
     \[evt \preceq evt' \iff (evt,evt') \in G_I\]
     <p> closed under reflexivity and transitivity.  Here, we are using a slight abuse of notation: we write $G_I$
   for the directed graph that is used during validation of $I$ to
-  test for cycles amond event ordering constraints.  See Sec. 7.1 of PROV-CONSTRAINTS [[PROV-CONSTRAINTS]].</p>
+  test for cycles among event ordering constraints.  See Sec. 7.1 of PROV-CONSTRAINTS [[PROV-CONSTRAINTS]].</p>
 
-    <p> Finally, the collection membership relation $Contains$ is
-    defined as follows:</p>
-    \[(c,e) \in Contains \iff hadMember(c,e) \in I\]
     
 </section>
     <section>
@@ -4319,8 +4409,17 @@ model.
       <h2>Acknowledgements</h2> 
       <p> 
 
-This  document has been produced by the PROV Working Group, and its contents reflect extensive discussion within the Working Group as a whole.
+This  document has been produced by the PROV Working Group, and its
+      contents reflect extensive discussion within the Working Group
+      as a whole.  Thanks specifically to Khalid Belhajjame, Tom De
+      Nies, Paolo
+      Missier, Simon Miles, Luc Moreau, Satya Sahoo, Jan van den
+      Bussche, and Joachim Van
+      Herwegen for detailed feedback.</p>
+<p>
+We would also like to acknowledge <a href="http://www.dagstuhl.de">Schloss Dagstuhl - Leibniz Center for Informatics</a>, because significant progress was made on this document at  <a href="http://www.dagstuhl.de/en/program/calendar/semhp/?semnr=12091">Dagstuhl Seminar 12091 (Principles of Provenance)</a> that took place from February 26 to March 2, 2012.
       </p>
+
 <p>Thanks also to Robin Berjon for the ReSPec.js specification writing
 tool and to MathJax for their LaTeX-to-HTML conversion tools, both of
       which aided in the preparation of this document.</p>
