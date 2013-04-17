@@ -12,4 +12,6 @@ DOC=prov-xml.html
 
 stage:
 	$(PHANTOM_JS) ../model/respec2html.js $(DOC) releases/$(NEXT)/Overview.html
+
+diff:
 	$(HTMLDIFF) releases/$(LAST)/Overview.html releases/$(NEXT)/Overview.html > releases/$(NEXT)/diff.html
