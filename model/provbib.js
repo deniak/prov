@@ -100,7 +100,7 @@ var provReferences = {
 
        "PROV-DICTIONARY":
           "Tom De Nies; Sam Coppens; eds. "+
-          "<a href=\"http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/\"><cite>PROV Dictionary</cite></a>. "+
+          "<a href=\"http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/\"><cite>PROV Dictionary: Modeling Provenance for Dictionary Data Structures</cite></a>. "+
           "30 April 2013, W3C Note. "+
           "URL: <a href=\"http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/\">http://www.w3.org/TR/2013/NOTE-prov-dictionary-20130430/</a>",
 
