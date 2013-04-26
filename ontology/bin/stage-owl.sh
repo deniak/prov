@@ -14,15 +14,16 @@
 #   ~ ~ ~ ~ ~ ~~ 
 
 # The previous publish date, so we can refer back to it as a previous version.
+pTYPE='PR'
 pYYYY=2012
-pMM=12
-pDD=11
+pMM=03
+pDD=12
 
 # The current publish date.
-TYPE='PR'
+TYPE='REC'
 YYYY=2013
-MM=03    # Be sure to set these within ProvenanceOntology.owl, too...
-DD=12    # Be sure to set these within ProvenanceOntology.owl, too...
+MM=04    # Be sure to set these within ProvenanceOntology.owl, too...
+DD=30    # Be sure to set these within ProvenanceOntology.owl, too...
 
 if [ ! -e releases/$TYPE-prov-o-$YYYY$MM$DD/ns ]; then
    mkdir -p releases/$TYPE-prov-o-$YYYY$MM$DD/ns
