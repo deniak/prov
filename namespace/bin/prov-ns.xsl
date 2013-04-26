@@ -36,14 +36,15 @@
    <xsl:copy>
       <xsl:apply-templates select="*"/>
       <xsl:for-each select="owl:Ontology[@rdf:about='http://www.w3.org/ns/prov#']/prov:wasDerivedFrom/@rdf:resource">
-         <xsl:value-of select="concat($NL,$NL,$NL,'   ')"/>
+         <xsl:value-of select="concat($NL,$NL,$NL,$NL,$NL,'   ')"/>
          <owl:Ontology rdf:about="{.}"/>
          <xsl:variable name="location" select="key('locations',.,$namespace)/@rdf:resource"/>
+         <xsl:value-of select="concat($NL,$NL)"/>
          <xsl:comment>
             <xsl:value-of select="concat('The following was imported from ',$location)"/>
             <xsl:message select="concat('Requesting ',$location)"/>
          </xsl:comment>
-         <xsl:value-of select="concat($NL,'   ')"/>
+         <xsl:value-of select="concat($NL,$NL,'   ')"/>
          <xsl:variable name="import" select="doc($location)"/>
          <xsl:message select="concat('   Found ',count($import/rdf:RDF/*),' rdf root elements')"/>
          <xsl:apply-templates select="$import/rdf:RDF/*"/>

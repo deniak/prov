@@ -43,20 +43,20 @@ echo $release
 
 turtle=${release%.owl}.ttl
 echo $turtle
-echo "#3> <> prov:wasDerivedFrom <prov.owl> ."  > $turtle
-rapper -q -g -o turtle $HOME/prov.owl          >> $turtle
-perl -pi -e "s/YYYYMMDD/$version/g"               $turtle
-perl -pi -e "s/YYYYmmdd/$prev/g"                  $turtle
+echo "@prefix : <http://www.w3.org/ns/prov#> ."  > $turtle
+rapper -q -g -o turtle $HOME/prov.owl           >> $turtle
+perl -pi -e "s/prov-YYYYMMDD/$version/g"           $turtle
+perl -pi -e "s/prov-YYYYmmdd/$prev/g"              $turtle
 
 # $1: ontology URI
 # $2: ontology location
 function materialize_import { 
    #echo "$turtle += $1"
    echo "Including $1 from $2"
-   echo                                        >> $turtle
-   echo "# The following was imported from $2" >> $turtle
-   echo                                        >> $turtle
-   curl -Ls $2 | grep -v "^@prefix"            >> $turtle
+   echo                                         >> $turtle
+   echo "# The following was imported from $2"  >> $turtle
+   echo                                         >> $turtle
+   curl -Ls $2 | grep -v "^@prefix"             >> $turtle
 } 
 
 # NOTE: These ontology-source mappings need to be stated in bin/prov-ns.xsl, too.
