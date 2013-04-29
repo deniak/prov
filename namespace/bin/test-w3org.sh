@@ -1,5 +1,9 @@
 #!/bin/bash
 
+if [ ! -d test ]; then
+   mkdir test
+fi
+
 function test_ns {
    mime="$1"
    url="$2"
@@ -7,19 +11,20 @@ function test_ns {
 
    base=`basename $url`
    ext='unk'
+   pad=''
    if [   "$mime" == 'text/turtle'         ]; then
-      ext='ttl'
+      ext='ttl'; pad='        '
    elif [ "$mime" == 'application/rdf+xml' ]; then
-      ext='rdf'
+      ext='rdf'; pad=''
    elif [ "$mime" == 'application/xml'     ]; then
-      ext='xsd'
+      ext='xsd'; pad='    '
    fi
    curl -sH "Accept: $mime" -L $url > test/$base.$ext
-   diff test/$base.$ext prov.ttl >& /dev/null
-   if [ $? ]; then
-      echo FAIL: $mime from $url does not match $goal
+   diffs=`diff --brief test/$base.$ext $goal`
+   if [ ${#diffs} -gt 0 ]; then
+      echo "FAIL: $mime $pad from $url does not match $goal (diff $goal test/$base.$ext)"
    else
-      echo PASS: $mime from $url matches $goal
+      echo "pass: $mime $pad from $url matches $goal"
    fi
 }
 
@@ -35,5 +40,10 @@ echo
 
 test_ns 'text/turtle'         http://www.w3.org/ns/prov-o-inverses  prov-o-inverses.ttl
 test_ns 'application/rdf+xml' http://www.w3.org/ns/prov-o-inverses  prov-o-inverses.owl
+echo
+
+test_ns 'text/turtle'         http://www.w3.org/ns/prov-links  prov-links.ttl
+test_ns 'application/rdf+xml' http://www.w3.org/ns/prov-links  prov-links.owl
+test_ns 'application/xml'     http://www.w3.org/ns/prov-links  prov-links.xsd
 echo
 
