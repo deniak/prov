@@ -54,7 +54,7 @@ function materialize_import {
    #echo "$turtle += $1"
    echo "Including $1 from $2"
    echo                                         >> $turtle
-   echo "# The following was imported from $2"  >> $turtle
+   echo "# The following was imported from $1"  >> $turtle
    echo                                         >> $turtle
    curl -Ls $2 | grep -v "^@prefix"             >> $turtle
 } 

@@ -41,7 +41,7 @@
          <xsl:variable name="location" select="key('locations',.,$namespace)/@rdf:resource"/>
          <xsl:value-of select="concat($NL,$NL)"/>
          <xsl:comment>
-            <xsl:value-of select="concat('The following was imported from ',$location)"/>
+            <xsl:value-of select="concat('The following was imported from ',.)"/> <!-- $location is actual location -->
             <xsl:message select="concat('Requesting ',$location)"/>
          </xsl:comment>
          <xsl:value-of select="concat($NL,$NL,'   ')"/>
